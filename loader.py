@@ -25,6 +25,7 @@ def load_cleaned_energy_storage_sheet(path_to_excel, sheet, col_end, row_end):
     
     df_trimmed = trim_vertically(df, 6, row_end) # trim all rows before end row
     df_trimmed = trim_horizontally(df_trimmed, 2, col_end) # trim all columns before column B=2 and after column K=11 -> df with column B=2 to K=11
-    df_trimmed = df_trimmed.dropna()
+    df_trimmed = df_trimmed.dropna(how = "all")
+    df_trimmed = df_trimmed.fillna(0)
     long_df = wide_to_long(df_trimmed, vars_to_flatten, var_names)
     return long_df
