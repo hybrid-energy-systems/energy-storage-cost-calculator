@@ -2,7 +2,7 @@ import pandas as pd
 from cleaner import *
 from loader import *
 
-def load_cleaned_energy_storage_sheet(path_to_excel, sheet, col_end, row_end):
+def load_trim_based_sheet(filepath, sheet, col_end, row_end):
     """
     Loads and cleans an energy storage sheet from the Excel file, then converts it to a long format DataFrame.
 
@@ -15,8 +15,7 @@ def load_cleaned_energy_storage_sheet(path_to_excel, sheet, col_end, row_end):
     Returns:
     - pd.DataFrame: A long format DataFrame with the cleaned data.
     """
-        
-    df = pd.read_excel(path_to_excel, sheet_name = sheet)
+    df = pd.read_excel(filepath, sheet_name = sheet)
     
     years = get_var_to_flatten(df, 3, col_end, 2) # Column C=3 to K=11 in row 2
     ests = get_var_to_flatten(df, 3, col_end, 3) # Column C=3 to K=11 in row 3
