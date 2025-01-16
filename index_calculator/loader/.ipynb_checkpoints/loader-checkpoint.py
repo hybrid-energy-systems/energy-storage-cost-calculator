@@ -1,6 +1,5 @@
 import pandas as pd
-from cleaner import *
-from loader import *
+from cleaner.cleaner import *
 
 def load_trim_based_sheet(filepath, sheet, col_end, row_end):
     """

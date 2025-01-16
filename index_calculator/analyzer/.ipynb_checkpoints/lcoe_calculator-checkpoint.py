@@ -1,7 +1,7 @@
 import pandas as pd
-from cleaner import pivot_wide_to_long
-from loader import load_trim_based_sheet
-from calculator import sum_discounted_years
+from cleaner.cleaner import pivot_wide_to_long
+from loader.loader import load_trim_based_sheet
+from analyzer.calculator import sum_discounted_years
 
 class LCOECalculator:
     def __init__(self, file_path,  **kwargs):

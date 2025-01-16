@@ -2,12 +2,12 @@ import dash
 from dash import Dash, dcc, html, dash_table, Input, Output, State, callback
 import datetime
 from dash.dependencies import Input, Output, State
-import LCOH_calculator as lcoh
-from loader import *
+import analyzer.LCOH_calculator as lcoh
+from loader.loader import *
 import base64
 import io
-from calculator import *
-import lcoe_calculator as lcoe
+from analyzer.calculator import *
+import analyzer.lcoe_calculator as lcoe
 import plotly.graph_objects as go
 import numpy as np
 
