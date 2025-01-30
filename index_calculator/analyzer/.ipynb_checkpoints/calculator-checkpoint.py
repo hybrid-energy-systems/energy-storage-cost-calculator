@@ -130,6 +130,12 @@ def calculate_LCOS(
             (df["Variable"] == var_map["energy_storage_capacity"]) & (df["Year"] == year) & (df["est"] == est)
         ]["Value"].values[0]
 
+    # Use custom or dataframe-based lifetime years
+    if lifetime_years is None:
+        lifetime_years = df.loc[
+            (df["Variable"] == var_map["lifetime_years"]) & (df["Year"] == year) & (df["est"] == est)
+        ]["Value"].values[0]
+
     # Use custom or dataframe-based fixed O&M
     if fixed_o_m is None:
         fixed_o_m = df.loc[
@@ -142,8 +148,7 @@ def calculate_LCOS(
     
         # Adjust fixed O&M if it's a percentage of total investment
         if var_map["fixed_o_m"] == "Fixed O&M [% total investment]":
-            fixed_o_m = fixed_o_m * specific_investment * energy_storage_capacity * 1000000
-        
+            fixed_o_m = fixed_o_m * specific_investment * 1000 / lifetime_years / 100
 
     # Use custom or dataframe-based variable O&M
     if variable_o_m is None:
@@ -168,12 +173,7 @@ def calculate_LCOS(
                 
     if(lifetime_cycles == 0 and db_name == "181 Vanadium Redox Flow Battery"):
         lifetime_cycles = 13000 # https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2017/Oct/IRENA_Electricity_Storage_Costs_2017.pdf#page=124
-    
-    # Use custom or dataframe-based lifetime years
-    if lifetime_years is None:
-        lifetime_years = df.loc[
-            (df["Variable"] == var_map["lifetime_years"]) & (df["Year"] == year) & (df["est"] == est)
-        ]["Value"].values[0]
+
 
     # Use custom or dataframe-based construction years
     if construction_years is None:
@@ -207,7 +207,7 @@ def calculate_LCOS(
             + sum_discounted_years(annual_charging, lifetime_years, construction_years, discount_rate))
         / sum_discounted_years(annual_energy_output, lifetime_years, construction_years, discount_rate)
     )
-
+    
     return LCOS  # Return the calculated LCOS (EUR/MWh)
 
 def calculate_LCOE(
