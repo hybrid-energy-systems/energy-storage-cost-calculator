@@ -1,0 +1,42 @@
+# ----------------------------------------------------
+# FILE PATHS
+# ----------------------------------------------------
+paths:
+  scenario_data: "C:/Users/ducan/OneDrive - Universität zu Köln/Master_BAE_WS2223/Student_Assistant_IS3/energy-storage-cost-calculator/data/50Hertz_2050 (1).csv"
+  tech_database: "C:/Users/ducan/OneDrive - Universität zu Köln/Master_BAE_WS2223/Student_Assistant_IS3/energy-storage-cost-calculator/data/energy_storage_components_data_melted_long.csv"
+  solver_executable: "C:/Users/ducan/ampl/gurobi.exe"
+
+# ----------------------------------------------------
+# MODEL PARAMETERS
+# ----------------------------------------------------
+# Parameters that are passed directly into the Pyomo model
+model_params:
+  market:
+    lambda_d: 80       # Day-ahead market price [EUR/MWh]
+    lambda_up: 120     # Balancing price (upward) [EUR/MWh]
+    lambda_dw: 30      # Balancing price (downward) [EUR/MWh]
+  general:
+    producer_capacity: 80 # Emax, Producer capacity limit [MW]
+    discount_rate: 0.07   # Annual discount rate (r)
+
+# ----------------------------------------------------
+# EXPERIMENT DEFINITION
+# ----------------------------------------------------
+# This is the main control panel for deciding what to optimize. To run a different optimization,
+# just change the technologies, years, or scenarios here.
+experiment:
+  technologies_to_optimize:
+    Battery:
+      - ['Lithium-ion', 2015, 'ctrl']
+      - ['Vanadium RFB', 2015, 'ctrl']
+      - ['Na-S', 2015, 'ctrl']
+      - ['Na-NiCl2', 2015, 'ctrl']
+    Hydrogen Storage:
+      - ['LOHC', 2015, 'ctrl']
+      - ['Compressed H2 tanks', 2019, 'ctrl']
+    Fuel Cell:
+      - ['sofc', 2022, 'ctrl']
+      - ['pemfc', 2022, 'ctrl']
+    Electrolyzer:
+      - ['ael', 2022, 'ctrl']
+      - ['pem', 2022, 'ctrl']
