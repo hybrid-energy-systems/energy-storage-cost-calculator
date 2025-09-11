@@ -9,6 +9,7 @@ This repository contains a Python-based optimization tool for conducting techno-
 4.  [Quick Start Guide](#quick-start-guide)
 5.  [Configuration (`config.yaml`)](#configuration)
 6.  [Database Management](#database-management)
+7.  [Scenario generation process](#scenario-generation-process)
  
 
 ## Features
@@ -147,3 +148,42 @@ The required columns are:
 | `Cluster_Prob` | float     | The probability of occurrence for this specific representative day (cluster) within its season.             | `0.38`        |
 | `Scenario_ID`  | integer   | An identifier for a specific scenario (e.g., a specific wind/solar pattern) within that cluster.          | `1`           |
 | `Hour_0`...`Hour_23` | float     | The energy value (e.g., in MW) for each hour of the day for that specific scenario.                       | `15.7`        |
+
+### Scenario generation process
+1. Data Preparation
+    1. Import PV time series (e.g. TenneT.csv).
+    2. Select the PV generation column.
+    3. Remove nighttime values (set PV=0 for 22:00–04:00).
+    4. Optionally, rescale PV production to represent a single plant using capacity factors.
+
+2. Feature Engineering
+    1. Extract time features: year, hour, month, day of year.
+    2. Add cyclical encodings (sin/cos of hour).
+    3. Interaction feature (Hour × Month).
+
+3. Model Training
+    1. Use LightGBM regression to model PV output as a function of time features.
+    2. Chronological 80/20 split for train/test.
+    3. Evaluate model accuracy with 𝑅^2
+
+4. Future Forecast
+    1. Generate an hourly time index for the year 2040.
+   2.  Apply same features as above.
+    3. Predict PV output with trained LightGBM.
+    4. Clip negative predictions to zero.
+
+5. Season Assignment
+    1. Assign each day in 2040 to a season (Winter, Spring, Summer, Fall).
+    2. Create daily profiles (rows = days, columns = 24 hours).
+    3. Clustering Daily Profiles
+    4. Normalize daily profiles (each divided by its daily max).
+    5. Standardize and apply KMeans clustering (3 clusters per season).
+    6. Estimate probabilities of each cluster (relative frequency).
+    7. For each cluster, build PCA models to capture main variability.
+
+6. Scenario Generation
+    1. From each cluster’s PCA distribution:
+    2. Sample random realizations using multivariate normal.
+    3. Reconstruct daily PV profiles.
+    4. Force physically realistic corrections (negative → 0, night hours → 0).
+
