@@ -59,38 +59,40 @@ cd energy-storage-cost-calculator
 ```
 
 ### Step 2: Install Python Dependencies
-It is recommended to use a virtual environment. Install the core packages required for this tool using pip:
+It is recommended to use a virtual environment (e.g., `.venv`). Install the core packages required for this tool, including Jupyter support, using a single pip command:
 
 ```bash
-pip install pyomo amplpy pandas numpy matplotlib pyyaml openpyxl
+pip install pyomo amplpy pandas numpy matplotlib pyyaml openpyxl jupyter ipykernel
 ```
 
-### Step 3: Install a Solver
-This model is complex and requires a high-performance solver like Gurobi or CPLEX, which must be installed separately, in this case via AMPL Education License.
+#### For VS Code Users
+If you are using a virtual environment in Visual Studio Code, you need to register it as a Jupyter kernel so you can select it in your notebook:
 
-### Step 4: Configure the Solver Path
-You must provide the path to your solver's executable in the `config.yaml` file.
-```yaml
-# In config.yaml
-paths:
-  solver_executable: "C:/gurobi1002/win64/bin/gurobi.exe" # Example for Gurobi on Windows
+```bash
+python -m ipykernel install --user --name=.venv --display-name "Python (.venv)"
 ```
 
-**Important Note on Solvers:** The code is configured to call the solver using its direct executable path and `amplpy`. If your solver requires a different Pyomo interface (e.g., `solver_io='direct'`), you will need to adjust the `SolverFactory` call in the `main_experiment.ipynb` notebook accordingly.
+### Step 3: Install a Solver via AMPL
+This model is complex and requires a high-performance solver. The recommended method is to install it using the `amplpy` Python module, which simplifies licensing and path management.
+```bash
+# Install solver modules (e.g., Gurobi and CPLEX)
+python -m amplpy.modules install cplex gurobi
+
+# Activate your license (e.g., free community or academic license)
+python -m amplpy.modules activate <your-license-uuid>
+```
 
 ## Quick Start Guide
 
 Running an experiment involves three simple steps:
 
-1. **Configure Your Experiment in `config.yaml`**: Open the `config.yaml` file.
+1.  **Configure Your Experiment in `config.yaml`**: This file is the **single source of truth** for the main `experiment_runner.ipynb`.
+    * Open `config.yaml` and set the correct file paths for your scenario and technology data under the `paths:` section.
+    * Under the `experiment` section, define the list of technologies you want the model to choose from.
+    * Adjust market prices or the discount rate under `model_params` if needed.
+    * **Note**: Other utility notebooks (like `database_management.ipynb`) have their own internal paths for their specific tasks and do not affect the main optimization experiment.
 
-   * Set the correct file paths for your scenario data, technology database, and solver executable.
-
-   * Under the `experiment` section, define the list of technologies you want the model to choose from.
-
-   * Adjust market prices or the discount rate under `model_params` if needed.
-
-2. **Run the Main Notebook**: Open and run the cells in the `main_experiment.ipynb` Jupyter Notebook.
+2. **Run the Main Notebook**: Open and run the cells in the `experiment_runner.ipynb` Jupyter Notebook.
 
 3. **Analyze the Results**: The notebook will automatically execute the entire workflow:
 
@@ -108,7 +110,7 @@ Running an experiment involves three simple steps:
 
 This is the central control panel for the tool. It is divided into several sections:
 
-* **`paths`**: Specify the file locations for your input data and solver.
+* **`paths`**: Specify the file locations for your input data.
 
 * **`model_params`**: Define core economic and physical parameters of the model, such as market prices, the grid capacity limit (`Emax`), and the annual discount rate.
 

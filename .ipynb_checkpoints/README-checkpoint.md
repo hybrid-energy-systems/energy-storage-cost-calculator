@@ -1,2 +1,151 @@
-# energy-storage-cost-calculator
-Energy storage technologies database including calculators for LCoE, LCoH, LCoS and LCoD
+# Techno-Economic Optimization Tool for Hybrid Energy Systems
+
+This repository contains a Python-based optimization tool for conducting techno-economic analysis of hybrid energy storage systems. It uses Pyomo to model the system and a compatible solver (like Gurobi or CPLEX) to find the optimal combination of technologies and market bidding strategies. The primary goal is to generate a Pareto front that illustrates the trade-off between the total annualized cost of a system and the potential revenue it can generate by participating in electricity markets.
+
+## Table of Contents
+1.  [Features](#features)
+2.  [Project Structure](#project-structure)
+3.  [Installation](#installation)
+4.  [Quick Start Guide](#quick-start-guide)
+5.  [Configuration (`config.yaml`)](#configuration)
+6.  [Database Management](#database-management)
+ 
+
+## Features
+* **Dynamic Technology Selection**: Optimizes over a user-defined set of battery, hydrogen storage, electrolyzer, and fuel cell technologies.
+* **Database Driven**: All technology parameters are loaded from an external Excel database, making it easy to add or modify technologies.
+* **Stochastic Market Participation**: Models bidding in day-ahead and balancing markets under uncertainty using scenario data.
+* **Pareto Front Generation**: Uses the epsilon-constraint method to automatically generate a Pareto front of optimal solutions, trading off cost vs. revenue.
+* **Modular Codebase**: Separates data loading, model building, and experimental execution for clarity and maintainability.
+* **Centralized Configuration**: All experimental parameters are controlled from a single `config.yaml` file.
+
+## Project Structure
+The project is organized to separate logic, data, and experiments, with key files involving:
+
+```text
+/
+|-- /data/
+|   |-- 50Hertz_2050 (1).csv  # Example scenario data for renewable energy production
+|   |-- energy_storage_components_data_melted_long.csv # Long Database of all technology parameters for the Model
+|   |-- energy_storage_components_data.xlsx # Wide Readable Database of all technology parameters
+|
+|-- /src/
+|   |-- data_loader.py        # Functions to load and process data from the /data folder.
+|   |-- data_cleaner.py       # Functions to clean data from the /data folder.
+|   |-- model.py              # Contains the core build_model function that defines the Pyomo model.
+|
+|-- config.yaml               # The main configuration file. EDIT THIS to set up your experiment.
+|-- experiment_runner.ipynb   # The main Jupyter Notebook to run experiments and visualize results.
+|-- README.md                 # This documentation file.
+|-- database_management.ipynb # The Jupyter Notebook to convert manually edited database into long format for automatic processing.
+
+|-- /scenario_generation2/    # The forecasting approach to generate the scenario data.
+|-- /archive/                 # Archive of the project including old notebooks and beginning exploration.
+```
+
+
+## Installation
+Follow these steps to set up your environment.
+
+### Prerequisites
+* Python 3.8+
+* A powerful MILP (Mixed-Integer Linear Programming) solver e.g. **Gurobi**.
+
+### Step 1: Clone the Repository
+Open your terminal, navigate to your desired directory, and clone this repository:
+```bash
+git clone https://github.com/ducanhnguyen99/energy-storage-cost-calculator.git
+cd energy-storage-cost-calculator
+```
+
+### Step 2: Install Python Dependencies
+It is recommended to use a virtual environment (e.g., `.venv`). Install the core packages required for this tool, including Jupyter support, using a single pip command:
+
+```bash
+pip install pyomo amplpy pandas numpy matplotlib pyyaml openpyxl jupyter ipykernel
+```
+
+#### For VS Code Users
+If you are using a virtual environment in Visual Studio Code, you need to register it as a Jupyter kernel so you can select it in your notebook:
+
+```bash
+python -m ipykernel install --user --name=.venv --display-name "Python (.venv)"
+```
+
+### Step 3: Install a Solver via AMPL
+This model is complex and requires a high-performance solver. The recommended method is to install it using the `amplpy` Python module, which simplifies licensing and path management.
+```bash
+# Install solver modules (e.g., Gurobi and CPLEX)
+python -m amplpy.modules install cplex gurobi
+
+# Activate your license (e.g., free community or academic license)
+python -m amplpy.modules activate <your-license-uuid>
+```
+
+## Quick Start Guide
+
+Running an experiment involves three simple steps:
+
+1.  **Configure Your Experiment in `config.yaml`**: This file is the **single source of truth** for the main `experiment_runner.ipynb`.
+    * Open `config.yaml` and set the correct file paths for your scenario and technology data under the `paths:` section.
+    * Under the `experiment` section, define the list of technologies you want the model to choose from.
+    * Adjust market prices or the discount rate under `model_params` if needed.
+    * **Note**: Other utility notebooks (like `database_management.ipynb`) have their own internal paths for their specific tasks and do not affect the main optimization experiment.
+
+2. **Run the Main Notebook**: Open and run the cells in the `experiment_runner.ipynb` Jupyter Notebook.
+
+3. **Analyze the Results**: The notebook will automatically execute the entire workflow:
+
+   * Load all data based on your configuration.
+
+   * Build the Pyomo optimization model.
+
+   * Determine the optimal range for the cost vs. revenue trade-off.
+
+   * Run the optimization loop to generate the Pareto front.
+
+   * Display a table of results and generate a plot visualizing the Pareto front, with points colored by the chosen technology combination.
+
+## Configuration (`config.yaml`)
+
+This is the central control panel for the tool. It is divided into several sections:
+
+* **`paths`**: Specify the file locations for your input data.
+
+* **`model_params`**: Define core economic and physical parameters of the model, such as market prices, the grid capacity limit (`Emax`), and the annual discount rate.
+
+* **`experiment`**: The most important section. Here you define the `technologies_to_optimize` by providing a list of tuples `['tech_name', year, 'scenario']` for each component type (Battery, Fuel Cell, etc.). The model will only consider these technologies in its optimization.
+
+
+## Database Management
+
+This section details the structure and management of the input data files. The model's flexibility is entirely dependent on the correct formatting of these files.
+
+### Technology Database (`energy_storage_components_data_melted_long.csv`)
+
+This file is the core of the model's techno-economic data. It uses a "long" or "melted" data format, which is essential for allowing the `data_loader.py` script to flexibly filter and select any combination of technologies, years, and scenarios. A utility notebook, `database_management.ipynb`, is provided to help convert a more human-readable wide-format Excel sheet into this required long format. One can very easily add additional technology scenarios or experiments, e.g. adjusting for different scenarios where a technology might become more feasible due to better capacity and lower price. To do this, simply add another row in the easily readable Excel file `energy_storage_components_data.xlsx`, specifying all values in their respective units, as they are all required for calculation.
+
+The required columns are:
+
+| Column      | Data Type | Description                                                                                             | Example                    |
+| :---------- | :-------- | :------------------------------------------------------------------------------------------------------ | :------------------------- |
+| `component` | string    | The high-level category of the technology. Must match the keys in the `config.yaml` experiment section. | `Battery`                  |
+| `tech_name` | string    | The specific name of the technology.                                                                    | `Lithium-ion`              |
+| `year`      | integer   | The year for which the data is valid (e.g., for cost projections).                                      | `2015`                     |
+| `est`       | string    | The estimation scenario for the data (e.g., 'ctrl' for central, 'high' for high cost).                  | `ctrl`                     |
+| `variable`  | string    | The name of the parameter. **Must exactly match** the names used in `data_loader.py`.                   | `capex_meur`               |
+| `value`     | float     | The numerical value of the parameter.                                                                   | `0.35`                     |
+
+### Scenario Data (`50Hertz_2050 (1).csv`)
+
+This file provides the stochastic input for the model, representing uncertain renewable energy generation across different representative days and scenarios.
+
+The required columns are:
+
+| Column         | Data Type | Description                                                                                               | Example       |
+| :------------- | :-------- | :-------------------------------------------------------------------------------------------------------- | :------------ |
+| `Season`       | string    | The season for the representative day.                                                                    | `Spring`      |
+| `Cluster`      | integer   | An identifier for the representative day (cluster) within that season.                                    | `1`           |
+| `Cluster_Prob` | float     | The probability of occurrence for this specific representative day (cluster) within its season.             | `0.38`        |
+| `Scenario_ID`  | integer   | An identifier for a specific scenario (e.g., a specific wind/solar pattern) within that cluster.          | `1`           |
+| `Hour_0`...`Hour_23` | float     | The energy value (e.g., in MW) for each hour of the day for that specific scenario.                       | `15.7`        |

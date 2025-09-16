@@ -4,7 +4,10 @@
 paths:
   scenario_data: "C:/Users/ducan/OneDrive - Universität zu Köln/Master_BAE_WS2223/Student_Assistant_IS3/energy-storage-cost-calculator/data/50Hertz_2050 (1).csv"
   tech_database: "C:/Users/ducan/OneDrive - Universität zu Köln/Master_BAE_WS2223/Student_Assistant_IS3/energy-storage-cost-calculator/data/energy_storage_components_data_melted_long.csv"
-  solver_executable: "C:/Users/ducan/ampl/gurobi.exe"
+  # This path is often NOT needed if you installed the solver via amplpy.modules.
+  # Leave it blank or comment it out first. Only fill this in if Pyomo cannot
+  # find your solver automatically (e.g., for a standalone installation).
+  solver_executable: "" # for example "C:/Users/<change_to_your_user_name>/ampl/gurobi.exe"
 
 # ----------------------------------------------------
 # MODEL PARAMETERS
