@@ -2,12 +2,18 @@
 # FILE PATHS
 # ----------------------------------------------------
 paths:
-  scenario_data: "C:/Users/ducan/OneDrive - Universität zu Köln/Master_BAE_WS2223/Student_Assistant_IS3/energy-storage-cost-calculator/data/50Hertz_2050 (1).csv"
-  tech_database: "C:/Users/ducan/OneDrive - Universität zu Köln/Master_BAE_WS2223/Student_Assistant_IS3/energy-storage-cost-calculator/data/energy_storage_components_data_melted_long.csv"
   # This path is often NOT needed if you installed the solver via amplpy.modules.
   # Leave it blank or comment it out first. Only fill this in if Pyomo cannot
-  # find your solver automatically (e.g., for a standalone installation).
-  solver_executable: "" # for example "C:/Users/<change_to_your_user_name>/ampl/gurobi.exe"
+  # find your solver automatically.  # This path is often NOT needed if you installed the solver via amplpy.modules.
+  # Leave it blank or comment it out first. Only fill this in if Pyomo cannot
+  # find your solver automatically.
+  solver_executable: "C:/Users/ducan/ampl/gurobi.exe" # for example "C:/Users/<change_to_your_user_name>/ampl/gurobi.exe"
+
+  # these paths are predefined, only change if you use other files for scenario or tech database in the same format
+  scenario_data: "data/50Hertz_2050 (1).csv"
+  tech_database: "data/energy_storage_components_data_melted_long.csv"
+
+
 
 # ----------------------------------------------------
 # MODEL PARAMETERS
@@ -21,6 +27,7 @@ model_params:
   general:
     producer_capacity: 80 # Emax, Producer capacity limit [MW]
     discount_rate: 0.07   # Annual discount rate (r)
+    epsilon_steps: 3
 
 # ----------------------------------------------------
 # EXPERIMENT DEFINITION
