@@ -1,521 +1,531 @@
 component,source_link,tech_name,year,est,notes,date_added,variable,value
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2025-09-09,storage_capacity_mwh,3.2
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2025-09-09,storage_capacity_mwh,6.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2025-09-09,storage_capacity_mwh,5.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Upper,,2025-09-09,storage_capacity_mwh,9.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2030,ctrl,,2025-09-09,storage_capacity_mwh,7.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2040,ctrl,,2025-09-09,storage_capacity_mwh,8.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,ctrl,,2025-09-09,storage_capacity_mwh,8.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Lower,,2025-09-09,storage_capacity_mwh,7.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Upper,,2025-09-09,storage_capacity_mwh,12.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2015,ctrl,,2025-09-09,storage_capacity_mwh,2.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,ctrl,,2025-09-09,storage_capacity_mwh,2.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Lower,,2025-09-09,storage_capacity_mwh,0.4
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Upper,,2025-09-09,storage_capacity_mwh,800.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2030,ctrl,,2025-09-09,storage_capacity_mwh,2.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,ctrl,,2025-09-09,storage_capacity_mwh,2.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Lower,,2025-09-09,storage_capacity_mwh,0.4
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Upper,,2025-09-09,storage_capacity_mwh,800.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2015,ctrl,,2025-09-09,storage_capacity_mwh,250.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,ctrl,,2025-09-09,storage_capacity_mwh,300.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Lower,,2025-09-09,storage_capacity_mwh,30.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Upper,,2025-09-09,storage_capacity_mwh,3000.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2030,ctrl,,2025-09-09,storage_capacity_mwh,300.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,ctrl,,2025-09-09,storage_capacity_mwh,300.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Lower,,2025-09-09,storage_capacity_mwh,30.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2015,ctrl,,2025-09-09,storage_capacity_mwh,4.43
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,ctrl,,2025-09-09,storage_capacity_mwh,4.15
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Lower,,2025-09-09,storage_capacity_mwh,3.11
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Upper,,2025-09-09,storage_capacity_mwh,5.19
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2030,ctrl,,2025-09-09,storage_capacity_mwh,4.15
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,ctrl,,2025-09-09,storage_capacity_mwh,4.15
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Lower,,2025-09-09,storage_capacity_mwh,3.11
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Upper,,2025-09-09,storage_capacity_mwh,5.19
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2015,ctrl,,2025-09-09,storage_capacity_mwh,7.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,ctrl,,2025-09-09,storage_capacity_mwh,7.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Lower,,2025-09-09,storage_capacity_mwh,7.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Upper,,2025-09-09,storage_capacity_mwh,7.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2030,ctrl,,2025-09-09,storage_capacity_mwh,7.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2040,ctrl,,2025-09-09,storage_capacity_mwh,7.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,ctrl,,2025-09-09,storage_capacity_mwh,7.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Lower,,2025-09-09,storage_capacity_mwh,7.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Upper,,2025-09-09,storage_capacity_mwh,7.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2019,ctrl,,2025-09-09,storage_capacity_mwh,16.7
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,ctrl,,2025-09-09,storage_capacity_mwh,16.7
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Lower,,2025-09-09,storage_capacity_mwh,16.7
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Upper,,2025-09-09,storage_capacity_mwh,16.7
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2030,ctrl,,2025-09-09,storage_capacity_mwh,16.7
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2040,ctrl,,2025-09-09,storage_capacity_mwh,16.7
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,ctrl,,2025-09-09,storage_capacity_mwh,16.7
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Lower,,2025-09-09,storage_capacity_mwh,16.7
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Upper,,2025-09-09,storage_capacity_mwh,16.7
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2025-09-09,charge_mw,1.6
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2025-09-09,charge_mw,3.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2025-09-09,charge_mw,2.7
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Upper,,2025-09-09,charge_mw,3.5
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2030,ctrl,,2025-09-09,charge_mw,3.5
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2040,ctrl,,2025-09-09,charge_mw,4.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,ctrl,,2025-09-09,charge_mw,4.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Lower,,2025-09-09,charge_mw,3.7
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Upper,,2025-09-09,charge_mw,4.7
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2015,ctrl,,2025-09-09,charge_mw,0.5
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,ctrl,,2025-09-09,charge_mw,0.5
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Lower,,2025-09-09,charge_mw,0.1
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Upper,,2025-09-09,charge_mw,200.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2030,ctrl,,2025-09-09,charge_mw,0.5
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,ctrl,,2025-09-09,charge_mw,0.5
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Lower,,2025-09-09,charge_mw,0.1
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Upper,,2025-09-09,charge_mw,200.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2015,ctrl,,2025-09-09,charge_mw,35.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,ctrl,,2025-09-09,charge_mw,50.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Lower,,2025-09-09,charge_mw,5.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Upper,,2025-09-09,charge_mw,500.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2030,ctrl,,2025-09-09,charge_mw,50.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,ctrl,,2025-09-09,charge_mw,50.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Lower,,2025-09-09,charge_mw,5.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2015,ctrl,,2025-09-09,charge_mw,0.42
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,ctrl,,2025-09-09,charge_mw,0.45
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Lower,,2025-09-09,charge_mw,0.34
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Upper,,2025-09-09,charge_mw,0.56
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2030,ctrl,,2025-09-09,charge_mw,0.45
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,ctrl,,2025-09-09,charge_mw,0.45
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Lower,,2025-09-09,charge_mw,0.34
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Upper,,2025-09-09,charge_mw,0.56
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2015,ctrl,,2025-09-09,charge_mw,0.3
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,ctrl,,2025-09-09,charge_mw,7.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Lower,,2025-09-09,charge_mw,2.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Upper,,2025-09-09,charge_mw,2.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2030,ctrl,,2025-09-09,charge_mw,34.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2040,ctrl,,2025-09-09,charge_mw,70.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,ctrl,,2025-09-09,charge_mw,300.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Lower,,2025-09-09,charge_mw,50.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Upper,,2025-09-09,charge_mw,500.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2019,ctrl,,2025-09-09,charge_mw,0.1
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,ctrl,,2025-09-09,charge_mw,0.095
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Lower,,2025-09-09,charge_mw,0.1
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Upper,,2025-09-09,charge_mw,0.99
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2030,ctrl,,2025-09-09,charge_mw,0.09000000000000001
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2040,ctrl,,2025-09-09,charge_mw,0.08000000000000002
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,ctrl,,2025-09-09,charge_mw,0.08000000000000002
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Lower,,2025-09-09,charge_mw,0.085
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Upper,,2025-09-09,charge_mw,0.08000000000000002
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2025-09-09,discharge_mw,9.6
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2025-09-09,discharge_mw,18.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2025-09-09,discharge_mw,16.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Upper,,2025-09-09,discharge_mw,21.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2030,ctrl,,2025-09-09,discharge_mw,21.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2040,ctrl,,2025-09-09,discharge_mw,24.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,ctrl,,2025-09-09,discharge_mw,24.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Lower,,2025-09-09,discharge_mw,22.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Upper,,2025-09-09,discharge_mw,28.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2015,ctrl,,2025-09-09,discharge_mw,0.5
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,ctrl,,2025-09-09,discharge_mw,0.5
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Lower,,2025-09-09,discharge_mw,0.1
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Upper,,2025-09-09,discharge_mw,200.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2030,ctrl,,2025-09-09,discharge_mw,0.5
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,ctrl,,2025-09-09,discharge_mw,0.5
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Lower,,2025-09-09,discharge_mw,0.1
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Upper,,2025-09-09,discharge_mw,200.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2015,ctrl,,2025-09-09,discharge_mw,35.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,ctrl,,2025-09-09,discharge_mw,50.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Lower,,2025-09-09,discharge_mw,5.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Upper,,2025-09-09,discharge_mw,500.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2030,ctrl,,2025-09-09,discharge_mw,50.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,ctrl,,2025-09-09,discharge_mw,50.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Lower,,2025-09-09,discharge_mw,5.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2015,ctrl,,2025-09-09,discharge_mw,1.13
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,ctrl,,2025-09-09,discharge_mw,1.2
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Lower,,2025-09-09,discharge_mw,0.9
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Upper,,2025-09-09,discharge_mw,1.5
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2030,ctrl,,2025-09-09,discharge_mw,1.2
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,ctrl,,2025-09-09,discharge_mw,1.2
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Lower,,2025-09-09,discharge_mw,0.9
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Upper,,2025-09-09,discharge_mw,1.5
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2015,ctrl,,2025-09-09,discharge_mw,0.1
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,ctrl,,2025-09-09,discharge_mw,2.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Lower,,2025-09-09,discharge_mw,0.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Upper,,2025-09-09,discharge_mw,0.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2030,ctrl,,2025-09-09,discharge_mw,5.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2040,ctrl,,2025-09-09,discharge_mw,10.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,ctrl,,2025-09-09,discharge_mw,50.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Lower,,2025-09-09,discharge_mw,0.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Upper,,2025-09-09,discharge_mw,0.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2019,ctrl,,2025-09-09,discharge_mw,0.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,ctrl,,2025-09-09,discharge_mw,0.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Lower,,2025-09-09,discharge_mw,0.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Upper,,2025-09-09,discharge_mw,0.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2030,ctrl,,2025-09-09,discharge_mw,0.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2040,ctrl,,2025-09-09,discharge_mw,0.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,ctrl,,2025-09-09,discharge_mw,0.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Lower,,2025-09-09,discharge_mw,0.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Upper,,2025-09-09,discharge_mw,0.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2025-09-09,capex_meur,4.382909440000001
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2025-09-09,capex_meur,6.648376799999999
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2025-09-09,capex_meur,4.67896
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Upper,,2025-09-09,capex_meur,17.5046274
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2030,ctrl,,2025-09-09,capex_meur,4.6300436
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2040,ctrl,,2025-09-09,capex_meur,3.3518368
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,ctrl,,2025-09-09,capex_meur,2.169336
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Lower,,2025-09-09,capex_meur,1.2356708
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Upper,,2025-09-09,capex_meur,12.44178
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2015,ctrl,,2025-09-09,capex_meur,1.5951
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,ctrl,,2025-09-09,capex_meur,1.27608
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Lower,,2025-09-09,capex_meur,0.2254408
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Upper,,2025-09-09,capex_meur,978.3279999999997
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2030,ctrl,,2025-09-09,capex_meur,0.7443799999999999
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,ctrl,,2025-09-09,capex_meur,0.7018439999999999
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Lower,,2025-09-09,capex_meur,0.127608
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Upper,,2025-09-09,capex_meur,493.4175999999999
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2015,ctrl,,2025-09-09,capex_meur,122.291
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,ctrl,,2025-09-09,capex_meur,118.0374
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Lower,,2025-09-09,capex_meur,7.975499999999999
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Upper,,2025-09-09,capex_meur,2328.846
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2030,ctrl,,2025-09-09,capex_meur,73.3746
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,ctrl,,2025-09-09,capex_meur,63.80399999999999
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Lower,,2025-09-09,capex_meur,4.14726
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2015,ctrl,,2025-09-09,capex_meur,4.710862
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,ctrl,,2025-09-09,capex_meur,1.8535062
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Lower,,2025-09-09,capex_meur,1.05829568
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Upper,,2025-09-09,capex_meur,2.92509438
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2030,ctrl,,2025-09-09,capex_meur,1.1474086
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,ctrl,,2025-09-09,capex_meur,1.0150153
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Lower,,2025-09-09,capex_meur,0.5952913199999998
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Upper,,2025-09-09,capex_meur,1.6557138
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2015,ctrl,,2025-09-09,capex_meur,0.006252791999999999
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,ctrl,,2025-09-09,capex_meur,0.006252791999999999
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Lower,,2025-09-09,capex_meur,0.006252791999999999
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Upper,,2025-09-09,capex_meur,0.006252791999999999
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2030,ctrl,,2025-09-09,capex_meur,0.0037219
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2040,ctrl,,2025-09-09,capex_meur,0.00334971
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,ctrl,,2025-09-09,capex_meur,0.00297752
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Lower,,2025-09-09,capex_meur,0.00297752
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Upper,,2025-09-09,capex_meur,0.00223314
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2019,ctrl,,2025-09-09,capex_meur,1.01225046
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,ctrl,,2025-09-09,capex_meur,1.01225046
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Lower,,2025-09-09,capex_meur,1.01225046
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Upper,,2025-09-09,capex_meur,1.01225046
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2030,ctrl,,2025-09-09,capex_meur,0.7975468097999998
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2040,ctrl,,2025-09-09,capex_meur,0.480382102512
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,ctrl,,2025-09-09,capex_meur,0.37293438
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Lower,,2025-09-09,capex_meur,0.6259969949999998
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Upper,,2025-09-09,capex_meur,0.37293438
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2025-09-09,fixed_om_per_mw_annual,574.236
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2025-09-09,fixed_om_per_mw_annual,574.236
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2025-09-09,fixed_om_per_mw_annual,478.53
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Upper,,2025-09-09,fixed_om_per_mw_annual,574.236
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2030,ctrl,,2025-09-09,fixed_om_per_mw_annual,574.236
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2040,ctrl,,2025-09-09,fixed_om_per_mw_annual,574.236
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,ctrl,,2025-09-09,fixed_om_per_mw_annual,574.236
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Lower,,2025-09-09,fixed_om_per_mw_annual,425.36
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Upper,,2025-09-09,fixed_om_per_mw_annual,574.236
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2015,ctrl,,2025-09-09,fixed_om_per_mw_annual,3190.2
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,ctrl,,2025-09-09,fixed_om_per_mw_annual,2552.16
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Lower,,2025-09-09,fixed_om_per_mw_annual,3005.877333333333
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Upper,,2025-09-09,fixed_om_per_mw_annual,8719.879999999997
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2030,ctrl,,2025-09-09,fixed_om_per_mw_annual,1116.57
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,ctrl,,2025-09-09,fixed_om_per_mw_annual,1052.766
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Lower,,2025-09-09,fixed_om_per_mw_annual,957.06
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Upper,,2025-09-09,fixed_om_per_mw_annual,2389.991499999999
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2015,ctrl,,2025-09-09,fixed_om_per_mw_annual,3494.028571428571
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,ctrl,,2025-09-09,fixed_om_per_mw_annual,1863.748421052632
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Lower,,2025-09-09,fixed_om_per_mw_annual,1276.08
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Upper,,2025-09-09,fixed_om_per_mw_annual,11976.92228571428
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2030,ctrl,,2025-09-09,fixed_om_per_mw_annual,917.1825
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,ctrl,,2025-09-09,fixed_om_per_mw_annual,797.5499999999998
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Lower,,2025-09-09,fixed_om_per_mw_annual,473.9725714285714
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2015,ctrl,,2025-09-09,fixed_om_per_mw_annual,4168.904424778761
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,ctrl,,2025-09-09,fixed_om_per_mw_annual,1362.872205882353
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Lower,,2025-09-09,fixed_om_per_mw_annual,1175.884088888889
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Upper,,2025-09-09,fixed_om_per_mw_annual,1560.050336
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2030,ctrl,,2025-09-09,fixed_om_per_mw_annual,623.5916304347827
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,ctrl,,2025-09-09,fixed_om_per_mw_annual,551.63875
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Lower,,2025-09-09,fixed_om_per_mw_annual,496.0760999999999
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Upper,,2025-09-09,fixed_om_per_mw_annual,668.9752727272727
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2015,ctrl,,2025-09-09,fixed_om_per_mw_annual,3.799553721599999e-05
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,ctrl,,2025-09-09,fixed_om_per_mw_annual,3.799553721599999e-05
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Lower,,2025-09-09,fixed_om_per_mw_annual,3.799553721599999e-05
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Upper,,2025-09-09,fixed_om_per_mw_annual,3.799553721599999e-05
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2030,ctrl,,2025-09-09,fixed_om_per_mw_annual,2.26163912e-05
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2040,ctrl,,2025-09-09,fixed_om_per_mw_annual,2.035475208e-05
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,ctrl,,2025-09-09,fixed_om_per_mw_annual,1.809311296e-05
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Lower,,2025-09-09,fixed_om_per_mw_annual,1.809311296e-05
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Upper,,2025-09-09,fixed_om_per_mw_annual,1.356983472e-05
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2019,ctrl,,2025-09-09,fixed_om_per_mw_annual,638.04
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,ctrl,,2025-09-09,fixed_om_per_mw_annual,638.04
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Lower,,2025-09-09,fixed_om_per_mw_annual,638.04
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Upper,,2025-09-09,fixed_om_per_mw_annual,638.04
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2030,ctrl,,2025-09-09,fixed_om_per_mw_annual,531.6999999999999
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2040,ctrl,,2025-09-09,fixed_om_per_mw_annual,531.6999999999999
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,ctrl,,2025-09-09,fixed_om_per_mw_annual,425.36
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Lower,,2025-09-09,fixed_om_per_mw_annual,478.53
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Upper,,2025-09-09,fixed_om_per_mw_annual,319.02
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2025-09-09,var_om_per_mwh,2.23314
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2025-09-09,var_om_per_mwh,2.1268
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2025-09-09,var_om_per_mwh,0.42536
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Upper,,2025-09-09,var_om_per_mwh,5.955039999999999
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2030,ctrl,,2025-09-09,var_om_per_mwh,1.91412
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2040,ctrl,,2025-09-09,var_om_per_mwh,1.80778
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,ctrl,,2025-09-09,var_om_per_mwh,1.70144
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Lower,,2025-09-09,var_om_per_mwh,0.31902
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Upper,,2025-09-09,var_om_per_mwh,2.6585
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2015,ctrl,,2025-09-09,var_om_per_mwh,0.9570599999999999
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,ctrl,,2025-09-09,var_om_per_mwh,0.9570599999999999
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Lower,,2025-09-09,var_om_per_mwh,0.21268
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Upper,,2025-09-09,var_om_per_mwh,2.97752
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2030,ctrl,,2025-09-09,var_om_per_mwh,0.9570599999999999
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,ctrl,,2025-09-09,var_om_per_mwh,0.9570599999999999
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Lower,,2025-09-09,var_om_per_mwh,0.21268
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Upper,,2025-09-09,var_om_per_mwh,2.97752
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2015,ctrl,,2025-09-09,var_om_per_mwh,1.91412
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,ctrl,,2025-09-09,var_om_per_mwh,1.91412
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Lower,,2025-09-09,var_om_per_mwh,0.31902
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Upper,,2025-09-09,var_om_per_mwh,5.955039999999999
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2030,ctrl,,2025-09-09,var_om_per_mwh,1.91412
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,ctrl,,2025-09-09,var_om_per_mwh,1.91412
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Lower,,2025-09-09,var_om_per_mwh,0.31902
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2015,ctrl,,2025-09-09,var_om_per_mwh,0.6380399999999999
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,ctrl,,2025-09-09,var_om_per_mwh,0.6380399999999999
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Lower,,2025-09-09,var_om_per_mwh,0.42536
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Upper,,2025-09-09,var_om_per_mwh,2.23314
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2030,ctrl,,2025-09-09,var_om_per_mwh,0.6380399999999999
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,ctrl,,2025-09-09,var_om_per_mwh,0.6380399999999999
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Lower,,2025-09-09,var_om_per_mwh,0.42536
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Upper,,2025-09-09,var_om_per_mwh,2.23314
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2015,ctrl,,2025-09-09,var_om_per_mwh,9.498884303999997e-06
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,ctrl,,2025-09-09,var_om_per_mwh,9.498884303999997e-06
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Lower,,2025-09-09,var_om_per_mwh,9.498884303999997e-06
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Upper,,2025-09-09,var_om_per_mwh,9.498884303999997e-06
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2030,ctrl,,2025-09-09,var_om_per_mwh,5.654097799999999e-06
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2040,ctrl,,2025-09-09,var_om_per_mwh,5.088688019999999e-06
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,ctrl,,2025-09-09,var_om_per_mwh,4.52327824e-06
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Lower,,2025-09-09,var_om_per_mwh,4.52327824e-06
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Upper,,2025-09-09,var_om_per_mwh,3.392458679999999e-06
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2019,ctrl,,2025-09-09,var_om_per_mwh,0.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,ctrl,,2025-09-09,var_om_per_mwh,0.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Lower,,2025-09-09,var_om_per_mwh,0.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Upper,,2025-09-09,var_om_per_mwh,0.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2030,ctrl,,2025-09-09,var_om_per_mwh,0.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2040,ctrl,,2025-09-09,var_om_per_mwh,0.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,ctrl,,2025-09-09,var_om_per_mwh,0.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Lower,,2025-09-09,var_om_per_mwh,0.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Upper,,2025-09-09,var_om_per_mwh,0.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2025-09-09,charge_efficiency,0.98
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2025-09-09,charge_efficiency,0.98
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2025-09-09,charge_efficiency,0.98
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Upper,,2025-09-09,charge_efficiency,0.985
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2030,ctrl,,2025-09-09,charge_efficiency,0.985
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2040,ctrl,,2025-09-09,charge_efficiency,0.985
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,ctrl,,2025-09-09,charge_efficiency,0.985
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Lower,,2025-09-09,charge_efficiency,0.98
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Upper,,2025-09-09,charge_efficiency,0.99
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2015,ctrl,,2025-09-09,charge_efficiency,0.8831760866327847
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,ctrl,,2025-09-09,charge_efficiency,0.8831760866327847
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Lower,,2025-09-09,charge_efficiency,0.7874007874011811
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Upper,,2025-09-09,charge_efficiency,0.938083151964686
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2030,ctrl,,2025-09-09,charge_efficiency,0.8831760866327847
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,ctrl,,2025-09-09,charge_efficiency,0.8831760866327847
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Lower,,2025-09-09,charge_efficiency,0.8185352771872451
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Upper,,2025-09-09,charge_efficiency,0.9746794344808963
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2015,ctrl,,2025-09-09,charge_efficiency,0.9110433579144299
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,ctrl,,2025-09-09,charge_efficiency,0.9110433579144299
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Lower,,2025-09-09,charge_efficiency,0.8426149773176358
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Upper,,2025-09-09,charge_efficiency,0.9591663046625439
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2030,ctrl,,2025-09-09,charge_efficiency,0.9219544457292888
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,ctrl,,2025-09-09,charge_efficiency,0.9219544457292888
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Lower,,2025-09-09,charge_efficiency,0.8602325267042626
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2015,ctrl,,2025-09-09,charge_efficiency,0.9327379053088815
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,ctrl,,2025-09-09,charge_efficiency,0.9327379053088815
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Lower,,2025-09-09,charge_efficiency,0.9
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Upper,,2025-09-09,charge_efficiency,0.9643650760992956
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2030,ctrl,,2025-09-09,charge_efficiency,0.9327379053088815
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,ctrl,,2025-09-09,charge_efficiency,0.9327379053088815
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Lower,,2025-09-09,charge_efficiency,0.9110433579144299
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Upper,,2025-09-09,charge_efficiency,0.9746794344808963
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2015,ctrl,,2025-09-09,charge_efficiency,0.72
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,ctrl,,2025-09-09,charge_efficiency,0.72
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Lower,,2025-09-09,charge_efficiency,0.8660254037844386
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Upper,,2025-09-09,charge_efficiency,0.8660254037844386
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2030,ctrl,,2025-09-09,charge_efficiency,0.74
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2040,ctrl,,2025-09-09,charge_efficiency,0.75
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,ctrl,,2025-09-09,charge_efficiency,0.75
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Lower,,2025-09-09,charge_efficiency,0.8660254037844386
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Upper,,2025-09-09,charge_efficiency,0.8660254037844386
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2019,ctrl,,2025-09-09,charge_efficiency,0.8828762720942689
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,ctrl,,2025-09-09,charge_efficiency,0.8828762720942689
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Lower,,2025-09-09,charge_efficiency,0.8828762720942689
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Upper,,2025-09-09,charge_efficiency,0.8828762720942689
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2030,ctrl,,2025-09-09,charge_efficiency,0.8896222342147868
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2040,ctrl,,2025-09-09,charge_efficiency,0.8964709081022295
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,ctrl,,2025-09-09,charge_efficiency,0.9024247400109469
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Lower,,2025-09-09,charge_efficiency,0.8974578116494285
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Upper,,2025-09-09,charge_efficiency,0.9024247400109469
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2025-09-09,discharge_efficiency,0.97
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2025-09-09,discharge_efficiency,0.97
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2025-09-09,discharge_efficiency,0.97
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Upper,,2025-09-09,discharge_efficiency,0.98
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2030,ctrl,,2025-09-09,discharge_efficiency,0.975
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2040,ctrl,,2025-09-09,discharge_efficiency,0.975
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,ctrl,,2025-09-09,discharge_efficiency,0.975
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Lower,,2025-09-09,discharge_efficiency,0.97
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Upper,,2025-09-09,discharge_efficiency,0.98
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2015,ctrl,,2025-09-09,discharge_efficiency,0.8831760866327847
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,ctrl,,2025-09-09,discharge_efficiency,0.8831760866327847
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Lower,,2025-09-09,discharge_efficiency,0.7874007874011811
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Upper,,2025-09-09,discharge_efficiency,0.938083151964686
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2030,ctrl,,2025-09-09,discharge_efficiency,0.8831760866327847
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,ctrl,,2025-09-09,discharge_efficiency,0.8831760866327847
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Lower,,2025-09-09,discharge_efficiency,0.8185352771872451
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Upper,,2025-09-09,discharge_efficiency,0.9746794344808963
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2015,ctrl,,2025-09-09,discharge_efficiency,0.9110433579144299
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,ctrl,,2025-09-09,discharge_efficiency,0.9110433579144299
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Lower,,2025-09-09,discharge_efficiency,0.8426149773176358
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Upper,,2025-09-09,discharge_efficiency,0.9591663046625439
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2030,ctrl,,2025-09-09,discharge_efficiency,0.9219544457292888
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,ctrl,,2025-09-09,discharge_efficiency,0.9219544457292888
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Lower,,2025-09-09,discharge_efficiency,0.8602325267042626
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2015,ctrl,,2025-09-09,discharge_efficiency,0.9327379053088815
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,ctrl,,2025-09-09,discharge_efficiency,0.9327379053088815
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Lower,,2025-09-09,discharge_efficiency,0.9
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Upper,,2025-09-09,discharge_efficiency,0.9643650760992956
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2030,ctrl,,2025-09-09,discharge_efficiency,0.9327379053088815
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,ctrl,,2025-09-09,discharge_efficiency,0.9327379053088815
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Lower,,2025-09-09,discharge_efficiency,0.9110433579144299
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Upper,,2025-09-09,discharge_efficiency,0.9746794344808963
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2015,ctrl,,2025-09-09,discharge_efficiency,1.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,ctrl,,2025-09-09,discharge_efficiency,1.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Lower,,2025-09-09,discharge_efficiency,1.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Upper,,2025-09-09,discharge_efficiency,1.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2030,ctrl,,2025-09-09,discharge_efficiency,1.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2040,ctrl,,2025-09-09,discharge_efficiency,1.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,ctrl,,2025-09-09,discharge_efficiency,1.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Lower,,2025-09-09,discharge_efficiency,1.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Upper,,2025-09-09,discharge_efficiency,1.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2019,ctrl,,2025-09-09,discharge_efficiency,1.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,ctrl,,2025-09-09,discharge_efficiency,1.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Lower,,2025-09-09,discharge_efficiency,1.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Upper,,2025-09-09,discharge_efficiency,1.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2030,ctrl,,2025-09-09,discharge_efficiency,1.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2040,ctrl,,2025-09-09,discharge_efficiency,1.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,ctrl,,2025-09-09,discharge_efficiency,1.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Lower,,2025-09-09,discharge_efficiency,1.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Upper,,2025-09-09,discharge_efficiency,1.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2025-09-09,roundtrip_efficiency,0.95
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2025-09-09,roundtrip_efficiency,0.95
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2025-09-09,roundtrip_efficiency,0.95
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Upper,,2025-09-09,roundtrip_efficiency,0.96
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2030,ctrl,,2025-09-09,roundtrip_efficiency,0.96
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2040,ctrl,,2025-09-09,roundtrip_efficiency,0.96
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,ctrl,,2025-09-09,roundtrip_efficiency,0.96
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Lower,,2025-09-09,roundtrip_efficiency,0.95
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Upper,,2025-09-09,roundtrip_efficiency,0.97
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2015,ctrl,,2025-09-09,roundtrip_efficiency,0.78
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,ctrl,,2025-09-09,roundtrip_efficiency,0.78
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Lower,,2025-09-09,roundtrip_efficiency,0.62
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Upper,,2025-09-09,roundtrip_efficiency,0.88
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2030,ctrl,,2025-09-09,roundtrip_efficiency,0.78
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,ctrl,,2025-09-09,roundtrip_efficiency,0.78
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Lower,,2025-09-09,roundtrip_efficiency,0.67
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Upper,,2025-09-09,roundtrip_efficiency,0.95
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2015,ctrl,,2025-09-09,roundtrip_efficiency,0.83
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,ctrl,,2025-09-09,roundtrip_efficiency,0.83
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Lower,,2025-09-09,roundtrip_efficiency,0.71
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Upper,,2025-09-09,roundtrip_efficiency,0.92
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2030,ctrl,,2025-09-09,roundtrip_efficiency,0.85
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,ctrl,,2025-09-09,roundtrip_efficiency,0.85
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Lower,,2025-09-09,roundtrip_efficiency,0.74
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2015,ctrl,,2025-09-09,roundtrip_efficiency,0.87
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,ctrl,,2025-09-09,roundtrip_efficiency,0.87
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Lower,,2025-09-09,roundtrip_efficiency,0.81
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Upper,,2025-09-09,roundtrip_efficiency,0.93
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2030,ctrl,,2025-09-09,roundtrip_efficiency,0.87
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,ctrl,,2025-09-09,roundtrip_efficiency,0.87
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Lower,,2025-09-09,roundtrip_efficiency,0.83
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Upper,,2025-09-09,roundtrip_efficiency,0.95
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2015,ctrl,,2025-09-09,roundtrip_efficiency,0.72
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,ctrl,,2025-09-09,roundtrip_efficiency,0.72
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Lower,,2025-09-09,roundtrip_efficiency,0.75
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Upper,,2025-09-09,roundtrip_efficiency,0.75
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2030,ctrl,,2025-09-09,roundtrip_efficiency,0.74
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2040,ctrl,,2025-09-09,roundtrip_efficiency,0.75
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,ctrl,,2025-09-09,roundtrip_efficiency,0.75
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Lower,,2025-09-09,roundtrip_efficiency,0.75
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Upper,,2025-09-09,roundtrip_efficiency,0.75
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2019,ctrl,,2025-09-09,roundtrip_efficiency,0.8828762720942689
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,ctrl,,2025-09-09,roundtrip_efficiency,0.8828762720942689
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Lower,,2025-09-09,roundtrip_efficiency,0.8828762720942689
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Upper,,2025-09-09,roundtrip_efficiency,0.8828762720942689
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2030,ctrl,,2025-09-09,roundtrip_efficiency,0.8896222342147868
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2040,ctrl,,2025-09-09,roundtrip_efficiency,0.8964709081022295
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,ctrl,,2025-09-09,roundtrip_efficiency,0.9024247400109469
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Lower,,2025-09-09,roundtrip_efficiency,0.8974578116494285
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Upper,,2025-09-09,roundtrip_efficiency,0.9024247400109469
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2025-09-09,lifetime_years,15.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2025-09-09,lifetime_years,20.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2025-09-09,lifetime_years,15.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Upper,,2025-09-09,lifetime_years,25.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2030,ctrl,,2025-09-09,lifetime_years,25.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2040,ctrl,,2025-09-09,lifetime_years,30.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,ctrl,,2025-09-09,lifetime_years,30.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Lower,,2025-09-09,lifetime_years,20.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Upper,,2025-09-09,lifetime_years,45.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2015,ctrl,,2025-09-09,lifetime_years,20.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,ctrl,,2025-09-09,lifetime_years,20.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Lower,,2025-09-09,lifetime_years,6.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Upper,,2025-09-09,lifetime_years,23.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2030,ctrl,,2025-09-09,lifetime_years,20.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,ctrl,,2025-09-09,lifetime_years,20.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Lower,,2025-09-09,lifetime_years,8.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Upper,,2025-09-09,lifetime_years,32.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2015,ctrl,,2025-09-09,lifetime_years,15.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,ctrl,,2025-09-09,lifetime_years,19.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Lower,,2025-09-09,lifetime_years,10.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Upper,,2025-09-09,lifetime_years,28.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2030,ctrl,,2025-09-09,lifetime_years,24.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,ctrl,,2025-09-09,lifetime_years,24.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Lower,,2025-09-09,lifetime_years,14.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2015,ctrl,,2025-09-09,lifetime_years,15.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,ctrl,,2025-09-09,lifetime_years,17.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Lower,,2025-09-09,lifetime_years,9.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Upper,,2025-09-09,lifetime_years,25.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2030,ctrl,,2025-09-09,lifetime_years,23.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,ctrl,,2025-09-09,lifetime_years,23.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Lower,,2025-09-09,lifetime_years,12.0
-Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Upper,,2025-09-09,lifetime_years,33.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2015,ctrl,,2025-09-09,lifetime_years,20.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,ctrl,,2025-09-09,lifetime_years,20.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Lower,,2025-09-09,lifetime_years,20.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Upper,,2025-09-09,lifetime_years,20.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2030,ctrl,,2025-09-09,lifetime_years,20.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2040,ctrl,,2025-09-09,lifetime_years,20.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,ctrl,,2025-09-09,lifetime_years,20.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Lower,,2025-09-09,lifetime_years,20.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Upper,,2025-09-09,lifetime_years,20.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2019,ctrl,,2025-09-09,lifetime_years,25.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,ctrl,,2025-09-09,lifetime_years,25.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Lower,,2025-09-09,lifetime_years,25.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Upper,,2025-09-09,lifetime_years,25.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2030,ctrl,,2025-09-09,lifetime_years,30.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2040,ctrl,,2025-09-09,lifetime_years,30.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,ctrl,,2025-09-09,lifetime_years,30.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Lower,,2025-09-09,lifetime_years,30.0
-Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Upper,,2025-09-09,lifetime_years,30.0
-fuel_cell,,sofc,2022,ctrl,"CF = 0,25",2025-08-27,discharge_mw,10.0
-fuel_cell,,pemfc,2022,ctrl,"CF = 0,25",2025-08-27,discharge_mw,1.0
-fuel_cell,,sofc,2022,ctrl,"CF = 0,25",2025-08-27,capex_meur,9.0
-fuel_cell,,pemfc,2022,ctrl,"CF = 0,25",2025-08-27,capex_meur,25.85
-fuel_cell,,sofc,2022,ctrl,"CF = 0,25",2025-08-27,fixed_om_per_mw_annual,90000.0
-fuel_cell,,pemfc,2022,ctrl,"CF = 0,25",2025-08-27,fixed_om_per_mw_annual,323125.00000000006
-fuel_cell,,sofc,2022,ctrl,"CF = 0,25",2025-08-27,discharge_efficiency,0.6
-fuel_cell,,pemfc,2022,ctrl,"CF = 0,25",2025-08-27,discharge_efficiency,0.5
-fuel_cell,,sofc,2022,ctrl,"CF = 0,25",2025-08-27,lifetime_years,18.264840182648403
-fuel_cell,,pemfc,2022,ctrl,"CF = 0,25",2025-08-27,lifetime_years,22.831050228310502
-electrolyzer,,ael,2022,ctrl,"CF = 0,25",2025-08-27,charge_mw,1.0
-electrolyzer,,pem,2022,ctrl,"CF = 0,25",2025-08-27,charge_mw,1.0
-electrolyzer,,ael,2022,ctrl,"CF = 0,25",2025-08-27,capex_meur,0.5
-electrolyzer,,pem,2022,ctrl,"CF = 0,25",2025-08-27,capex_meur,1.0
-electrolyzer,,ael,2022,ctrl,"CF = 0,25",2025-08-27,fixed_om_per_mw_annual,10000.0
-electrolyzer,,pem,2022,ctrl,"CF = 0,25",2025-08-27,fixed_om_per_mw_annual,40000.0
-electrolyzer,,ael,2022,ctrl,"CF = 0,25",2025-08-27,charge_efficiency,0.51
-electrolyzer,,pem,2022,ctrl,"CF = 0,25",2025-08-27,charge_efficiency,0.65
-electrolyzer,,ael,2022,ctrl,"CF = 0,25",2025-08-27,lifetime_years,22.831050228310502
-electrolyzer,,pem,2022,ctrl,"CF = 0,25",2025-08-27,lifetime_years,36.529680365296805
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2025-09-26,storage_capacity_mwh,3.2
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2025-09-26,storage_capacity_mwh,6.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2025-09-26,storage_capacity_mwh,5.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Upper,,2025-09-26,storage_capacity_mwh,9.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2030,ctrl,,2025-09-26,storage_capacity_mwh,7.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2040,ctrl,,2025-09-26,storage_capacity_mwh,8.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,ctrl,,2025-09-26,storage_capacity_mwh,8.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Lower,,2025-09-26,storage_capacity_mwh,7.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Upper,,2025-09-26,storage_capacity_mwh,12.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2015,ctrl,,2025-09-26,storage_capacity_mwh,2.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,ctrl,,2025-09-26,storage_capacity_mwh,2.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Lower,,2025-09-26,storage_capacity_mwh,0.4
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Upper,,2025-09-26,storage_capacity_mwh,800.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2030,ctrl,,2025-09-26,storage_capacity_mwh,2.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,ctrl,,2025-09-26,storage_capacity_mwh,2.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Lower,,2025-09-26,storage_capacity_mwh,0.4
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Upper,,2025-09-26,storage_capacity_mwh,800.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2015,ctrl,,2025-09-26,storage_capacity_mwh,250.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,ctrl,,2025-09-26,storage_capacity_mwh,300.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Lower,,2025-09-26,storage_capacity_mwh,30.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Upper,,2025-09-26,storage_capacity_mwh,3000.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2030,ctrl,,2025-09-26,storage_capacity_mwh,300.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,ctrl,,2025-09-26,storage_capacity_mwh,300.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Lower,,2025-09-26,storage_capacity_mwh,30.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Upper,,2025-09-26,storage_capacity_mwh,3000.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2015,ctrl,,2025-09-26,storage_capacity_mwh,4.43
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,ctrl,,2025-09-26,storage_capacity_mwh,4.15
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Lower,,2025-09-26,storage_capacity_mwh,3.11
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Upper,,2025-09-26,storage_capacity_mwh,5.19
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2030,ctrl,,2025-09-26,storage_capacity_mwh,4.15
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,ctrl,,2025-09-26,storage_capacity_mwh,4.15
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Lower,,2025-09-26,storage_capacity_mwh,3.11
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Upper,,2025-09-26,storage_capacity_mwh,5.19
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2015,ctrl,,2025-09-26,storage_capacity_mwh,7.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,ctrl,,2025-09-26,storage_capacity_mwh,7.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Lower,,2025-09-26,storage_capacity_mwh,7.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Upper,,2025-09-26,storage_capacity_mwh,7.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2030,ctrl,,2025-09-26,storage_capacity_mwh,7.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2040,ctrl,,2025-09-26,storage_capacity_mwh,7.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,ctrl,,2025-09-26,storage_capacity_mwh,7.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Lower,,2025-09-26,storage_capacity_mwh,7.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Upper,,2025-09-26,storage_capacity_mwh,7.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2019,ctrl,,2025-09-26,storage_capacity_mwh,16.7
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,ctrl,,2025-09-26,storage_capacity_mwh,16.7
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Lower,,2025-09-26,storage_capacity_mwh,16.7
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Upper,,2025-09-26,storage_capacity_mwh,16.7
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2030,ctrl,,2025-09-26,storage_capacity_mwh,16.7
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2040,ctrl,,2025-09-26,storage_capacity_mwh,16.7
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,ctrl,,2025-09-26,storage_capacity_mwh,16.7
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Lower,,2025-09-26,storage_capacity_mwh,16.7
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Upper,,2025-09-26,storage_capacity_mwh,16.7
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2025-09-26,charge_mw,1.6
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2025-09-26,charge_mw,3.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2025-09-26,charge_mw,2.7
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Upper,,2025-09-26,charge_mw,3.5
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2030,ctrl,,2025-09-26,charge_mw,3.5
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2040,ctrl,,2025-09-26,charge_mw,4.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,ctrl,,2025-09-26,charge_mw,4.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Lower,,2025-09-26,charge_mw,3.7
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Upper,,2025-09-26,charge_mw,4.7
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2015,ctrl,,2025-09-26,charge_mw,0.5
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,ctrl,,2025-09-26,charge_mw,0.5
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Lower,,2025-09-26,charge_mw,0.1
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Upper,,2025-09-26,charge_mw,200.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2030,ctrl,,2025-09-26,charge_mw,0.5
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,ctrl,,2025-09-26,charge_mw,0.5
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Lower,,2025-09-26,charge_mw,0.1
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Upper,,2025-09-26,charge_mw,200.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2015,ctrl,,2025-09-26,charge_mw,35.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,ctrl,,2025-09-26,charge_mw,50.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Lower,,2025-09-26,charge_mw,5.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Upper,,2025-09-26,charge_mw,500.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2030,ctrl,,2025-09-26,charge_mw,50.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,ctrl,,2025-09-26,charge_mw,50.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Lower,,2025-09-26,charge_mw,5.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Upper,,2025-09-26,charge_mw,500.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2015,ctrl,,2025-09-26,charge_mw,0.42
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,ctrl,,2025-09-26,charge_mw,0.45
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Lower,,2025-09-26,charge_mw,0.34
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Upper,,2025-09-26,charge_mw,0.56
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2030,ctrl,,2025-09-26,charge_mw,0.45
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,ctrl,,2025-09-26,charge_mw,0.45
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Lower,,2025-09-26,charge_mw,0.34
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Upper,,2025-09-26,charge_mw,0.56
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2015,ctrl,,2025-09-26,charge_mw,0.3
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,ctrl,,2025-09-26,charge_mw,7.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Lower,,2025-09-26,charge_mw,2.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Upper,,2025-09-26,charge_mw,2.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2030,ctrl,,2025-09-26,charge_mw,34.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2040,ctrl,,2025-09-26,charge_mw,70.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,ctrl,,2025-09-26,charge_mw,300.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Lower,,2025-09-26,charge_mw,50.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Upper,,2025-09-26,charge_mw,500.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2019,ctrl,,2025-09-26,charge_mw,0.1
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,ctrl,,2025-09-26,charge_mw,0.095
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Lower,,2025-09-26,charge_mw,0.1
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Upper,,2025-09-26,charge_mw,0.99
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2030,ctrl,,2025-09-26,charge_mw,0.09000000000000001
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2040,ctrl,,2025-09-26,charge_mw,0.08000000000000002
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,ctrl,,2025-09-26,charge_mw,0.08000000000000002
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Lower,,2025-09-26,charge_mw,0.085
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Upper,,2025-09-26,charge_mw,0.08000000000000002
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2025-09-26,discharge_mw,9.6
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2025-09-26,discharge_mw,18.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2025-09-26,discharge_mw,16.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Upper,,2025-09-26,discharge_mw,21.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2030,ctrl,,2025-09-26,discharge_mw,21.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2040,ctrl,,2025-09-26,discharge_mw,24.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,ctrl,,2025-09-26,discharge_mw,24.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Lower,,2025-09-26,discharge_mw,22.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Upper,,2025-09-26,discharge_mw,28.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2015,ctrl,,2025-09-26,discharge_mw,0.5
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,ctrl,,2025-09-26,discharge_mw,0.5
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Lower,,2025-09-26,discharge_mw,0.1
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Upper,,2025-09-26,discharge_mw,200.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2030,ctrl,,2025-09-26,discharge_mw,0.5
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,ctrl,,2025-09-26,discharge_mw,0.5
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Lower,,2025-09-26,discharge_mw,0.1
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Upper,,2025-09-26,discharge_mw,200.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2015,ctrl,,2025-09-26,discharge_mw,35.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,ctrl,,2025-09-26,discharge_mw,50.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Lower,,2025-09-26,discharge_mw,5.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Upper,,2025-09-26,discharge_mw,500.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2030,ctrl,,2025-09-26,discharge_mw,50.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,ctrl,,2025-09-26,discharge_mw,50.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Lower,,2025-09-26,discharge_mw,5.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Upper,,2025-09-26,discharge_mw,500.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2015,ctrl,,2025-09-26,discharge_mw,1.13
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,ctrl,,2025-09-26,discharge_mw,1.2
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Lower,,2025-09-26,discharge_mw,0.9
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Upper,,2025-09-26,discharge_mw,1.5
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2030,ctrl,,2025-09-26,discharge_mw,1.2
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,ctrl,,2025-09-26,discharge_mw,1.2
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Lower,,2025-09-26,discharge_mw,0.9
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Upper,,2025-09-26,discharge_mw,1.5
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2015,ctrl,,2025-09-26,discharge_mw,0.1
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,ctrl,,2025-09-26,discharge_mw,2.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Lower,,2025-09-26,discharge_mw,0.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Upper,,2025-09-26,discharge_mw,0.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2030,ctrl,,2025-09-26,discharge_mw,5.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2040,ctrl,,2025-09-26,discharge_mw,10.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,ctrl,,2025-09-26,discharge_mw,50.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Lower,,2025-09-26,discharge_mw,0.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Upper,,2025-09-26,discharge_mw,0.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2019,ctrl,,2025-09-26,discharge_mw,0.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,ctrl,,2025-09-26,discharge_mw,0.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Lower,,2025-09-26,discharge_mw,0.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Upper,,2025-09-26,discharge_mw,0.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2030,ctrl,,2025-09-26,discharge_mw,0.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2040,ctrl,,2025-09-26,discharge_mw,0.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,ctrl,,2025-09-26,discharge_mw,0.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Lower,,2025-09-26,discharge_mw,0.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Upper,,2025-09-26,discharge_mw,0.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2025-09-26,capex_meur,4.382909440000001
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2025-09-26,capex_meur,6.648376799999999
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2025-09-26,capex_meur,4.67896
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Upper,,2025-09-26,capex_meur,17.5046274
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2030,ctrl,,2025-09-26,capex_meur,4.6300436
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2040,ctrl,,2025-09-26,capex_meur,3.3518368
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,ctrl,,2025-09-26,capex_meur,2.169336
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Lower,,2025-09-26,capex_meur,1.2356708
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Upper,,2025-09-26,capex_meur,12.44178
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2015,ctrl,,2025-09-26,capex_meur,1.5951
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,ctrl,,2025-09-26,capex_meur,1.27608
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Lower,,2025-09-26,capex_meur,0.2254408
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Upper,,2025-09-26,capex_meur,978.3279999999997
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2030,ctrl,,2025-09-26,capex_meur,0.7443799999999999
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,ctrl,,2025-09-26,capex_meur,0.7018439999999999
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Lower,,2025-09-26,capex_meur,0.127608
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Upper,,2025-09-26,capex_meur,493.4175999999999
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2015,ctrl,,2025-09-26,capex_meur,122.291
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,ctrl,,2025-09-26,capex_meur,118.0374
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Lower,,2025-09-26,capex_meur,7.975499999999999
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Upper,,2025-09-26,capex_meur,2328.846
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2030,ctrl,,2025-09-26,capex_meur,73.3746
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,ctrl,,2025-09-26,capex_meur,63.80399999999999
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Lower,,2025-09-26,capex_meur,4.14726
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Upper,,2025-09-26,capex_meur,1244.178
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2015,ctrl,,2025-09-26,capex_meur,4.710862
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,ctrl,,2025-09-26,capex_meur,1.8535062
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Lower,,2025-09-26,capex_meur,1.05829568
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Upper,,2025-09-26,capex_meur,2.92509438
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2030,ctrl,,2025-09-26,capex_meur,1.1474086
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,ctrl,,2025-09-26,capex_meur,1.0150153
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Lower,,2025-09-26,capex_meur,0.5952913199999998
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Upper,,2025-09-26,capex_meur,1.6557138
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2015,ctrl,,2025-09-26,capex_meur,0.006252791999999999
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,ctrl,,2025-09-26,capex_meur,0.006252791999999999
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Lower,,2025-09-26,capex_meur,0.006252791999999999
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Upper,,2025-09-26,capex_meur,0.006252791999999999
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2030,ctrl,,2025-09-26,capex_meur,0.0037219
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2040,ctrl,,2025-09-26,capex_meur,0.00334971
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,ctrl,,2025-09-26,capex_meur,0.00297752
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Lower,,2025-09-26,capex_meur,0.00297752
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Upper,,2025-09-26,capex_meur,0.00223314
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2019,ctrl,,2025-09-26,capex_meur,1.01225046
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,ctrl,,2025-09-26,capex_meur,1.01225046
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Lower,,2025-09-26,capex_meur,1.01225046
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Upper,,2025-09-26,capex_meur,1.01225046
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2030,ctrl,,2025-09-26,capex_meur,0.7975468097999998
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2040,ctrl,,2025-09-26,capex_meur,0.480382102512
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,ctrl,,2025-09-26,capex_meur,0.37293438
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Lower,,2025-09-26,capex_meur,0.6259969949999998
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Upper,,2025-09-26,capex_meur,0.37293438
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2025-09-26,fixed_om_per_mw_annual,574.236
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2025-09-26,fixed_om_per_mw_annual,574.236
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2025-09-26,fixed_om_per_mw_annual,478.53
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Upper,,2025-09-26,fixed_om_per_mw_annual,574.236
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2030,ctrl,,2025-09-26,fixed_om_per_mw_annual,574.236
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2040,ctrl,,2025-09-26,fixed_om_per_mw_annual,574.236
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,ctrl,,2025-09-26,fixed_om_per_mw_annual,574.236
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Lower,,2025-09-26,fixed_om_per_mw_annual,425.36
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Upper,,2025-09-26,fixed_om_per_mw_annual,574.236
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2015,ctrl,,2025-09-26,fixed_om_per_mw_annual,3190.2
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,ctrl,,2025-09-26,fixed_om_per_mw_annual,2552.16
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Lower,,2025-09-26,fixed_om_per_mw_annual,3005.877333333333
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Upper,,2025-09-26,fixed_om_per_mw_annual,8719.879999999997
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2030,ctrl,,2025-09-26,fixed_om_per_mw_annual,1116.57
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,ctrl,,2025-09-26,fixed_om_per_mw_annual,1052.766
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Lower,,2025-09-26,fixed_om_per_mw_annual,957.06
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Upper,,2025-09-26,fixed_om_per_mw_annual,2389.991499999999
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2015,ctrl,,2025-09-26,fixed_om_per_mw_annual,3494.028571428571
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,ctrl,,2025-09-26,fixed_om_per_mw_annual,1863.748421052632
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Lower,,2025-09-26,fixed_om_per_mw_annual,1276.08
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Upper,,2025-09-26,fixed_om_per_mw_annual,11976.92228571428
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2030,ctrl,,2025-09-26,fixed_om_per_mw_annual,917.1825
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,ctrl,,2025-09-26,fixed_om_per_mw_annual,797.5499999999998
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Lower,,2025-09-26,fixed_om_per_mw_annual,473.9725714285714
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Upper,,2025-09-26,fixed_om_per_mw_annual,4976.712000000001
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2015,ctrl,,2025-09-26,fixed_om_per_mw_annual,4168.904424778761
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,ctrl,,2025-09-26,fixed_om_per_mw_annual,1362.872205882353
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Lower,,2025-09-26,fixed_om_per_mw_annual,1175.884088888889
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Upper,,2025-09-26,fixed_om_per_mw_annual,1560.050336
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2030,ctrl,,2025-09-26,fixed_om_per_mw_annual,623.5916304347827
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,ctrl,,2025-09-26,fixed_om_per_mw_annual,551.63875
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Lower,,2025-09-26,fixed_om_per_mw_annual,496.0760999999999
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Upper,,2025-09-26,fixed_om_per_mw_annual,668.9752727272727
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2015,ctrl,,2025-09-26,fixed_om_per_mw_annual,3.799553721599999e-05
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,ctrl,,2025-09-26,fixed_om_per_mw_annual,3.799553721599999e-05
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Lower,,2025-09-26,fixed_om_per_mw_annual,3.799553721599999e-05
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Upper,,2025-09-26,fixed_om_per_mw_annual,3.799553721599999e-05
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2030,ctrl,,2025-09-26,fixed_om_per_mw_annual,2.26163912e-05
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2040,ctrl,,2025-09-26,fixed_om_per_mw_annual,2.035475208e-05
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,ctrl,,2025-09-26,fixed_om_per_mw_annual,1.809311296e-05
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Lower,,2025-09-26,fixed_om_per_mw_annual,1.809311296e-05
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Upper,,2025-09-26,fixed_om_per_mw_annual,1.356983472e-05
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2019,ctrl,,2025-09-26,fixed_om_per_mw_annual,638.04
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,ctrl,,2025-09-26,fixed_om_per_mw_annual,638.04
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Lower,,2025-09-26,fixed_om_per_mw_annual,638.04
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Upper,,2025-09-26,fixed_om_per_mw_annual,638.04
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2030,ctrl,,2025-09-26,fixed_om_per_mw_annual,531.6999999999999
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2040,ctrl,,2025-09-26,fixed_om_per_mw_annual,531.6999999999999
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,ctrl,,2025-09-26,fixed_om_per_mw_annual,425.36
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Lower,,2025-09-26,fixed_om_per_mw_annual,478.53
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Upper,,2025-09-26,fixed_om_per_mw_annual,319.02
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2025-09-26,var_om_per_mwh,2.23314
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2025-09-26,var_om_per_mwh,2.1268
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2025-09-26,var_om_per_mwh,0.42536
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Upper,,2025-09-26,var_om_per_mwh,5.955039999999999
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2030,ctrl,,2025-09-26,var_om_per_mwh,1.91412
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2040,ctrl,,2025-09-26,var_om_per_mwh,1.80778
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,ctrl,,2025-09-26,var_om_per_mwh,1.70144
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Lower,,2025-09-26,var_om_per_mwh,0.31902
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Upper,,2025-09-26,var_om_per_mwh,2.6585
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2015,ctrl,,2025-09-26,var_om_per_mwh,0.9570599999999999
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,ctrl,,2025-09-26,var_om_per_mwh,0.9570599999999999
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Lower,,2025-09-26,var_om_per_mwh,0.21268
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Upper,,2025-09-26,var_om_per_mwh,2.97752
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2030,ctrl,,2025-09-26,var_om_per_mwh,0.9570599999999999
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,ctrl,,2025-09-26,var_om_per_mwh,0.9570599999999999
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Lower,,2025-09-26,var_om_per_mwh,0.21268
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Upper,,2025-09-26,var_om_per_mwh,2.97752
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2015,ctrl,,2025-09-26,var_om_per_mwh,1.91412
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,ctrl,,2025-09-26,var_om_per_mwh,1.91412
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Lower,,2025-09-26,var_om_per_mwh,0.31902
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Upper,,2025-09-26,var_om_per_mwh,5.955039999999999
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2030,ctrl,,2025-09-26,var_om_per_mwh,1.91412
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,ctrl,,2025-09-26,var_om_per_mwh,1.91412
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Lower,,2025-09-26,var_om_per_mwh,0.31902
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Upper,,2025-09-26,var_om_per_mwh,5.955039999999999
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2015,ctrl,,2025-09-26,var_om_per_mwh,0.6380399999999999
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,ctrl,,2025-09-26,var_om_per_mwh,0.6380399999999999
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Lower,,2025-09-26,var_om_per_mwh,0.42536
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Upper,,2025-09-26,var_om_per_mwh,2.23314
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2030,ctrl,,2025-09-26,var_om_per_mwh,0.6380399999999999
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,ctrl,,2025-09-26,var_om_per_mwh,0.6380399999999999
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Lower,,2025-09-26,var_om_per_mwh,0.42536
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Upper,,2025-09-26,var_om_per_mwh,2.23314
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2015,ctrl,,2025-09-26,var_om_per_mwh,9.498884303999997e-06
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,ctrl,,2025-09-26,var_om_per_mwh,9.498884303999997e-06
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Lower,,2025-09-26,var_om_per_mwh,9.498884303999997e-06
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Upper,,2025-09-26,var_om_per_mwh,9.498884303999997e-06
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2030,ctrl,,2025-09-26,var_om_per_mwh,5.654097799999999e-06
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2040,ctrl,,2025-09-26,var_om_per_mwh,5.088688019999999e-06
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,ctrl,,2025-09-26,var_om_per_mwh,4.52327824e-06
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Lower,,2025-09-26,var_om_per_mwh,4.52327824e-06
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Upper,,2025-09-26,var_om_per_mwh,3.392458679999999e-06
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2019,ctrl,,2025-09-26,var_om_per_mwh,0.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,ctrl,,2025-09-26,var_om_per_mwh,0.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Lower,,2025-09-26,var_om_per_mwh,0.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Upper,,2025-09-26,var_om_per_mwh,0.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2030,ctrl,,2025-09-26,var_om_per_mwh,0.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2040,ctrl,,2025-09-26,var_om_per_mwh,0.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,ctrl,,2025-09-26,var_om_per_mwh,0.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Lower,,2025-09-26,var_om_per_mwh,0.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Upper,,2025-09-26,var_om_per_mwh,0.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2025-09-26,charge_efficiency,0.98
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2025-09-26,charge_efficiency,0.98
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2025-09-26,charge_efficiency,0.98
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Upper,,2025-09-26,charge_efficiency,0.985
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2030,ctrl,,2025-09-26,charge_efficiency,0.985
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2040,ctrl,,2025-09-26,charge_efficiency,0.985
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,ctrl,,2025-09-26,charge_efficiency,0.985
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Lower,,2025-09-26,charge_efficiency,0.98
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Upper,,2025-09-26,charge_efficiency,0.99
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2015,ctrl,,2025-09-26,charge_efficiency,0.8831760866327847
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,ctrl,,2025-09-26,charge_efficiency,0.8831760866327847
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Lower,,2025-09-26,charge_efficiency,0.7874007874011811
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Upper,,2025-09-26,charge_efficiency,0.938083151964686
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2030,ctrl,,2025-09-26,charge_efficiency,0.8831760866327847
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,ctrl,,2025-09-26,charge_efficiency,0.8831760866327847
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Lower,,2025-09-26,charge_efficiency,0.8185352771872451
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Upper,,2025-09-26,charge_efficiency,0.9746794344808963
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2015,ctrl,,2025-09-26,charge_efficiency,0.9110433579144299
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,ctrl,,2025-09-26,charge_efficiency,0.9110433579144299
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Lower,,2025-09-26,charge_efficiency,0.8426149773176358
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Upper,,2025-09-26,charge_efficiency,0.9591663046625439
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2030,ctrl,,2025-09-26,charge_efficiency,0.9219544457292888
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,ctrl,,2025-09-26,charge_efficiency,0.9219544457292888
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Lower,,2025-09-26,charge_efficiency,0.8602325267042626
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Upper,,2025-09-26,charge_efficiency,0.9797958971132712
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2015,ctrl,,2025-09-26,charge_efficiency,0.9327379053088815
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,ctrl,,2025-09-26,charge_efficiency,0.9327379053088815
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Lower,,2025-09-26,charge_efficiency,0.9
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Upper,,2025-09-26,charge_efficiency,0.9643650760992956
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2030,ctrl,,2025-09-26,charge_efficiency,0.9327379053088815
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,ctrl,,2025-09-26,charge_efficiency,0.9327379053088815
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Lower,,2025-09-26,charge_efficiency,0.9110433579144299
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Upper,,2025-09-26,charge_efficiency,0.9746794344808963
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2015,ctrl,,2025-09-26,charge_efficiency,0.72
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,ctrl,,2025-09-26,charge_efficiency,0.72
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Lower,,2025-09-26,charge_efficiency,0.8660254037844386
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Upper,,2025-09-26,charge_efficiency,0.8660254037844386
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2030,ctrl,,2025-09-26,charge_efficiency,0.74
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2040,ctrl,,2025-09-26,charge_efficiency,0.75
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,ctrl,,2025-09-26,charge_efficiency,0.75
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Lower,,2025-09-26,charge_efficiency,0.8660254037844386
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Upper,,2025-09-26,charge_efficiency,0.8660254037844386
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2019,ctrl,,2025-09-26,charge_efficiency,0.8828762720942689
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,ctrl,,2025-09-26,charge_efficiency,0.8828762720942689
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Lower,,2025-09-26,charge_efficiency,0.8828762720942689
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Upper,,2025-09-26,charge_efficiency,0.8828762720942689
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2030,ctrl,,2025-09-26,charge_efficiency,0.8896222342147868
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2040,ctrl,,2025-09-26,charge_efficiency,0.8964709081022295
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,ctrl,,2025-09-26,charge_efficiency,0.9024247400109469
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Lower,,2025-09-26,charge_efficiency,0.8974578116494285
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Upper,,2025-09-26,charge_efficiency,0.9024247400109469
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2025-09-26,discharge_efficiency,0.97
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2025-09-26,discharge_efficiency,0.97
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2025-09-26,discharge_efficiency,0.97
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Upper,,2025-09-26,discharge_efficiency,0.98
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2030,ctrl,,2025-09-26,discharge_efficiency,0.975
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2040,ctrl,,2025-09-26,discharge_efficiency,0.975
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,ctrl,,2025-09-26,discharge_efficiency,0.975
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Lower,,2025-09-26,discharge_efficiency,0.97
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Upper,,2025-09-26,discharge_efficiency,0.98
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2015,ctrl,,2025-09-26,discharge_efficiency,0.8831760866327847
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,ctrl,,2025-09-26,discharge_efficiency,0.8831760866327847
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Lower,,2025-09-26,discharge_efficiency,0.7874007874011811
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Upper,,2025-09-26,discharge_efficiency,0.938083151964686
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2030,ctrl,,2025-09-26,discharge_efficiency,0.8831760866327847
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,ctrl,,2025-09-26,discharge_efficiency,0.8831760866327847
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Lower,,2025-09-26,discharge_efficiency,0.8185352771872451
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Upper,,2025-09-26,discharge_efficiency,0.9746794344808963
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2015,ctrl,,2025-09-26,discharge_efficiency,0.9110433579144299
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,ctrl,,2025-09-26,discharge_efficiency,0.9110433579144299
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Lower,,2025-09-26,discharge_efficiency,0.8426149773176358
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Upper,,2025-09-26,discharge_efficiency,0.9591663046625439
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2030,ctrl,,2025-09-26,discharge_efficiency,0.9219544457292888
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,ctrl,,2025-09-26,discharge_efficiency,0.9219544457292888
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Lower,,2025-09-26,discharge_efficiency,0.8602325267042626
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Upper,,2025-09-26,discharge_efficiency,0.9797958971132712
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2015,ctrl,,2025-09-26,discharge_efficiency,0.9327379053088815
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,ctrl,,2025-09-26,discharge_efficiency,0.9327379053088815
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Lower,,2025-09-26,discharge_efficiency,0.9
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Upper,,2025-09-26,discharge_efficiency,0.9643650760992956
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2030,ctrl,,2025-09-26,discharge_efficiency,0.9327379053088815
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,ctrl,,2025-09-26,discharge_efficiency,0.9327379053088815
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Lower,,2025-09-26,discharge_efficiency,0.9110433579144299
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Upper,,2025-09-26,discharge_efficiency,0.9746794344808963
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2015,ctrl,,2025-09-26,discharge_efficiency,1.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,ctrl,,2025-09-26,discharge_efficiency,1.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Lower,,2025-09-26,discharge_efficiency,1.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Upper,,2025-09-26,discharge_efficiency,1.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2030,ctrl,,2025-09-26,discharge_efficiency,1.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2040,ctrl,,2025-09-26,discharge_efficiency,1.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,ctrl,,2025-09-26,discharge_efficiency,1.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Lower,,2025-09-26,discharge_efficiency,1.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Upper,,2025-09-26,discharge_efficiency,1.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2019,ctrl,,2025-09-26,discharge_efficiency,1.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,ctrl,,2025-09-26,discharge_efficiency,1.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Lower,,2025-09-26,discharge_efficiency,1.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Upper,,2025-09-26,discharge_efficiency,1.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2030,ctrl,,2025-09-26,discharge_efficiency,1.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2040,ctrl,,2025-09-26,discharge_efficiency,1.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,ctrl,,2025-09-26,discharge_efficiency,1.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Lower,,2025-09-26,discharge_efficiency,1.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Upper,,2025-09-26,discharge_efficiency,1.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2025-09-26,roundtrip_efficiency,0.95
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2025-09-26,roundtrip_efficiency,0.95
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2025-09-26,roundtrip_efficiency,0.95
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Upper,,2025-09-26,roundtrip_efficiency,0.96
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2030,ctrl,,2025-09-26,roundtrip_efficiency,0.96
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2040,ctrl,,2025-09-26,roundtrip_efficiency,0.96
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,ctrl,,2025-09-26,roundtrip_efficiency,0.96
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Lower,,2025-09-26,roundtrip_efficiency,0.95
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Upper,,2025-09-26,roundtrip_efficiency,0.97
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2015,ctrl,,2025-09-26,roundtrip_efficiency,0.78
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,ctrl,,2025-09-26,roundtrip_efficiency,0.78
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Lower,,2025-09-26,roundtrip_efficiency,0.62
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Upper,,2025-09-26,roundtrip_efficiency,0.88
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2030,ctrl,,2025-09-26,roundtrip_efficiency,0.78
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,ctrl,,2025-09-26,roundtrip_efficiency,0.78
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Lower,,2025-09-26,roundtrip_efficiency,0.67
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Upper,,2025-09-26,roundtrip_efficiency,0.95
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2015,ctrl,,2025-09-26,roundtrip_efficiency,0.83
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,ctrl,,2025-09-26,roundtrip_efficiency,0.83
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Lower,,2025-09-26,roundtrip_efficiency,0.71
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Upper,,2025-09-26,roundtrip_efficiency,0.92
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2030,ctrl,,2025-09-26,roundtrip_efficiency,0.85
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,ctrl,,2025-09-26,roundtrip_efficiency,0.85
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Lower,,2025-09-26,roundtrip_efficiency,0.74
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Upper,,2025-09-26,roundtrip_efficiency,0.96
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2015,ctrl,,2025-09-26,roundtrip_efficiency,0.87
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,ctrl,,2025-09-26,roundtrip_efficiency,0.87
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Lower,,2025-09-26,roundtrip_efficiency,0.81
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Upper,,2025-09-26,roundtrip_efficiency,0.93
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2030,ctrl,,2025-09-26,roundtrip_efficiency,0.87
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,ctrl,,2025-09-26,roundtrip_efficiency,0.87
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Lower,,2025-09-26,roundtrip_efficiency,0.83
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Upper,,2025-09-26,roundtrip_efficiency,0.95
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2015,ctrl,,2025-09-26,roundtrip_efficiency,0.72
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,ctrl,,2025-09-26,roundtrip_efficiency,0.72
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Lower,,2025-09-26,roundtrip_efficiency,0.75
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Upper,,2025-09-26,roundtrip_efficiency,0.75
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2030,ctrl,,2025-09-26,roundtrip_efficiency,0.74
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2040,ctrl,,2025-09-26,roundtrip_efficiency,0.75
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,ctrl,,2025-09-26,roundtrip_efficiency,0.75
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Lower,,2025-09-26,roundtrip_efficiency,0.75
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Upper,,2025-09-26,roundtrip_efficiency,0.75
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2019,ctrl,,2025-09-26,roundtrip_efficiency,0.8828762720942689
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,ctrl,,2025-09-26,roundtrip_efficiency,0.8828762720942689
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Lower,,2025-09-26,roundtrip_efficiency,0.8828762720942689
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Upper,,2025-09-26,roundtrip_efficiency,0.8828762720942689
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2030,ctrl,,2025-09-26,roundtrip_efficiency,0.8896222342147868
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2040,ctrl,,2025-09-26,roundtrip_efficiency,0.8964709081022295
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,ctrl,,2025-09-26,roundtrip_efficiency,0.9024247400109469
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Lower,,2025-09-26,roundtrip_efficiency,0.8974578116494285
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Upper,,2025-09-26,roundtrip_efficiency,0.9024247400109469
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2025-09-26,lifetime_years,15.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2025-09-26,lifetime_years,20.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2025-09-26,lifetime_years,15.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Upper,,2025-09-26,lifetime_years,25.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2030,ctrl,,2025-09-26,lifetime_years,25.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2040,ctrl,,2025-09-26,lifetime_years,30.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,ctrl,,2025-09-26,lifetime_years,30.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Lower,,2025-09-26,lifetime_years,20.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2050,Upper,,2025-09-26,lifetime_years,45.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2015,ctrl,,2025-09-26,lifetime_years,20.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,ctrl,,2025-09-26,lifetime_years,20.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Lower,,2025-09-26,lifetime_years,6.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2020,Upper,,2025-09-26,lifetime_years,23.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2030,ctrl,,2025-09-26,lifetime_years,20.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,ctrl,,2025-09-26,lifetime_years,20.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Lower,,2025-09-26,lifetime_years,8.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Vanadium RFB,2050,Upper,,2025-09-26,lifetime_years,32.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2015,ctrl,,2025-09-26,lifetime_years,15.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,ctrl,,2025-09-26,lifetime_years,19.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Lower,,2025-09-26,lifetime_years,10.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2020,Upper,,2025-09-26,lifetime_years,28.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2030,ctrl,,2025-09-26,lifetime_years,24.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,ctrl,,2025-09-26,lifetime_years,24.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Lower,,2025-09-26,lifetime_years,14.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-S,2050,Upper,,2025-09-26,lifetime_years,36.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2015,ctrl,,2025-09-26,lifetime_years,15.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,ctrl,,2025-09-26,lifetime_years,17.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Lower,,2025-09-26,lifetime_years,9.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2020,Upper,,2025-09-26,lifetime_years,25.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2030,ctrl,,2025-09-26,lifetime_years,23.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,ctrl,,2025-09-26,lifetime_years,23.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Lower,,2025-09-26,lifetime_years,12.0
+Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Na-NiCl2,2050,Upper,,2025-09-26,lifetime_years,33.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2015,ctrl,,2025-09-26,lifetime_years,20.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,ctrl,,2025-09-26,lifetime_years,20.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Lower,,2025-09-26,lifetime_years,20.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2020,Upper,,2025-09-26,lifetime_years,20.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2030,ctrl,,2025-09-26,lifetime_years,20.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2040,ctrl,,2025-09-26,lifetime_years,20.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,ctrl,,2025-09-26,lifetime_years,20.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Lower,,2025-09-26,lifetime_years,20.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,LOHC,2050,Upper,,2025-09-26,lifetime_years,20.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2019,ctrl,,2025-09-26,lifetime_years,25.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,ctrl,,2025-09-26,lifetime_years,25.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Lower,,2025-09-26,lifetime_years,25.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2020,Upper,,2025-09-26,lifetime_years,25.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2030,ctrl,,2025-09-26,lifetime_years,30.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2040,ctrl,,2025-09-26,lifetime_years,30.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,ctrl,,2025-09-26,lifetime_years,30.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Lower,,2025-09-26,lifetime_years,30.0
+Hydrogen Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Compressed H2 tanks,2050,Upper,,2025-09-26,lifetime_years,30.0
+fuel_cell,https://www.diva-portal.org/smash/get/diva2:1666533/FULLTEXT01.pdf,sofc,2022,ctrl,"CF = 0,25 from https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review22/fc332_wei_2022_p-pdf.pdf?sfvrsn=d1411fd6_0, other sources: https://ieafuelcell.com/output/technology-reports/high-temperature-fuel-cell-solid-oxide-fuel-cell-sofc/ https://www.sciencedirect.com/science/article/pii/S2352484722011556, https://www.sciencedirect.com/science/article/pii/S2352484722011556",2025-08-27,discharge_mw,10.0
+fuel_cell,https://www.diva-portal.org/smash/get/diva2:1666533/FULLTEXT01.pdf,pemfc,2022,ctrl,"CF = 0,25 from https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review22/fc332_wei_2022_p-pdf.pdf?sfvrsn=d1411fd6_0, other sources: https://ieafuelcell.com/output/technology-reports/high-temperature-fuel-cell-solid-oxide-fuel-cell-sofc/ https://www.sciencedirect.com/science/article/pii/S2352484722011556, https://www.sciencedirect.com/science/article/pii/S2352484722011556",2025-08-27,discharge_mw,1.0
+fuel_cell,https://www.diva-portal.org/smash/get/diva2:1666533/FULLTEXT01.pdf,sofc,2022,ctrl,"CF = 0,25 from https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review22/fc332_wei_2022_p-pdf.pdf?sfvrsn=d1411fd6_0, other sources: https://ieafuelcell.com/output/technology-reports/high-temperature-fuel-cell-solid-oxide-fuel-cell-sofc/ https://www.sciencedirect.com/science/article/pii/S2352484722011556, https://www.sciencedirect.com/science/article/pii/S2352484722011556",2025-08-27,capex_meur,9.0
+fuel_cell,https://www.diva-portal.org/smash/get/diva2:1666533/FULLTEXT01.pdf,pemfc,2022,ctrl,"CF = 0,25 from https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review22/fc332_wei_2022_p-pdf.pdf?sfvrsn=d1411fd6_0, other sources: https://ieafuelcell.com/output/technology-reports/high-temperature-fuel-cell-solid-oxide-fuel-cell-sofc/ https://www.sciencedirect.com/science/article/pii/S2352484722011556, https://www.sciencedirect.com/science/article/pii/S2352484722011556",2025-08-27,capex_meur,25.85
+fuel_cell,https://www.diva-portal.org/smash/get/diva2:1666533/FULLTEXT01.pdf,sofc,2022,ctrl,"CF = 0,25 from https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review22/fc332_wei_2022_p-pdf.pdf?sfvrsn=d1411fd6_0, other sources: https://ieafuelcell.com/output/technology-reports/high-temperature-fuel-cell-solid-oxide-fuel-cell-sofc/ https://www.sciencedirect.com/science/article/pii/S2352484722011556, https://www.sciencedirect.com/science/article/pii/S2352484722011556",2025-08-27,fixed_om_per_mw_annual,90000.0
+fuel_cell,https://www.diva-portal.org/smash/get/diva2:1666533/FULLTEXT01.pdf,pemfc,2022,ctrl,"CF = 0,25 from https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review22/fc332_wei_2022_p-pdf.pdf?sfvrsn=d1411fd6_0, other sources: https://ieafuelcell.com/output/technology-reports/high-temperature-fuel-cell-solid-oxide-fuel-cell-sofc/ https://www.sciencedirect.com/science/article/pii/S2352484722011556, https://www.sciencedirect.com/science/article/pii/S2352484722011556",2025-08-27,fixed_om_per_mw_annual,323125.00000000006
+fuel_cell,https://www.diva-portal.org/smash/get/diva2:1666533/FULLTEXT01.pdf,sofc,2022,ctrl,"CF = 0,25 from https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review22/fc332_wei_2022_p-pdf.pdf?sfvrsn=d1411fd6_0, other sources: https://ieafuelcell.com/output/technology-reports/high-temperature-fuel-cell-solid-oxide-fuel-cell-sofc/ https://www.sciencedirect.com/science/article/pii/S2352484722011556, https://www.sciencedirect.com/science/article/pii/S2352484722011556",2025-08-27,discharge_efficiency,0.6
+fuel_cell,https://www.diva-portal.org/smash/get/diva2:1666533/FULLTEXT01.pdf,pemfc,2022,ctrl,"CF = 0,25 from https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review22/fc332_wei_2022_p-pdf.pdf?sfvrsn=d1411fd6_0, other sources: https://ieafuelcell.com/output/technology-reports/high-temperature-fuel-cell-solid-oxide-fuel-cell-sofc/ https://www.sciencedirect.com/science/article/pii/S2352484722011556, https://www.sciencedirect.com/science/article/pii/S2352484722011556",2025-08-27,discharge_efficiency,0.5
+fuel_cell,https://www.diva-portal.org/smash/get/diva2:1666533/FULLTEXT01.pdf,sofc,2022,ctrl,"CF = 0,25 from https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review22/fc332_wei_2022_p-pdf.pdf?sfvrsn=d1411fd6_0, other sources: https://ieafuelcell.com/output/technology-reports/high-temperature-fuel-cell-solid-oxide-fuel-cell-sofc/ https://www.sciencedirect.com/science/article/pii/S2352484722011556, https://www.sciencedirect.com/science/article/pii/S2352484722011556",2025-08-27,lifetime_years,18.264840182648403
+fuel_cell,https://www.diva-portal.org/smash/get/diva2:1666533/FULLTEXT01.pdf,pemfc,2022,ctrl,"CF = 0,25 from https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review22/fc332_wei_2022_p-pdf.pdf?sfvrsn=d1411fd6_0, other sources: https://ieafuelcell.com/output/technology-reports/high-temperature-fuel-cell-solid-oxide-fuel-cell-sofc/ https://www.sciencedirect.com/science/article/pii/S2352484722011556, https://www.sciencedirect.com/science/article/pii/S2352484722011556",2025-08-27,lifetime_years,22.831050228310502
+electrolyzer,https://www.diva-portal.org/smash/get/diva2:1666533/FULLTEXT01.pdf,ael,2022,ctrl,"CF = 0,25 from https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review22/fc332_wei_2022_p-pdf.pdf?sfvrsn=d1411fd6_0, Table 8 from source_link for most of data",2025-08-27,charge_mw,1.0
+electrolyzer,https://www.diva-portal.org/smash/get/diva2:1666533/FULLTEXT01.pdf,pem,2022,ctrl,"CF = 0,25 from https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review22/fc332_wei_2022_p-pdf.pdf?sfvrsn=d1411fd6_0, Table 8 from source_link for most of data",2025-08-27,charge_mw,1.0
+electrolyzer,https://www.diva-portal.org/smash/get/diva2:1666533/FULLTEXT01.pdf,ael,2022,ctrl,"CF = 0,25 from https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review22/fc332_wei_2022_p-pdf.pdf?sfvrsn=d1411fd6_0, Table 8 from source_link for most of data",2025-08-27,capex_meur,0.5
+electrolyzer,https://www.diva-portal.org/smash/get/diva2:1666533/FULLTEXT01.pdf,pem,2022,ctrl,"CF = 0,25 from https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review22/fc332_wei_2022_p-pdf.pdf?sfvrsn=d1411fd6_0, Table 8 from source_link for most of data",2025-08-27,capex_meur,1.0
+electrolyzer,https://www.diva-portal.org/smash/get/diva2:1666533/FULLTEXT01.pdf,ael,2022,ctrl,"CF = 0,25 from https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review22/fc332_wei_2022_p-pdf.pdf?sfvrsn=d1411fd6_0, Table 8 from source_link for most of data",2025-08-27,fixed_om_per_mw_annual,10000.0
+electrolyzer,https://www.diva-portal.org/smash/get/diva2:1666533/FULLTEXT01.pdf,pem,2022,ctrl,"CF = 0,25 from https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review22/fc332_wei_2022_p-pdf.pdf?sfvrsn=d1411fd6_0, Table 8 from source_link for most of data",2025-08-27,fixed_om_per_mw_annual,40000.0
+electrolyzer,https://www.diva-portal.org/smash/get/diva2:1666533/FULLTEXT01.pdf,ael,2022,ctrl,"CF = 0,25 from https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review22/fc332_wei_2022_p-pdf.pdf?sfvrsn=d1411fd6_0, Table 8 from source_link for most of data",2025-08-27,charge_efficiency,0.51
+electrolyzer,https://www.diva-portal.org/smash/get/diva2:1666533/FULLTEXT01.pdf,pem,2022,ctrl,"CF = 0,25 from https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review22/fc332_wei_2022_p-pdf.pdf?sfvrsn=d1411fd6_0, Table 8 from source_link for most of data",2025-08-27,charge_efficiency,0.65
+electrolyzer,https://www.diva-portal.org/smash/get/diva2:1666533/FULLTEXT01.pdf,ael,2022,ctrl,"CF = 0,25 from https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review22/fc332_wei_2022_p-pdf.pdf?sfvrsn=d1411fd6_0, Table 8 from source_link for most of data",2025-08-27,lifetime_years,22.831050228310502
+electrolyzer,https://www.diva-portal.org/smash/get/diva2:1666533/FULLTEXT01.pdf,pem,2022,ctrl,"CF = 0,25 from https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review22/fc332_wei_2022_p-pdf.pdf?sfvrsn=d1411fd6_0, Table 8 from source_link for most of data",2025-08-27,lifetime_years,36.529680365296805

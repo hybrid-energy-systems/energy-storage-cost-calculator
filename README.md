@@ -50,7 +50,8 @@ Follow these steps to set up your environment.
 
 ### Prerequisites
 * Python 3.8+
-* A powerful MILP (Mixed-Integer Linear Programming) solver e.g. **Gurobi**.
+* A powerful MILP (Mixed-Integer Linear Programming) solver. This guide uses **Gurobi** using AMPL, for which free academic licenses are available.
+
 
 ### Step 1: Clone the Repository
 Open your terminal, navigate to your desired directory, and clone this repository:
@@ -59,8 +60,21 @@ git clone https://github.com/ducanhnguyen99/energy-storage-cost-calculator.git
 cd energy-storage-cost-calculator
 ```
 
-### Step 2: Install Python Dependencies
-It is recommended to use a virtual environment (e.g., `.venv`). Install the core packages required for this tool, including Jupyter support, using a single pip command:
+### Step 2: Create Environment and Install Python Dependencies
+First, create and activate a virtual environment named `.venv` to keep your project dependencies isolated:
+```bash
+# Create the virtual environment
+python -m venv .venv
+
+# Activate it (Windows)
+./.venv/Scripts/activate
+
+# Activate it (macOS/Linux)
+source .venv/bin/activate
+```
+
+With the virtual environment active, install the required Python packages:
+
 
 ```bash
 pip install pyomo amplpy pandas numpy matplotlib pyyaml openpyxl jupyter ipykernel
@@ -88,12 +102,16 @@ python -m amplpy.modules activate <your-license-uuid>
 Running an experiment involves three simple steps:
 
 1.  **Configure Your Experiment in `config.yaml`**: This file is the **single source of truth** for the main `experiment_runner.ipynb`.
-    * Open `config.yaml` and set the correct file paths for your scenario and technology data under the `paths:` section.
     * Under the `experiment` section, define the list of technologies you want the model to choose from.
-    * Adjust market prices or the discount rate under `model_params` if needed.
-    * **Note**: Other utility notebooks (like `database_management.ipynb`) have their own internal paths for their specific tasks and do not affect the main optimization experiment.
+    * Adjust market prices, the discount rate, or other parameters under `model_params` as needed.
+    * **Note**: File paths in the `config.yaml` are relative, so they shouldn't need changing if you maintain the project structure.
 
-2. **Run the Main Notebook**: Open and run the cells in the `experiment_runner.ipynb` Jupyter Notebook.
+2.  **Run the Main Notebook**: Open and run the cells in the `experiment_runner.ipynb` Jupyter Notebook and **select the correct kernel from your newly created virtual environment**.
+    * **Solver Path Note**: The tool should automatically find your installed solver. If you encounter a "solver not found" error, you may need to specify the executable path manually within the `config.yaml`. You can find the path by running this command in your terminal:
+    ```bash
+    python -m amplpy.modules find gurobi
+    ```
+   You would then update the solver path variable in the `config.yaml` accordingly and restart the notebook kernel to update the setting.
 
 3. **Analyze the Results**: The notebook will automatically execute the entire workflow:
 
@@ -111,9 +129,11 @@ Running an experiment involves three simple steps:
 
 This is the central control panel for the tool. It is divided into several sections:
 
-* **`paths`**: Specify the file locations for your input data.
+* **`paths`**: Specify the file locations and executable paths for your input data and solver.
 
-* **`model_params`**: Define core economic and physical parameters of the model, such as market prices, the grid capacity limit (`Emax`), and the annual discount rate.
+* **`model_params`**: Define core economic and physical parameters of the model.
+    * `market_prices`, the grid capacity limit (`Emax`), and the `discount_rate`.
+    * `epsilon_steps`: **Set the number of points** to compute for the Pareto front. A higher number gives a more detailed curve but takes longer to run.
 
 * **`experiment`**: The most important section. Here you define the `technologies_to_optimize` by providing a list of tuples `['tech_name', year, 'scenario']` for each component type (Battery, Fuel Cell, etc.). The model will only consider these technologies in its optimization.
 
@@ -124,7 +144,7 @@ This section details the structure and management of the input data files. The m
 
 ### Technology Database (`energy_storage_components_data_melted_long.csv`)
 
-This file is the core of the model's techno-economic data. It uses a "long" or "melted" data format, which is essential for allowing the `data_loader.py` script to flexibly filter and select any combination of technologies, years, and scenarios. A utility notebook, `database_management.ipynb`, is provided to help convert a more human-readable wide-format Excel sheet into this required long format. One can very easily add additional technology scenarios or experiments, e.g. adjusting for different scenarios where a technology might become more feasible due to better capacity and lower price. To do this, simply add another row in the easily readable Excel file `energy_storage_components_data.xlsx`, specifying all values in their respective units, as they are all required for calculation.
+This file is the core of the model's techno-economic data. It uses a "long" or "melted" data format, which is essential for allowing the `data_loader.py` script to flexibly filter and select any combination of technologies, years, and scenarios. A utility notebook, `database_management.ipynb`, is provided to help convert a more human-readable wide-format Excel sheet into this required long format. One can very easily add additional technology scenarios or experiments, e.g. adjusting for different scenarios where a technology might become more feasible due to better capacity and lower price. To do this, simply add another row in the easily readable Excel file `energy_storage_components_data.xlsx`, specifying all values in their respective units, as they are all required for calculation. Afterwards run the second section of `database_management.ipynb` "Pivot Manually Updated Wide Format to Long Format" to obtain the long format data which will be saved in the proper location for further use. The main notebook will automatically use this updated data.
 
 The required columns are:
 

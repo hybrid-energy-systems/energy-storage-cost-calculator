@@ -1,0 +1,19 @@
+# Virtual Environment 
+.venv/ venv/ 
+
+# Python cache 
+__pycache__/ 
+
+# Environment variables 
+.env 
+
+# Jupyter Notebook checkpoints 
+.ipynb_checkpoints/
+
+# Gurobi
+gurobi.log
+
+
+
+
+
