@@ -10,6 +10,7 @@ This repository contains a Python-based optimization tool for conducting techno-
 5.  [Configuration (`config.yaml`)](#configuration)
 6.  [Database Management](#database-management)
 7.  [Scenario generation process](#scenario-generation-process)
+8.  [License](#license)
  
 
 ## Features
@@ -209,3 +210,6 @@ The required columns are:
     3. Reconstruct daily PV profiles.
     4. Force physically realistic corrections (negative → 0, night hours → 0).
 
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
