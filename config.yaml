@@ -5,7 +5,7 @@ paths:
   # This path is often NOT needed if you installed the solver via amplpy.modules.
   # Leave it blank or comment it out first. Only fill this in if Pyomo cannot
   # find your solver automatically. 
-  solver_executable: "/Users/saber/Hydrogen Project/energy-storage-cost-calculator/venv/lib/python3.8/site-packages/ampl_module_gurobi/bin/gurobi" # for example "C:/Users/<change_to_your_user_name>/ampl/gurobi.exe" or find it with the command in the README
+  solver_executable: "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/ampl_module_gurobi/bin/gurobi" # for example "C:/Users/<change_to_your_user_name>/ampl/gurobi.exe" or find it with the command in the README
 
   # these paths are predefined, only change if you use other files for scenario or tech database in the same format
   scenario_data: "data/50Hertz_2050 (1).csv"
