@@ -25,7 +25,7 @@ model_params:
   general:
     producer_capacity: 80 # Emax, Producer capacity limit [MW]
     discount_rate: 0.07   # Annual discount rate (r)
-    epsilon_steps: 3
+    epsilon_steps: 25
 
 # ----------------------------------------------------
 # EXPERIMENT DEFINITION
