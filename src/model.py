@@ -586,14 +586,14 @@ def build_model(e_data, pi_data, scenarios, tech_data, config):
     # ==============================================================================
     # --- 7. OBJECTIVE FUNCTION ---
     # ==============================================================================
-    def revenue_rule(m):
+    def profit_rule(m):
         """
-        Calculates the total expected annual revenue from all market activities.
+        Calculates the total expected annual profit from all market activities.
         This is the objective to be maximized when using an epsilon-constraint
         on the Levelized Cost of Storage (LCOS).
         """
-        # Total expected revenue (annualized) from day-ahead and balancing markets
-        total_revenue = sum(
+        # Total expected profit (annualized) from day-ahead and balancing markets
+        total_profit = sum(
             m.pi[t, w] * (
                 m.lambdaD * m.eD[t] +
                 m.lambdaUP * m.eUP[t, w] +
@@ -601,9 +601,9 @@ def build_model(e_data, pi_data, scenarios, tech_data, config):
             ) for t in m.t for w in m.w
         ) * 365
 
-        return total_revenue
+        return total_profit
 
-    model.objective = Objective(rule=revenue_rule, sense=maximize, doc="Maximize Total Expected Revenue")
+    model.objective = Objective(rule=profit_rule, sense=maximize, doc="Maximize Total Expected profit")
     
     print("✅ Full model structure with parameters, variables, and constraints has been built.")
     return model
