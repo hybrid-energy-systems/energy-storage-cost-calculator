@@ -17,7 +17,7 @@ This repository contains a Python-based optimization tool for conducting techno-
 * **Dynamic Technology Selection**: Optimizes over a user-defined set of battery, hydrogen storage, electrolyzer, and fuel cell technologies.
 * **Database Driven**: All technology parameters are loaded from an external Excel database, making it easy to add or modify technologies.
 * **Stochastic Market Participation**: Models bidding in day-ahead and balancing markets under uncertainty using scenario data.
-* **Pareto Front Generation**: Uses the epsilon-constraint method to automatically generate a Pareto front of optimal solutions, trading off cost vs. revenue.
+* **Pareto Front Generation**: Uses the epsilon-constraint method to automatically generate a Pareto front of optimal solutions, trading off cost vs. profit.
 * **Modular Codebase**: Separates data loading, model building, and experimental execution for clarity and maintainability.
 * **Centralized Configuration**: All experimental parameters are controlled from a single `config.yaml` file.
 
