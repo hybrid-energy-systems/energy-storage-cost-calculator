@@ -1,5 +1,24 @@
+import os
+import re
 import pandas as pd
 from src.cleaner import *
+
+
+def extract_year_from_path(path):
+    """
+    Extracts a 4-digit year from a file path (e.g. '50Hertz_2030.csv' -> 2030).
+    Returns None if no year is found.
+    """
+    match = re.search(r'(\d{4})', os.path.basename(path))
+    return int(match.group(1)) if match else None
+
+
+def find_nearest_year(available_years, target_year):
+    """
+    Returns the year in available_years closest to target_year.
+    Prefers exact match; otherwise returns the nearest value.
+    """
+    return min(available_years, key=lambda y: abs(y - target_year))
 
 def load_trim_based_sheet(filepath, sheet, col_end, row_end):
     """
@@ -111,7 +130,7 @@ def load_and_process_scenario_data(scenario_csv_path):
 
 
 
-def load_technology_data_from_db(db_path, tech_selections):
+def load_technology_data_from_db(db_path, tech_selections, scenario_year=None):
     """
     Loads and processes technology data from a structured database.
 
@@ -120,37 +139,55 @@ def load_technology_data_from_db(db_path, tech_selections):
     data into a nested dictionary for use in the Pyomo model.
 
     Parameters:
-        db_path (str): The file path to the technology database Excel file.
+        db_path (str): The file path to the technology database CSV file.
         tech_selections (dict): A dictionary specifying which technologies to load.
+            The year field for each entry can be an integer for an explicit year,
+            or the string 'auto' to resolve automatically from scenario_year.
             Example:
             {
-                'Battery': [('lithium', 2015, 'ctrl'), ('na-s', 2015, 'ctrl')],
-                'Hydrogen Storage': [('tanks', 2019, 'ctrl')],
-                'Fuel Cell': [('sofc', 2022, 'ctrl'), ('pemfc', 2022, 'ctrl')],
-                'Electrolyzer': [('ael', 2022, 'ctrl'), ('pem', 2022, 'ctrl')]
+                'Battery': [('Lithium-ion', 'auto', 'ctrl')],
+                'Hydrogen Storage': [('LOHC', 'auto', 'ctrl')],
+                'Fuel Cell': [('sofc', 2022, 'ctrl')],
+                'Electrolyzer': [('ael', 2022, 'ctrl')]
             }
+        scenario_year (int, optional): The year extracted from the scenario file name
+            (e.g. 2030). Used to resolve 'auto' years to the nearest available year
+            in the database for each technology.
 
     Returns:
         dict: A nested dictionary containing all parameters for the selected
               technologies, organized by component type. Returns None on error.
     """
     try:
-        # Load the entire database sheet into one DataFrame
-        db_df = pd.read_csv(db_path) 
+        db_df = pd.read_csv(db_path)
     except FileNotFoundError:
         print(f"Error: The technology database file was not found at '{db_path}'")
         return None
 
-    # This will be the main dictionary that holds all our structured data
     all_tech_data = {}
 
-    # Iterate over each component type (e.g., 'Battery', 'Fuel Cell')
     for component, selections in tech_selections.items():
         all_tech_data[component] = {}
-        
-        # Iterate over each specific technology selected for that component
+
         for tech_name, year, est in selections:
-            # Filter the database for the specific technology combination
+            # Resolve 'auto' year to the nearest available year for this technology
+            if year == 'auto':
+                available_years = sorted(
+                    db_df[db_df['tech_name'] == tech_name]['year'].unique()
+                )
+                if not available_years:
+                    print(f"Warning: No data at all found for {tech_name}. Skipping.")
+                    continue
+                if scenario_year is not None:
+                    resolved_year = find_nearest_year(available_years, scenario_year)
+                    print(f"  {component:<20} / {tech_name:<25}: year 'auto' -> {resolved_year} (scenario year: {scenario_year}, available: {available_years})")
+                else:
+                    resolved_year = max(available_years)
+                    print(f"  {component:<20} / {tech_name:<25}: year 'auto' -> {resolved_year} (no scenario year provided, using latest)")
+                year = resolved_year
+            else:
+                print(f"  {component:<20} / {tech_name:<25}: year {year} (explicit)")
+
             tech_df = db_df[
                 (db_df['tech_name'] == tech_name) &
                 (db_df['year'] == year) &
@@ -161,12 +198,39 @@ def load_technology_data_from_db(db_path, tech_selections):
                 print(f"Warning: No data found for {tech_name} ({year}, {est}). Skipping.")
                 continue
 
-            # Pivot the filtered data to get a dictionary of {variable: value}
-            # This is the most crucial step for creating a structured output
             params = tech_df.set_index('variable')['value'].to_dict()
-            
-            # Add this technology's parameters to our main dictionary
             all_tech_data[component][tech_name] = params
+            
 
     print("✅ Technology database loaded and processed successfully.")
+    return _normalize_battery_params(all_tech_data)
+
+
+def _normalize_battery_params(all_tech_data):
+    """
+    Converts raw Battery parameters to a per-MWh-of-storage-capacity basis
+    so the model can size the battery continuously via Cap_batt [MWh].
+
+    Adds the following keys to each Battery technology dict:
+      capex_per_mwh       [M€/MWh]
+      c_rate_charge       [1/h]
+      c_rate_discharge    [1/h]
+      fixed_om_per_mwh    [€/MWh/yr]
+
+    All other component types (Hydrogen Storage, Fuel Cell, Electrolyzer)
+    are left unchanged with their raw parameters.
+    """
+    for tech_name, params in all_tech_data.get('Battery', {}).items():
+        cap = params.get('storage_capacity_mwh', 0)
+        if cap <= 0:
+            print(f"  Warning: {tech_name} has zero/missing storage_capacity_mwh — skipping normalization.")
+            continue
+        c_rate_ch  = params['charge_mw'] / cap
+        c_rate_dis = params.get('discharge_mw', 0) / cap
+        params['capex_per_mwh']    = params['capex_meur'] * 1e6 / cap
+        params['c_rate_charge']    = c_rate_ch
+        params['c_rate_discharge'] = c_rate_dis
+        ref_c_rate = c_rate_dis if c_rate_dis > 0 else c_rate_ch
+        params['fixed_om_per_mwh'] = params.get('fixed_om_per_mw_annual', 0) * ref_c_rate
+
     return all_tech_data

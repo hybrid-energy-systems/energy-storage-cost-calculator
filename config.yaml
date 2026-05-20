@@ -8,7 +8,8 @@ paths:
   solver_executable: "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/ampl_module_gurobi/bin/gurobi" # for example "C:/Users/<change_to_your_user_name>/ampl/gurobi.exe" or find it with the command in the README
 
   # these paths are predefined, only change if you use other files for scenario or tech database in the same format
-  scenario_data: "data/50Hertz_2050 (1).csv"
+  #scenario_data: "data/50Hertz_2050 (1).csv"
+  scenario_data: "scenario_generation2/TenneT_2030.csv"
   tech_database: "data/energy_storage_components_data_melted_long.csv"
 
 
@@ -25,7 +26,9 @@ model_params:
   general:
     producer_capacity: 80 # Emax, Producer capacity limit [MW]
     discount_rate: 0.07   # Annual discount rate (r)
-    epsilon_steps: 25
+    epsilon_steps: 10
+  capacity_bounds:
+    battery_max_mwh: 350      # Maximum battery storage capacity [MWh]
 
 # ----------------------------------------------------
 # EXPERIMENT DEFINITION
@@ -35,16 +38,16 @@ model_params:
 experiment:
   technologies_to_optimize:
     Battery:
-      - ['Lithium-ion', 2015, 'ctrl']
-      - ['Vanadium RFB', 2015, 'ctrl']
-      - ['Na-S', 2015, 'ctrl']
-      - ['Na-NiCl2', 2015, 'ctrl']
+      - ['Lithium-ion', 'auto', 'ctrl']
+      - ['Vanadium RFB', 'auto', 'ctrl']
+      - ['Na-S', 'auto', 'ctrl']
+      - ['Na-NiCl2', 'auto', 'ctrl']
     Hydrogen Storage:
-      - ['LOHC', 2015, 'ctrl']
-      - ['Compressed H2 tanks', 2019, 'ctrl']
+      - ['LOHC', 'auto', 'ctrl']
+      - ['Compressed H2 tanks', 'auto', 'ctrl']
     Fuel Cell:
-      - ['sofc', 2022, 'ctrl']
-      - ['pemfc', 2022, 'ctrl']
+      - ['sofc', 2022, 'ctrl']      # only 2022 data available
+      - ['pemfc', 2022, 'ctrl']     # only 2022 data available
     Electrolyzer:
-      - ['ael', 2022, 'ctrl']
-      - ['pem', 2022, 'ctrl']
+      - ['ael', 2022, 'ctrl']       # only 2022 data available
+      - ['pem', 2022, 'ctrl']       # only 2022 data available
