@@ -26,7 +26,7 @@ model_params:
   general:
     producer_capacity: 80 # Emax, Producer capacity limit [MW]
     discount_rate: 0.07   # Annual discount rate (r)
-    epsilon_steps: 10
+    epsilon_steps: 20
   capacity_bounds:
     battery_max_mwh: 350      # Maximum battery storage capacity [MWh]
 
