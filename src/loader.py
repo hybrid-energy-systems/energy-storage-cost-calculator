@@ -47,6 +47,28 @@ def load_trim_based_sheet(filepath, sheet, col_end, row_end):
     long_df = wide_to_long(df_trimmed, vars_to_flatten, var_names)
     return long_df
 
+def load_trim_based_sheet_micregrid(filepath, sheet, col_end, row_end):
+    """
+    Loads and cleans an energy storage sheet from the Excel file of the Tehno-Economic Database for Hydrogen Storage Microgrids,
+    then converts it to a long format DataFrame.
+
+    Parameters:
+    - path_to_excel (str): The file path to the Excel file.
+    - sheet (str): The name of the sheet to be loaded from the Excel file.
+    - col_end (int): The last column index to be included in the trimmed DataFrame.
+    - row_end (int): The last row index to be included in the trimmed DataFrame.
+
+    Returns:
+    - pd.DataFrame: A long format DataFrame with the cleaned data.
+    """
+    df = pd.read_excel(filepath, sheet_name = sheet)
+    
+    df_trimmed = trim_vertically(df, 3, row_end) # trim all rows before end row
+    df_trimmed = trim_horizontally(df_trimmed, 2, col_end) # trim all columns before column B=2 and after column K=11 -> df with column B=2 to K=11
+    df_trimmed = df_trimmed.dropna(how = "all")
+    df_trimmed = df_trimmed.fillna(0)
+    return df_trimmed
+
 
 def load_and_process_scenario_data(scenario_csv_path):
     """
