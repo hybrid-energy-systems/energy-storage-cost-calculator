@@ -201,29 +201,29 @@ electrolyzer,https://ens.dk/en/analyses-and-statistics/technology-data-renewable
 electrolyzer,https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels,soec-100mw,2050,ctrl,,2026-06-08,charge_mw,100.0
 electrolyzer,https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels,soec-100mw,2050,Lower,,2026-06-08,charge_mw,100.0
 electrolyzer,https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels,soec-100mw,2050,Upper,,2026-06-08,charge_mw,100.0
-electrolyzer,https://zenodo.org/records/12784516,ael,2014,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,2.227100809716599
-electrolyzer,https://zenodo.org/records/12784516,ael,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,101.2
-electrolyzer,https://zenodo.org/records/12784516,ael,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,1.5
-electrolyzer,https://zenodo.org/records/12784516,ael,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,5.5
-electrolyzer,https://zenodo.org/records/12784516,ael,2018,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,6.0
-electrolyzer,https://zenodo.org/records/12784516,ael,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,5.863636363636363
-electrolyzer,https://zenodo.org/records/12784516,ael,2021,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,0.25
-electrolyzer,https://zenodo.org/records/12784516,ael,2022,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,2.6509
-electrolyzer,https://zenodo.org/records/12784516,ael,2023,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,68.33333333333333
-electrolyzer,https://zenodo.org/records/12784516,aem,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,2.6
-electrolyzer,https://zenodo.org/records/12784516,aem,2023,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,charge_mw,100.0
-electrolyzer,https://zenodo.org/records/12784516,aem,2024,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,10.0
-electrolyzer,https://zenodo.org/records/12784516,pemec,2014,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,1.612010389610389
-electrolyzer,https://zenodo.org/records/12784516,pemec,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,21.135
-electrolyzer,https://zenodo.org/records/12784516,pemec,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,29.85
-electrolyzer,https://zenodo.org/records/12784516,pemec,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,5.5
-electrolyzer,https://zenodo.org/records/12784516,pemec,2018,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,2.0
-electrolyzer,https://zenodo.org/records/12784516,pemec,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,35.1076923076923
-electrolyzer,https://zenodo.org/records/12784516,pemec,2021,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,2.5
-electrolyzer,https://zenodo.org/records/12784516,pemec,2022,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,0.8000000000000002
-electrolyzer,https://zenodo.org/records/12784516,pemec,2023,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,51.0
-electrolyzer,https://zenodo.org/records/12784516,soec,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,3.666666666666667
-electrolyzer,https://zenodo.org/records/12784516,soec,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_mw,1.55
+electrolyzer,https://zenodo.org/records/12784516,ael,2014,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,2.227100809716599
+electrolyzer,https://zenodo.org/records/12784516,ael,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,101.2
+electrolyzer,https://zenodo.org/records/12784516,ael,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,1.5
+electrolyzer,https://zenodo.org/records/12784516,ael,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,5.5
+electrolyzer,https://zenodo.org/records/12784516,ael,2018,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,6.0
+electrolyzer,https://zenodo.org/records/12784516,ael,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,5.863636363636363
+electrolyzer,https://zenodo.org/records/12784516,ael,2021,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,0.25
+electrolyzer,https://zenodo.org/records/12784516,ael,2022,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,2.6509
+electrolyzer,https://zenodo.org/records/12784516,ael,2023,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,68.33333333333333
+electrolyzer,https://zenodo.org/records/12784516,aem,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,2.6
+electrolyzer,https://zenodo.org/records/12784516,aem,2023,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,charge_mw,100.0
+electrolyzer,https://zenodo.org/records/12784516,aem,2024,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,10.0
+electrolyzer,https://zenodo.org/records/12784516,pemec,2014,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,1.612010389610389
+electrolyzer,https://zenodo.org/records/12784516,pemec,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,21.135
+electrolyzer,https://zenodo.org/records/12784516,pemec,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,29.85
+electrolyzer,https://zenodo.org/records/12784516,pemec,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,5.5
+electrolyzer,https://zenodo.org/records/12784516,pemec,2018,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,2.0
+electrolyzer,https://zenodo.org/records/12784516,pemec,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,35.1076923076923
+electrolyzer,https://zenodo.org/records/12784516,pemec,2021,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,2.5
+electrolyzer,https://zenodo.org/records/12784516,pemec,2022,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,0.8000000000000002
+electrolyzer,https://zenodo.org/records/12784516,pemec,2023,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,51.0
+electrolyzer,https://zenodo.org/records/12784516,soec,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,3.666666666666667
+electrolyzer,https://zenodo.org/records/12784516,soec,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_mw,1.55
 Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2026-06-08,discharge_mw,9.6
 Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2026-06-08,discharge_mw,18.0
 Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2026-06-08,discharge_mw,16.0
@@ -290,24 +290,24 @@ fuel_cell,https://ens.dk/en/analyses-and-statistics/technology-data-generation-e
 fuel_cell,https://ens.dk/en/analyses-and-statistics/technology-data-generation-electricity-and-district-heating,pemfc,2020,ctrl,,2026-06-08,discharge_mw,0.1
 fuel_cell,https://ens.dk/en/analyses-and-statistics/technology-data-generation-electricity-and-district-heating,pemfc,2030,ctrl,,2026-06-08,discharge_mw,1.0
 fuel_cell,https://ens.dk/en/analyses-and-statistics/technology-data-generation-electricity-and-district-heating,pemfc,2050,ctrl,,2026-06-08,discharge_mw,2.0
-fuel_cell,https://zenodo.org/records/12784516,afc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,discharge_mw,0.25
-fuel_cell,https://zenodo.org/records/12784516,mcfc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,discharge_mw,5.05
-fuel_cell,https://zenodo.org/records/12784516,mcfc,2019,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,discharge_mw,0.3
-fuel_cell,https://zenodo.org/records/12784516,mcfc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,discharge_mw,0.3
-fuel_cell,https://zenodo.org/records/12784516,mcfc,2022,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,discharge_mw,68.0
-fuel_cell,https://zenodo.org/records/12784516,pafc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,discharge_mw,11.0
-fuel_cell,https://zenodo.org/records/12784516,pafc,2017,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,discharge_mw,0.4
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2014,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,discharge_mw,5.2
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,discharge_mw,0.2125
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,discharge_mw,0.09125
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,discharge_mw,0.4185862068965517
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,discharge_mw,5.2
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2021,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,discharge_mw,6.161530000000001
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2023,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,discharge_mw,4.161
-fuel_cell,https://zenodo.org/records/12784516,sofc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,discharge_mw,0.2
-fuel_cell,https://zenodo.org/records/12784516,sofc,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,discharge_mw,0.175
-fuel_cell,https://zenodo.org/records/12784516,sofc,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,discharge_mw,0.071
-fuel_cell,https://zenodo.org/records/12784516,sofc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,discharge_mw,0.1504
+fuel_cell,https://zenodo.org/records/12784516,afc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,discharge_mw,0.25
+fuel_cell,https://zenodo.org/records/12784516,mcfc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,discharge_mw,5.05
+fuel_cell,https://zenodo.org/records/12784516,mcfc,2019,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,discharge_mw,0.3
+fuel_cell,https://zenodo.org/records/12784516,mcfc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,discharge_mw,0.3
+fuel_cell,https://zenodo.org/records/12784516,mcfc,2022,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,discharge_mw,68.0
+fuel_cell,https://zenodo.org/records/12784516,pafc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,discharge_mw,11.0
+fuel_cell,https://zenodo.org/records/12784516,pafc,2017,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,discharge_mw,0.4
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2014,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,discharge_mw,5.2
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,discharge_mw,0.2125
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,discharge_mw,0.09125
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,discharge_mw,0.4185862068965517
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,discharge_mw,5.2
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2021,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,discharge_mw,6.161530000000001
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2023,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,discharge_mw,4.161
+fuel_cell,https://zenodo.org/records/12784516,sofc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,discharge_mw,0.2
+fuel_cell,https://zenodo.org/records/12784516,sofc,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,discharge_mw,0.175
+fuel_cell,https://zenodo.org/records/12784516,sofc,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,discharge_mw,0.071
+fuel_cell,https://zenodo.org/records/12784516,sofc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,discharge_mw,0.1504
 Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2026-06-08,capex_meur,4.382909440000001
 Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2026-06-08,capex_meur,6.648376799999999
 Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2026-06-08,capex_meur,4.67896
@@ -456,47 +456,47 @@ electrolyzer,https://ens.dk/en/analyses-and-statistics/technology-data-renewable
 electrolyzer,https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels,soec-100mw,2050,ctrl,,2026-06-08,capex_meur,50.0
 electrolyzer,https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels,soec-100mw,2050,Lower,,2026-06-08,capex_meur,40.0
 electrolyzer,https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels,soec-100mw,2050,Upper,,2026-06-08,capex_meur,60.0
-electrolyzer,https://zenodo.org/records/12784516,ael,2014,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,3.890493777796924
-electrolyzer,https://zenodo.org/records/12784516,ael,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,138.36522
-electrolyzer,https://zenodo.org/records/12784516,ael,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,2.0487297
-electrolyzer,https://zenodo.org/records/12784516,ael,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,5.782999999999999
-electrolyzer,https://zenodo.org/records/12784516,ael,2018,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,8.487
-electrolyzer,https://zenodo.org/records/12784516,ael,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,6.048372245454544
-electrolyzer,https://zenodo.org/records/12784516,ael,2021,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,0.28508485
-electrolyzer,https://zenodo.org/records/12784516,ael,2022,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,2.20538156103
-electrolyzer,https://zenodo.org/records/12784516,ael,2023,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,70.62280233333333
-electrolyzer,https://zenodo.org/records/12784516,aem,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,2.03505302
-electrolyzer,https://zenodo.org/records/12784516,aem,2023,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,capex_meur,124.38386
-electrolyzer,https://zenodo.org/records/12784516,aem,2024,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,4.629741
-fuel_cell,https://zenodo.org/records/12784516,afc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,0.1311066874999999
-fuel_cell,https://zenodo.org/records/12784516,mcfc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,35.20104822499999
-fuel_cell,https://zenodo.org/records/12784516,mcfc,2019,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,capex_meur,2.673467505
-fuel_cell,https://zenodo.org/records/12784516,mcfc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,capex_meur,0.55649302
-fuel_cell,https://zenodo.org/records/12784516,mcfc,2022,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,capex_meur,93.81832839999998
-fuel_cell,https://zenodo.org/records/12784516,pafc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,57.6971076
-fuel_cell,https://zenodo.org/records/12784516,pafc,2017,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,3.23693748
-electrolyzer,https://zenodo.org/records/12784516,pemec,2014,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,3.618562705035324
-electrolyzer,https://zenodo.org/records/12784516,pemec,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,11.7285411445
-electrolyzer,https://zenodo.org/records/12784516,pemec,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,32.7913881675
-electrolyzer,https://zenodo.org/records/12784516,pemec,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,8.7235
-electrolyzer,https://zenodo.org/records/12784516,pemec,2018,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,4.305
-electrolyzer,https://zenodo.org/records/12784516,pemec,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,41.75632536538462
-electrolyzer,https://zenodo.org/records/12784516,pemec,2021,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,7.272499999999999
-electrolyzer,https://zenodo.org/records/12784516,pemec,2022,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,1.31952239
-electrolyzer,https://zenodo.org/records/12784516,pemec,2023,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,44.3142914
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2014,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,capex_meur,24.1995
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,0.8450663475
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,0.26104294459375
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,1.656911125325862
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,capex_meur,17.3578
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2021,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,capex_meur,18.25847011
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2023,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,capex_meur,11.160189
-electrolyzer,https://zenodo.org/records/12784516,soec,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,10.18233333333333
-electrolyzer,https://zenodo.org/records/12784516,soec,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,3.9365037425
-fuel_cell,https://zenodo.org/records/12784516,sofc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,0.81588789
-fuel_cell,https://zenodo.org/records/12784516,sofc,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,0.31037053625
-fuel_cell,https://zenodo.org/records/12784516,sofc,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,capex_meur,0.1338819278181818
-fuel_cell,https://zenodo.org/records/12784516,sofc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,capex_meur,0.6252893078800001
+electrolyzer,https://zenodo.org/records/12784516,ael,2014,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,3.890493777796924
+electrolyzer,https://zenodo.org/records/12784516,ael,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,138.36522
+electrolyzer,https://zenodo.org/records/12784516,ael,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,2.0487297
+electrolyzer,https://zenodo.org/records/12784516,ael,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,5.782999999999999
+electrolyzer,https://zenodo.org/records/12784516,ael,2018,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,8.487
+electrolyzer,https://zenodo.org/records/12784516,ael,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,6.048372245454544
+electrolyzer,https://zenodo.org/records/12784516,ael,2021,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,0.28508485
+electrolyzer,https://zenodo.org/records/12784516,ael,2022,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,2.20538156103
+electrolyzer,https://zenodo.org/records/12784516,ael,2023,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,70.62280233333333
+electrolyzer,https://zenodo.org/records/12784516,aem,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,2.03505302
+electrolyzer,https://zenodo.org/records/12784516,aem,2023,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,capex_meur,124.38386
+electrolyzer,https://zenodo.org/records/12784516,aem,2024,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,4.629741
+fuel_cell,https://zenodo.org/records/12784516,afc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,0.1311066875
+fuel_cell,https://zenodo.org/records/12784516,mcfc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,35.20104822499999
+fuel_cell,https://zenodo.org/records/12784516,mcfc,2019,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,capex_meur,2.673467505
+fuel_cell,https://zenodo.org/records/12784516,mcfc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,capex_meur,0.55649302
+fuel_cell,https://zenodo.org/records/12784516,mcfc,2022,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,capex_meur,93.81832839999998
+fuel_cell,https://zenodo.org/records/12784516,pafc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,57.6971076
+fuel_cell,https://zenodo.org/records/12784516,pafc,2017,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,3.23693748
+electrolyzer,https://zenodo.org/records/12784516,pemec,2014,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,3.618562705035324
+electrolyzer,https://zenodo.org/records/12784516,pemec,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,11.7285411445
+electrolyzer,https://zenodo.org/records/12784516,pemec,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,32.7913881675
+electrolyzer,https://zenodo.org/records/12784516,pemec,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,8.7235
+electrolyzer,https://zenodo.org/records/12784516,pemec,2018,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,4.305
+electrolyzer,https://zenodo.org/records/12784516,pemec,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,41.75632536538462
+electrolyzer,https://zenodo.org/records/12784516,pemec,2021,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,7.272499999999999
+electrolyzer,https://zenodo.org/records/12784516,pemec,2022,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,1.31952239
+electrolyzer,https://zenodo.org/records/12784516,pemec,2023,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,44.3142914
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2014,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,capex_meur,24.1995
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,0.8450663475
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,0.26104294459375
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,1.656911125325862
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,capex_meur,17.3578
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2021,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,capex_meur,18.25847011
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2023,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,capex_meur,11.160189
+electrolyzer,https://zenodo.org/records/12784516,soec,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,10.18233333333333
+electrolyzer,https://zenodo.org/records/12784516,soec,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,3.9365037425
+fuel_cell,https://zenodo.org/records/12784516,sofc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,0.81588789
+fuel_cell,https://zenodo.org/records/12784516,sofc,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,0.31037053625
+fuel_cell,https://zenodo.org/records/12784516,sofc,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,capex_meur,0.1338819278181818
+fuel_cell,https://zenodo.org/records/12784516,sofc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,capex_meur,0.6252893078800001
 Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2026-06-08,fixed_om_per_mw_annual,574.236
 Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2026-06-08,fixed_om_per_mw_annual,574.236
 Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2026-06-08,fixed_om_per_mw_annual,478.53
@@ -645,47 +645,47 @@ electrolyzer,https://ens.dk/en/analyses-and-statistics/technology-data-renewable
 electrolyzer,https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels,soec-100mw,2050,ctrl,,2026-06-08,fixed_om_per_mw_annual,60000.0
 electrolyzer,https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels,soec-100mw,2050,Lower,,2026-06-08,fixed_om_per_mw_annual,48000.0
 electrolyzer,https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels,soec-100mw,2050,Upper,,2026-06-08,fixed_om_per_mw_annual,72000.0
-electrolyzer,https://zenodo.org/records/12784516,ael,2014,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,68498.48271908432
-electrolyzer,https://zenodo.org/records/12784516,ael,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,40151.99066666667
-electrolyzer,https://zenodo.org/records/12784516,ael,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,40974.594
-electrolyzer,https://zenodo.org/records/12784516,ael,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,38578.33333333333
-electrolyzer,https://zenodo.org/records/12784516,ael,2018,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,37515.0
-electrolyzer,https://zenodo.org/records/12784516,ael,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,35313.51081818181
-electrolyzer,https://zenodo.org/records/12784516,ael,2021,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,22806.788
-electrolyzer,https://zenodo.org/records/12784516,ael,2022,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,59766.1675
-electrolyzer,https://zenodo.org/records/12784516,ael,2023,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,25141.68066666667
-electrolyzer,https://zenodo.org/records/12784516,aem,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,37409.41619999999
-electrolyzer,https://zenodo.org/records/12784516,aem,2023,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,fixed_om_per_mw_annual,37315.158
-electrolyzer,https://zenodo.org/records/12784516,aem,2024,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,34723.0575
-fuel_cell,https://zenodo.org/records/12784516,afc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,15732.8025
-fuel_cell,https://zenodo.org/records/12784516,mcfc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,174835.0995
-fuel_cell,https://zenodo.org/records/12784516,mcfc,2019,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,fixed_om_per_mw_annual,267346.7505
-fuel_cell,https://zenodo.org/records/12784516,mcfc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,fixed_om_per_mw_annual,55649.302
-fuel_cell,https://zenodo.org/records/12784516,mcfc,2022,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,fixed_om_per_mw_annual,41390.43899999998
-fuel_cell,https://zenodo.org/records/12784516,pafc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,157355.748
-fuel_cell,https://zenodo.org/records/12784516,pafc,2017,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,364571.644176
-electrolyzer,https://zenodo.org/records/12784516,pemec,2014,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,125206.8852808377
-electrolyzer,https://zenodo.org/records/12784516,pemec,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,61963.355
-electrolyzer,https://zenodo.org/records/12784516,pemec,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,70333.251
-electrolyzer,https://zenodo.org/records/12784516,pemec,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,58876.66666666666
-electrolyzer,https://zenodo.org/records/12784516,pemec,2018,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,90405.0
-electrolyzer,https://zenodo.org/records/12784516,pemec,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,38932.71207692308
-electrolyzer,https://zenodo.org/records/12784516,pemec,2021,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,87270.0
-electrolyzer,https://zenodo.org/records/12784516,pemec,2022,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,91439.695
-electrolyzer,https://zenodo.org/records/12784516,pemec,2023,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,27020.684
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2014,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,fixed_om_per_mw_annual,218542.5
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,227300.877
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,106835.7785625
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,98416.7420689655
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,fixed_om_per_mw_annual,161535.0
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2021,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,fixed_om_per_mw_annual,188520.0
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2023,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,fixed_om_per_mw_annual,182430.0
-electrolyzer,https://zenodo.org/records/12784516,soec,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,81110.0
-electrolyzer,https://zenodo.org/records/12784516,soec,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,71480.4255
-fuel_cell,https://zenodo.org/records/12784516,sofc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,122383.1835
-fuel_cell,https://zenodo.org/records/12784516,sofc,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,55747.487625
-fuel_cell,https://zenodo.org/records/12784516,sofc,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,fixed_om_per_mw_annual,124826.5879090909
-fuel_cell,https://zenodo.org/records/12784516,sofc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,fixed_om_per_mw_annual,201962.055
+electrolyzer,https://zenodo.org/records/12784516,ael,2014,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,68498.48271908432
+electrolyzer,https://zenodo.org/records/12784516,ael,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,40151.99066666667
+electrolyzer,https://zenodo.org/records/12784516,ael,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,40974.594
+electrolyzer,https://zenodo.org/records/12784516,ael,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,38578.33333333333
+electrolyzer,https://zenodo.org/records/12784516,ael,2018,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,37515.0
+electrolyzer,https://zenodo.org/records/12784516,ael,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,35313.51081818181
+electrolyzer,https://zenodo.org/records/12784516,ael,2021,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,22806.788
+electrolyzer,https://zenodo.org/records/12784516,ael,2022,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,59766.1675
+electrolyzer,https://zenodo.org/records/12784516,ael,2023,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,25141.68066666667
+electrolyzer,https://zenodo.org/records/12784516,aem,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,37409.41619999999
+electrolyzer,https://zenodo.org/records/12784516,aem,2023,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,fixed_om_per_mw_annual,37315.158
+electrolyzer,https://zenodo.org/records/12784516,aem,2024,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,34723.0575
+fuel_cell,https://zenodo.org/records/12784516,afc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,15732.8025
+fuel_cell,https://zenodo.org/records/12784516,mcfc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,174835.0995
+fuel_cell,https://zenodo.org/records/12784516,mcfc,2019,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,fixed_om_per_mw_annual,267346.7505
+fuel_cell,https://zenodo.org/records/12784516,mcfc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,fixed_om_per_mw_annual,55649.302
+fuel_cell,https://zenodo.org/records/12784516,mcfc,2022,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,fixed_om_per_mw_annual,41390.43899999998
+fuel_cell,https://zenodo.org/records/12784516,pafc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,157355.748
+fuel_cell,https://zenodo.org/records/12784516,pafc,2017,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,364571.644176
+electrolyzer,https://zenodo.org/records/12784516,pemec,2014,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,125206.8852808377
+electrolyzer,https://zenodo.org/records/12784516,pemec,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,61963.355
+electrolyzer,https://zenodo.org/records/12784516,pemec,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,70333.251
+electrolyzer,https://zenodo.org/records/12784516,pemec,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,58876.66666666666
+electrolyzer,https://zenodo.org/records/12784516,pemec,2018,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,90405.0
+electrolyzer,https://zenodo.org/records/12784516,pemec,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,38932.71207692308
+electrolyzer,https://zenodo.org/records/12784516,pemec,2021,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,87270.0
+electrolyzer,https://zenodo.org/records/12784516,pemec,2022,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,91439.695
+electrolyzer,https://zenodo.org/records/12784516,pemec,2023,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,27020.684
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2014,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,fixed_om_per_mw_annual,218542.5
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,227300.877
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,106835.7785625
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,98416.7420689655
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,fixed_om_per_mw_annual,161535.0
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2021,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,fixed_om_per_mw_annual,188520.0
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2023,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,fixed_om_per_mw_annual,182430.0
+electrolyzer,https://zenodo.org/records/12784516,soec,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,81110.0
+electrolyzer,https://zenodo.org/records/12784516,soec,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,71480.4255
+fuel_cell,https://zenodo.org/records/12784516,sofc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,122383.1835
+fuel_cell,https://zenodo.org/records/12784516,sofc,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,55747.487625
+fuel_cell,https://zenodo.org/records/12784516,sofc,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,fixed_om_per_mw_annual,124826.5879090909
+fuel_cell,https://zenodo.org/records/12784516,sofc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,fixed_om_per_mw_annual,201962.055
 Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2026-06-08,var_om_per_mwh,2.23314
 Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2026-06-08,var_om_per_mwh,2.1268
 Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2026-06-08,var_om_per_mwh,0.42536
@@ -888,29 +888,29 @@ electrolyzer,https://ens.dk/en/analyses-and-statistics/technology-data-renewable
 electrolyzer,https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels,soec-100mw,2050,ctrl,,2026-06-08,charge_efficiency,0.7246494581315309
 electrolyzer,https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels,soec-100mw,2050,Lower,,2026-06-08,charge_efficiency,0.7721687733848693
 electrolyzer,https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels,soec-100mw,2050,Upper,,2026-06-08,charge_efficiency,0.6826397638021653
-electrolyzer,https://zenodo.org/records/12784516,ael,2014,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.5846745562130178
-electrolyzer,https://zenodo.org/records/12784516,ael,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.6274358974358974
-electrolyzer,https://zenodo.org/records/12784516,ael,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.5469538461538461
-electrolyzer,https://zenodo.org/records/12784516,ael,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.6312679435169292
-electrolyzer,https://zenodo.org/records/12784516,ael,2018,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.6699999999999999
-electrolyzer,https://zenodo.org/records/12784516,ael,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.6391206200714179
-electrolyzer,https://zenodo.org/records/12784516,ael,2021,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.6409615384615385
-electrolyzer,https://zenodo.org/records/12784516,ael,2022,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.6134615384615385
-electrolyzer,https://zenodo.org/records/12784516,ael,2023,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.7004273504273505
-electrolyzer,https://zenodo.org/records/12784516,aem,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.5968592475664298
-electrolyzer,https://zenodo.org/records/12784516,aem,2023,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,charge_efficiency,0.7031645569620253
-electrolyzer,https://zenodo.org/records/12784516,aem,2024,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.722
-electrolyzer,https://zenodo.org/records/12784516,pemec,2014,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.5998351648351647
-electrolyzer,https://zenodo.org/records/12784516,pemec,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.6092293447293446
-electrolyzer,https://zenodo.org/records/12784516,pemec,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.6070415662650603
-electrolyzer,https://zenodo.org/records/12784516,pemec,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.6018109108089322
-electrolyzer,https://zenodo.org/records/12784516,pemec,2018,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.64
-electrolyzer,https://zenodo.org/records/12784516,pemec,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.631657353414423
-electrolyzer,https://zenodo.org/records/12784516,pemec,2021,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.6
-electrolyzer,https://zenodo.org/records/12784516,pemec,2022,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.6162943143812708
-electrolyzer,https://zenodo.org/records/12784516,pemec,2023,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.6482555224815917
-electrolyzer,https://zenodo.org/records/12784516,soec,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.7769230769230768
-electrolyzer,https://zenodo.org/records/12784516,soec,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,charge_efficiency,0.7292081395348837
+electrolyzer,https://zenodo.org/records/12784516,ael,2014,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.5846745562130178
+electrolyzer,https://zenodo.org/records/12784516,ael,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.6274358974358974
+electrolyzer,https://zenodo.org/records/12784516,ael,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.5469538461538461
+electrolyzer,https://zenodo.org/records/12784516,ael,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.6312679435169292
+electrolyzer,https://zenodo.org/records/12784516,ael,2018,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.6699999999999999
+electrolyzer,https://zenodo.org/records/12784516,ael,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.6391206200714179
+electrolyzer,https://zenodo.org/records/12784516,ael,2021,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.6409615384615385
+electrolyzer,https://zenodo.org/records/12784516,ael,2022,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.6134615384615385
+electrolyzer,https://zenodo.org/records/12784516,ael,2023,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.7004273504273505
+electrolyzer,https://zenodo.org/records/12784516,aem,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.5968592475664298
+electrolyzer,https://zenodo.org/records/12784516,aem,2023,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,charge_efficiency,0.7031645569620253
+electrolyzer,https://zenodo.org/records/12784516,aem,2024,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.722
+electrolyzer,https://zenodo.org/records/12784516,pemec,2014,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.5998351648351647
+electrolyzer,https://zenodo.org/records/12784516,pemec,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.6092293447293446
+electrolyzer,https://zenodo.org/records/12784516,pemec,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.6070415662650603
+electrolyzer,https://zenodo.org/records/12784516,pemec,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.6018109108089322
+electrolyzer,https://zenodo.org/records/12784516,pemec,2018,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.64
+electrolyzer,https://zenodo.org/records/12784516,pemec,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.631657353414423
+electrolyzer,https://zenodo.org/records/12784516,pemec,2021,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.6
+electrolyzer,https://zenodo.org/records/12784516,pemec,2022,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.6162943143812708
+electrolyzer,https://zenodo.org/records/12784516,pemec,2023,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.6482555224815917
+electrolyzer,https://zenodo.org/records/12784516,soec,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.7769230769230768
+electrolyzer,https://zenodo.org/records/12784516,soec,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,charge_efficiency,0.7292081395348837
 Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2026-06-08,discharge_efficiency,0.97
 Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2026-06-08,discharge_efficiency,0.97
 Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2026-06-08,discharge_efficiency,0.97
@@ -977,24 +977,24 @@ fuel_cell,https://ens.dk/en/analyses-and-statistics/technology-data-generation-e
 fuel_cell,https://ens.dk/en/analyses-and-statistics/technology-data-generation-electricity-and-district-heating,pemfc,2020,ctrl,,2026-06-08,discharge_efficiency,0.5
 fuel_cell,https://ens.dk/en/analyses-and-statistics/technology-data-generation-electricity-and-district-heating,pemfc,2030,ctrl,,2026-06-08,discharge_efficiency,0.5
 fuel_cell,https://ens.dk/en/analyses-and-statistics/technology-data-generation-electricity-and-district-heating,pemfc,2050,ctrl,,2026-06-08,discharge_efficiency,0.5
-fuel_cell,https://zenodo.org/records/12784516,afc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,discharge_efficiency,0.4230769230769231
-fuel_cell,https://zenodo.org/records/12784516,mcfc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,discharge_efficiency,0.5076923076923077
-fuel_cell,https://zenodo.org/records/12784516,mcfc,2019,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,discharge_efficiency,0.47
-fuel_cell,https://zenodo.org/records/12784516,mcfc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,discharge_efficiency,0.445
-fuel_cell,https://zenodo.org/records/12784516,mcfc,2022,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,discharge_efficiency,0.585
-fuel_cell,https://zenodo.org/records/12784516,pafc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,discharge_efficiency,0.2961538461538461
-fuel_cell,https://zenodo.org/records/12784516,pafc,2017,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,discharge_efficiency,0.2902307692307692
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2014,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,discharge_efficiency,0.4375
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,discharge_efficiency,0.3511538461538461
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,discharge_efficiency,0.4
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,discharge_efficiency,0.323
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,discharge_efficiency,0.4674999999999999
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2021,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,discharge_efficiency,0.492
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2023,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,discharge_efficiency,0.469
-fuel_cell,https://zenodo.org/records/12784516,sofc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,discharge_efficiency,0.5076923076923077
-fuel_cell,https://zenodo.org/records/12784516,sofc,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,discharge_efficiency,0.4
-fuel_cell,https://zenodo.org/records/12784516,sofc,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,discharge_efficiency,0.4000000000000001
-fuel_cell,https://zenodo.org/records/12784516,sofc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,discharge_efficiency,0.4230769230769231
+fuel_cell,https://zenodo.org/records/12784516,afc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,discharge_efficiency,0.4230769230769231
+fuel_cell,https://zenodo.org/records/12784516,mcfc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,discharge_efficiency,0.5076923076923077
+fuel_cell,https://zenodo.org/records/12784516,mcfc,2019,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,discharge_efficiency,0.47
+fuel_cell,https://zenodo.org/records/12784516,mcfc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,discharge_efficiency,0.445
+fuel_cell,https://zenodo.org/records/12784516,mcfc,2022,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,discharge_efficiency,0.585
+fuel_cell,https://zenodo.org/records/12784516,pafc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,discharge_efficiency,0.2961538461538461
+fuel_cell,https://zenodo.org/records/12784516,pafc,2017,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,discharge_efficiency,0.2902307692307692
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2014,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,discharge_efficiency,0.4375
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,discharge_efficiency,0.3511538461538461
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,discharge_efficiency,0.4
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,discharge_efficiency,0.323
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,discharge_efficiency,0.4675
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2021,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,discharge_efficiency,0.492
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2023,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,discharge_efficiency,0.469
+fuel_cell,https://zenodo.org/records/12784516,sofc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,discharge_efficiency,0.5076923076923077
+fuel_cell,https://zenodo.org/records/12784516,sofc,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,discharge_efficiency,0.4
+fuel_cell,https://zenodo.org/records/12784516,sofc,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,discharge_efficiency,0.4000000000000001
+fuel_cell,https://zenodo.org/records/12784516,sofc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,discharge_efficiency,0.4230769230769231
 Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2015,ctrl,,2026-06-08,roundtrip_efficiency,0.95
 Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,ctrl,,2026-06-08,roundtrip_efficiency,0.95
 Battery Storage,https://ens.dk/en/analyses-and-statistics/technology-data-energy-storage,Lithium-ion,2020,Lower,,2026-06-08,roundtrip_efficiency,0.95
@@ -1203,44 +1203,44 @@ electrolyzer,https://ens.dk/en/analyses-and-statistics/technology-data-renewable
 electrolyzer,https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels,soec-100mw,2050,ctrl,,2026-06-08,lifetime_years,25.0
 electrolyzer,https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels,soec-100mw,2050,Lower,,2026-06-08,lifetime_years,20.0
 electrolyzer,https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels,soec-100mw,2050,Upper,,2026-06-08,lifetime_years,30.0
-electrolyzer,https://zenodo.org/records/12784516,ael,2014,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,35.69792764313312
-electrolyzer,https://zenodo.org/records/12784516,ael,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,35.0076103500761
-electrolyzer,https://zenodo.org/records/12784516,ael,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,41.0958904109589
-electrolyzer,https://zenodo.org/records/12784516,ael,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,31.34703196347032
-electrolyzer,https://zenodo.org/records/12784516,ael,2018,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,39.95433789954338
-electrolyzer,https://zenodo.org/records/12784516,ael,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,21.93026151930261
-electrolyzer,https://zenodo.org/records/12784516,ael,2021,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,41.0958904109589
-electrolyzer,https://zenodo.org/records/12784516,ael,2022,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,36.52968036529681
-electrolyzer,https://zenodo.org/records/12784516,ael,2023,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,18.08219178082192
-electrolyzer,https://zenodo.org/records/12784516,aem,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,5.707762557077625
-electrolyzer,https://zenodo.org/records/12784516,aem,2023,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,lifetime_years,4.0
-electrolyzer,https://zenodo.org/records/12784516,aem,2024,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,9.1324200913242
-fuel_cell,https://zenodo.org/records/12784516,afc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,2.968036529680365
-fuel_cell,https://zenodo.org/records/12784516,mcfc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,11.41552511415525
-fuel_cell,https://zenodo.org/records/12784516,mcfc,2019,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,lifetime_years,10.0
-fuel_cell,https://zenodo.org/records/12784516,mcfc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,lifetime_years,5.0
-fuel_cell,https://zenodo.org/records/12784516,mcfc,2022,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,lifetime_years,5.0
-fuel_cell,https://zenodo.org/records/12784516,pafc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,20.54794520547945
-fuel_cell,https://zenodo.org/records/12784516,pafc,2017,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,18.2648401826484
-electrolyzer,https://zenodo.org/records/12784516,pemec,2014,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,35.36594911937378
-electrolyzer,https://zenodo.org/records/12784516,pemec,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,17.32572298325723
-electrolyzer,https://zenodo.org/records/12784516,pemec,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,21.7648401826484
-electrolyzer,https://zenodo.org/records/12784516,pemec,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,16.88736681887367
-electrolyzer,https://zenodo.org/records/12784516,pemec,2018,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,36.52968036529681
-electrolyzer,https://zenodo.org/records/12784516,pemec,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,23.58974358974359
-electrolyzer,https://zenodo.org/records/12784516,pemec,2021,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,18.2648401826484
-electrolyzer,https://zenodo.org/records/12784516,pemec,2022,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,27.3972602739726
-electrolyzer,https://zenodo.org/records/12784516,pemec,2023,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,18.34018264840183
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2014,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,lifetime_years,15.5
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,30.82191780821918
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,11.87214611872146
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,18.35907731065974
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,lifetime_years,18.0
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2021,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,lifetime_years,5.0
-fuel_cell,https://zenodo.org/records/12784516,pemfc,2023,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,lifetime_years,17.2
-electrolyzer,https://zenodo.org/records/12784516,soec,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,8.188736681887367
-electrolyzer,https://zenodo.org/records/12784516,soec,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,12.77397260273972
-fuel_cell,https://zenodo.org/records/12784516,sofc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,41.0958904109589
-fuel_cell,https://zenodo.org/records/12784516,sofc,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,22.8310502283105
-fuel_cell,https://zenodo.org/records/12784516,sofc,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-05-28,lifetime_years,19.9252801992528
-fuel_cell,https://zenodo.org/records/12784516,sofc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-05-28,lifetime_years,5.0
+electrolyzer,https://zenodo.org/records/12784516,ael,2014,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,35.69792764313312
+electrolyzer,https://zenodo.org/records/12784516,ael,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,35.0076103500761
+electrolyzer,https://zenodo.org/records/12784516,ael,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,41.0958904109589
+electrolyzer,https://zenodo.org/records/12784516,ael,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,31.34703196347032
+electrolyzer,https://zenodo.org/records/12784516,ael,2018,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,39.95433789954338
+electrolyzer,https://zenodo.org/records/12784516,ael,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,21.93026151930261
+electrolyzer,https://zenodo.org/records/12784516,ael,2021,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,41.0958904109589
+electrolyzer,https://zenodo.org/records/12784516,ael,2022,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,36.52968036529681
+electrolyzer,https://zenodo.org/records/12784516,ael,2023,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,18.08219178082192
+electrolyzer,https://zenodo.org/records/12784516,aem,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,5.707762557077625
+electrolyzer,https://zenodo.org/records/12784516,aem,2023,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,lifetime_years,4.0
+electrolyzer,https://zenodo.org/records/12784516,aem,2024,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,9.132420091324201
+fuel_cell,https://zenodo.org/records/12784516,afc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,2.968036529680365
+fuel_cell,https://zenodo.org/records/12784516,mcfc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,11.41552511415525
+fuel_cell,https://zenodo.org/records/12784516,mcfc,2019,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,lifetime_years,10.0
+fuel_cell,https://zenodo.org/records/12784516,mcfc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,lifetime_years,5.0
+fuel_cell,https://zenodo.org/records/12784516,mcfc,2022,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,lifetime_years,5.0
+fuel_cell,https://zenodo.org/records/12784516,pafc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,20.54794520547945
+fuel_cell,https://zenodo.org/records/12784516,pafc,2017,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,18.2648401826484
+electrolyzer,https://zenodo.org/records/12784516,pemec,2014,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,35.36594911937378
+electrolyzer,https://zenodo.org/records/12784516,pemec,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,17.32572298325723
+electrolyzer,https://zenodo.org/records/12784516,pemec,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,21.7648401826484
+electrolyzer,https://zenodo.org/records/12784516,pemec,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,16.88736681887367
+electrolyzer,https://zenodo.org/records/12784516,pemec,2018,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,36.52968036529681
+electrolyzer,https://zenodo.org/records/12784516,pemec,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,23.58974358974359
+electrolyzer,https://zenodo.org/records/12784516,pemec,2021,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,18.2648401826484
+electrolyzer,https://zenodo.org/records/12784516,pemec,2022,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,27.3972602739726
+electrolyzer,https://zenodo.org/records/12784516,pemec,2023,ctrl,Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,18.34018264840183
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2014,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,lifetime_years,15.5
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,30.82191780821918
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,11.87214611872146
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,18.35907731065974
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,lifetime_years,18.0
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2021,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,lifetime_years,5.0
+fuel_cell,https://zenodo.org/records/12784516,pemfc,2023,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,lifetime_years,17.2
+electrolyzer,https://zenodo.org/records/12784516,soec,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,8.188736681887367
+electrolyzer,https://zenodo.org/records/12784516,soec,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,12.77397260273973
+fuel_cell,https://zenodo.org/records/12784516,sofc,2015,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,41.0958904109589
+fuel_cell,https://zenodo.org/records/12784516,sofc,2016,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,22.8310502283105
+fuel_cell,https://zenodo.org/records/12784516,sofc,2017,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. Lifetime_years calculated from lifetime_hours with CF=0.25. ,2026-06-08,lifetime_years,19.9252801992528
+fuel_cell,https://zenodo.org/records/12784516,sofc,2020,ctrl, OPEX% assumed as 3.0% of CAPEX due to missing data. ,2026-06-08,lifetime_years,5.0
