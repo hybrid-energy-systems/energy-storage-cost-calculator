@@ -1,6 +1,8 @@
 import os
 import re
 import pandas as pd
+import numpy as np
+from scipy.interpolate import RegularGridInterpolator, griddata
 from src.cleaner import *
 
 
@@ -152,7 +154,7 @@ def load_and_process_scenario_data(scenario_csv_path):
 
 
 
-def load_technology_data_from_db(db_path, tech_selections, scenario_year=None):
+def load_technology_data_from_db(db_path, tech_selections, scenario_year=None, interpolation_targets=None):
     """
     Loads and processes technology data from a structured database.
 
@@ -192,38 +194,69 @@ def load_technology_data_from_db(db_path, tech_selections, scenario_year=None):
         all_tech_data[component] = {}
 
         for tech_name, year, est in selections:
-            # Resolve 'auto' year to the nearest available year for this technology
+            # Resolve year (support 'auto')
             if year == 'auto':
-                available_years = sorted(
-                    db_df[db_df['tech_name'] == tech_name]['year'].unique()
-                )
-                if not available_years:
-                    print(f"Warning: No data at all found for {tech_name}. Skipping.")
+                resolved = _resolve_auto_year(db_df, tech_name, component, scenario_year, interpolation_targets)
+                if resolved is None:
                     continue
-                if scenario_year is not None:
-                    resolved_year = find_nearest_year(available_years, scenario_year)
-                    print(f"  {component:<20} / {tech_name:<25}: year 'auto' -> {resolved_year} (scenario year: {scenario_year}, available: {available_years})")
-                else:
-                    resolved_year = max(available_years)
-                    print(f"  {component:<20} / {tech_name:<25}: year 'auto' -> {resolved_year} (no scenario year provided, using latest)")
-                year = resolved_year
+                year = resolved
             else:
                 print(f"  {component:<20} / {tech_name:<25}: year {year} (explicit)")
 
-            tech_df = db_df[
-                (db_df['tech_name'] == tech_name) &
-                (db_df['year'] == year) &
-                (db_df['est'] == est)
-            ]
+            # Compute interpolation target (prefers per-tech then per-component)
+            target_year, target_cap = _get_interpolation_target(interpolation_targets, component, tech_name, year)
 
-            if tech_df.empty:
+            # Interpolation path for Electrolyzer
+            if component.lower() == 'electrolyzer' and interpolation_targets:
+                pattern = rf'{re.escape(tech_name)}'
+                tech_all = db_df[db_df['tech_name'].str.contains(pattern, case=False, regex=True, na=False) & (db_df['est'] == est)].copy()
+                if tech_all.empty:
+                    print(f"Warning: No data available for interpolation for {tech_name} ({est}). Falling back to exact-year lookup.")
+                else:
+                    vars_available = tech_all['variable'].unique()
+                    tech_variants = sorted(tech_all['tech_name'].unique())
+                    cap_map = {tv: (float(tech_all[(tech_all['tech_name'] == tv) & (tech_all['variable'] == 'charge_mw')]['value'].unique()[0])
+                                    if len(tech_all[(tech_all['tech_name'] == tv) & (tech_all['variable'] == 'charge_mw')]['value'].unique()) > 0 else np.nan)
+                               for tv in tech_variants}
+
+                    capacities = np.array(sorted({v for v in cap_map.values() if not np.isnan(v)}))
+                    if capacities.size == 0:
+                        print(f"Warning: No capacity variants found for {tech_name}. Falling back to exact lookup.")
+                    else:
+                        if target_cap is None:
+                            target_cap = float(capacities.mean())
+
+                        params = {}
+                        for var in vars_available:
+                            values, years_arr, log_caps, ordered_cols, grid_df = _build_variant_grid(tech_all, var, cap_map)
+                            if values is None or years_arr.size == 0 or log_caps.size == 0:
+                                params[var] = _nearest_variant_fallback(tech_all, var, target_year, target_cap)
+                                continue
+
+                            values_filled, used_fill = _fill_grid_with_griddata(values, years_arr, log_caps)
+                            try:
+                                interp = RegularGridInterpolator((years_arr, log_caps), values_filled, bounds_error=False, fill_value=None)
+                                pt = np.array([[float(target_year), np.log(float(target_cap))]])
+                                final_val = interp(pt)[0]
+                                if np.isnan(final_val):
+                                    raise ValueError('interpolator returned NaN')
+                                params[var] = float(final_val)
+                                if used_fill:
+                                    print(f"[loader] griddata fill used for {tech_name} / {var} at year={target_year}, cap={target_cap}")
+                            except Exception:
+                                print(f"[loader] 2D interpolation failed for {tech_name} / {var} at year={target_year}, cap={target_cap} — using nearest-variant fallback")
+                                params[var] = _nearest_variant_fallback(tech_all, var, target_year, target_cap)
+
+                        params['charge_mw'] = float(target_cap)
+                        all_tech_data[component][tech_name] = params
+                        continue
+
+            # Non-interpolation lookup
+            params = _non_interpolation_lookup(db_df, tech_name, year, est)
+            if params is None:
                 print(f"Warning: No data found for {tech_name} ({year}, {est}). Skipping.")
                 continue
-
-            params = tech_df.set_index('variable')['value'].to_dict()
             all_tech_data[component][tech_name] = params
-            
-
     print("✅ Technology database loaded and processed successfully.")
     return _normalize_battery_params(all_tech_data)
 
@@ -256,3 +289,131 @@ def _normalize_battery_params(all_tech_data):
         params['fixed_om_per_mwh'] = params.get('fixed_om_per_mw_annual', 0) * ref_c_rate
 
     return all_tech_data
+
+def _resolve_auto_year(db_df, tech_name, component, scenario_year, interpolation_targets):
+    """Resolve 'auto' year for a technology. For electrolyzers prefer an explicit
+    year provided in interpolation_targets; otherwise fall back to scenario_year
+    nearest available or the latest if scenario_year is None.
+
+    Returns the resolved year or None if no data available.
+    Also prints the same informative messages as the previous implementation.
+    """
+    pattern_year = rf'{re.escape(tech_name)}'
+    available_years = sorted(
+        db_df[db_df['tech_name'].str.contains(pattern_year, case=False, regex=True, na=False)]['year'].unique()
+    )
+    if not available_years:
+        print(f"Warning: No data at all found for {tech_name}. Skipping.")
+        return None
+
+    # If an interpolation target explicitly provides a year for this tech/component,
+    # prefer that and ignore scenario_year (only for Electrolyzer behavior is required)
+    resolved_year = None
+    if interpolation_targets and component.lower() == 'electrolyzer':
+        tinfo = None
+        if isinstance(interpolation_targets, dict):
+            tinfo = interpolation_targets.get(tech_name) or interpolation_targets.get(component) or interpolation_targets.get('Electrolyzer') or interpolation_targets
+        if tinfo and isinstance(tinfo, dict) and 'year' in tinfo and tinfo['year'] is not None:
+            resolved_year = tinfo['year']
+            print(f"  {component:<20} / {tech_name:<25}: year 'auto' -> {resolved_year} (from interpolation config")
+
+    if resolved_year is None:
+        if scenario_year is not None:
+            resolved_year = find_nearest_year(available_years, scenario_year)
+            print(f"  {component:<20} / {tech_name:<25}: year 'auto' -> {resolved_year} (scenario year: {scenario_year}, available: {available_years})")
+        else:
+            resolved_year = max(available_years)
+            print(f"  {component:<20} / {tech_name:<25}: year 'auto' -> {resolved_year} (no scenario year provided, using latest)")
+
+    return resolved_year
+
+
+def _get_interpolation_target(interpolation_targets, component, tech_name, resolved_year):
+    """Return (target_year, target_cap) for interpolation. Prefers per-tech target,
+    then per-component target, then falls back to resolved_year.
+    """
+    if not interpolation_targets:
+        return resolved_year, None
+    tinfo = None
+    if isinstance(interpolation_targets, dict):
+        tinfo = interpolation_targets.get(tech_name) or interpolation_targets.get(component) or interpolation_targets.get('Electrolyzer') or interpolation_targets
+    if isinstance(tinfo, dict):
+        return tinfo.get('year', resolved_year), tinfo.get('charge_mw', None)
+    return resolved_year, None
+
+
+def _build_variant_grid(tech_all, var, cap_map):
+    """Build ordered grid (years x variants) for variable `var` and return
+    (values, years, log_caps, ordered_cols, grid_df).
+    """
+    var_df = tech_all[tech_all['variable'] == var][['year', 'tech_name', 'value']].copy()
+    if var_df.empty:
+        return None, None, None, None, None
+    var_df = var_df.groupby(['year', 'tech_name'], as_index=False)['value'].mean()
+    pivot = var_df.pivot(index='year', columns='tech_name', values='value')
+    cols = [c for c in pivot.columns if c in cap_map]
+    col_caps = np.array([cap_map[c] for c in cols])
+    order = np.argsort(col_caps)
+    ordered_cols = [cols[i] for i in order]
+    grid = pivot.reindex(columns=ordered_cols).astype(float)
+
+    # Interpolate & forward/backfill along axes to reduce NaNs before griddata
+    try:
+        grid = grid.interpolate(axis=0, limit_direction='both').interpolate(axis=1, limit_direction='both')
+        grid = grid.fillna(method='ffill', axis=0).fillna(method='bfill', axis=0)
+        grid = grid.fillna(method='ffill', axis=1).fillna(method='bfill', axis=1)
+    except Exception:
+        pass
+
+    values = grid.values
+    years = np.array(grid.index.tolist(), dtype=float)
+    log_caps = np.log(col_caps[order]) if col_caps.size > 0 else np.array([])
+    return values, years, log_caps, ordered_cols, grid
+
+
+def _fill_grid_with_griddata(values, years, log_caps):
+    """Attempt to fill NaNs in the grid using scipy.griddata. Returns (values_filled, used_fill).
+    """
+    used_fill = False
+    if not np.isnan(values).any():
+        return values, False
+    yy, cc = np.meshgrid(years, log_caps, indexing='xy')
+    pts_known = np.column_stack([yy.flatten(), cc.flatten()])
+    vals_known = values.flatten()
+    mask = ~np.isnan(vals_known)
+    if mask.sum() >= 3:
+        filled = griddata(pts_known[mask], vals_known[mask], pts_known, method='linear')
+        if np.isnan(filled).any():
+            filled = griddata(pts_known[mask], vals_known[mask], pts_known, method='nearest')
+        values_filled = filled.reshape(values.shape)
+        used_fill = True
+    else:
+        values_filled = values.copy()
+    return values_filled, used_fill
+
+
+def _nearest_variant_fallback(tech_all, var, target_year, target_cap):
+    """Fallback: pick nearest year then nearest variant by capacity and return value or np.nan."""
+    nearest_year = find_nearest_year(tech_all['year'].unique(), target_year)
+    cand = tech_all[(tech_all['year'] == nearest_year) & (tech_all['variable'] == var)].copy()
+    if cand.empty:
+        return np.nan
+    var_caps = {r['tech_name']: float(r['value']) for idx, r in tech_all[tech_all['variable'] == 'charge_mw'].iterrows()}
+    nearest_variant = min(var_caps.keys(), key=lambda k: abs(var_caps[k] - target_cap))
+    valrows = cand[cand['tech_name'] == nearest_variant]
+    return float(valrows['value'].iloc[0]) if not valrows.empty else np.nan
+
+
+def _non_interpolation_lookup(db_df, tech_name, year, est):
+    """Lookup parameters for non-interpolated components: exact match, then substring variants aggregated by mean."""
+    pattern_exact = rf'^{re.escape(tech_name)}$'
+    tech_df = db_df[(db_df['tech_name'].str.match(pattern_exact, case=False, na=False)) &
+                    (db_df['year'] == year) & (db_df['est'] == est)].copy()
+    if tech_df.empty:
+        pattern = rf'{re.escape(tech_name)}'
+        tech_df = db_df[(db_df['tech_name'].str.contains(pattern, case=False, regex=True, na=False)) &
+                        (db_df['year'] == year) & (db_df['est'] == est)].copy()
+    if tech_df.empty:
+        return None
+    params = tech_df.groupby('variable', as_index=False)['value'].mean().set_index('variable')['value'].to_dict()
+    return params

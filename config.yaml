@@ -49,5 +49,20 @@ experiment:
       - ['sofc', 2022, 'ctrl']      # only 2022 data available
       - ['pemfc', 2022, 'ctrl']     # only 2022 data available
     Electrolyzer:
-      - ['ael', 2022, 'ctrl']       # only 2022 data available
-      - ['pem', 2022, 'ctrl']       # only 2022 data available
+      - ['aec', 'auto', 'ctrl']
+      - ['pemec', 'auto', 'ctrl']
+      - ['soec', 'auto', 'ctrl']
+
+# ----------------------------------------------------
+# INTERPOLATION TARGETS
+# Define per-component or per-tech interpolation targets. For electrolyzers
+# you can provide a target `year` and `charge_mw` (capacity) so the loader
+# will interpolate variables for that (year, capacity) point and return
+# interpolated parameters to the model.
+# Recommended bounds for charge_mw: 10mw-100mw (most data)
+# Bounds for year: 2025-2050 
+
+interpolation:
+  Electrolyzer:
+    year: 2030
+    charge_mw: 80
