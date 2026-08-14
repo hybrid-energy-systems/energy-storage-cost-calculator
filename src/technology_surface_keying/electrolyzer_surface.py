@@ -45,18 +45,16 @@ from src.technology_surface_keying.surface_keying import (  # noqa: F401  (Keyin
 )
 from src.technology_surface_keying.surface_sources import DATA_DIR, SourceSpec, map_variables, read_ensdk_sheet
 
-DB_PATH = "data/energy_storage_components_data_melted_long.csv"
 TECHS = ["aec", "pemec", "soec"]
 EST = "ctrl"      # the only estimate band read; see src/technology_surface_keying/surface_sources.py
 
 # ----------------------------------------------------------------------------------
 # Sources
 # ----------------------------------------------------------------------------------
-# Two ways in, same surface. `from_datasheets` reads ENS.DK's renewable-fuels workbook directly and
-# is what everything uses; `from_database` reads the melted-long CSV `database_management.ipynb`
-# derives from that same workbook. The two are asserted to agree in
-# `surface_notebooks/electrolyzer_surface.ipynb`, which also makes that check a regression test on
-# the CSV's own ETL.
+# One way in: `from_datasheets` reads ENS.DK's renewable-fuels workbook directly. The surface used
+# to be buildable from the melted-long CSV `database_management.ipynb` derives from that same
+# workbook too, but nothing keyed it that way -- reading the source is one step shorter and leaves
+# the whole surface path independent of whether that CSV has been rebuilt.
 ENSDK_RENEWABLE_FUELS_PATH = f"{DATA_DIR}/data_sheets_for_renewable_fuels_14.xlsx"
 
 # sheet -> variant name. The variant names match the melted-long database's, so a surface built
@@ -175,7 +173,7 @@ class ElectrolyzerKey:
 class ElectrolyzerSurface:
     """Every (technology, variable) grid interpolator, plus the methods that key them.
 
-    >>> surface = ElectrolyzerSurface.from_database()
+    >>> surface = ElectrolyzerSurface.from_datasheets()
     >>> surface.key("aec", 2030, 12.4)["capex_meur"]
     """
 
@@ -191,22 +189,12 @@ class ElectrolyzerSurface:
             self._build_tech(tech)
 
     @classmethod
-    def from_database(cls, db_path=DB_PATH, techs=TECHS):
-        """Read the melted-long technology database and build every interpolator.
-
-        Kept for comparison against runs made before the surfaces existed, and for any caller that
-        already has that CSV in hand. Production keys `from_datasheets` instead."""
-        return cls(pd.read_csv(db_path), techs=techs)
-
-    @classmethod
     def from_datasheets(cls, path=ENSDK_RENEWABLE_FUELS_PATH, techs=TECHS, source=None):
         """Read ENS.DK's renewable-fuels datasheets directly and build every interpolator.
 
-        **This is what production uses** (`src/technology_surface_keying/surface_keying.py`). The same surface as
-        `from_database`, one step closer to the source: no dependency on the melted-long CSV having
-        been rebuilt, which is what lets the whole surface path run without that CSV at all.
-        `surface_notebooks/electrolyzer_surface.ipynb` cross-checks the two against each other and
-        asserts they agree (they match to ~1e-16).
+        The only way in, and what `src/technology_surface_keying/surface_keying.py` keys. Reading
+        the workbook rather than a derived table keeps the surface independent of
+        `database_management.ipynb` having been re-run.
         """
         return cls(load_datasheet_points(source=source), techs=techs)
 
@@ -511,7 +499,6 @@ def _main(argv=None):
     p.add_argument("--tech", default="aec", choices=TECHS + [t.upper() for t in TECHS])
     p.add_argument("--year", type=float, default=None)
     p.add_argument("--capacity", type=float, default=None, help="charge_mw [MW]")
-    p.add_argument("--db", default=DB_PATH)
     p.add_argument("--config", default=None, help="key from a config.yaml instead of --year/--capacity")
     p.add_argument("--max-solar", type=float, default=None, help="max hourly solar [MW], for the config key")
     p.add_argument("--heatmap", default=None, help="also plot this variable's surface, keyed at the point")
