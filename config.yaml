@@ -2,67 +2,121 @@
 # FILE PATHS
 # ----------------------------------------------------
 paths:
-  # This path is often NOT needed if you installed the solver via amplpy.modules.
-  # Leave it blank or comment it out first. Only fill this in if Pyomo cannot
-  # find your solver automatically. 
-  solver_executable: "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/ampl_module_gurobi/bin/gurobi" # for example "C:/Users/<change_to_your_user_name>/ampl/gurobi.exe" or find it with the command in the README
+  # Only needed if Pyomo cannot find your solver automatically. Leave blank when
+  # the solver was installed via amplpy.modules.
+  solver_executable: "C:/Arbeit/GitBranchRepo/energy-storage-cost-calculator/.venv/Lib/site-packages/ampl_module_gurobi/bin/gurobi.exe"
 
-  # these paths are predefined, only change if you use other files for scenario or tech database in the same format
-  #scenario_data: "data/50Hertz_2050 (1).csv"
-  scenario_data: "scenario_generation2/TenneT_2030.csv"
-  tech_database: "data/energy_storage_components_data_melted_long.csv"
-
+  # `{year}` is filled in from keys.year below, so the generation profile and the
+  # technology costs always describe the same year.
+  scenario_data: "scenario_generation2/TenneT_{year}.csv"
 
 
 # ----------------------------------------------------
 # MODEL PARAMETERS
+# Passed straight into the Pyomo model.
 # ----------------------------------------------------
-# Parameters that are passed directly into the Pyomo model
 model_params:
   market:
     lambda_d: 80       # Day-ahead market price [EUR/MWh]
     lambda_up: 120     # Balancing price (upward) [EUR/MWh]
     lambda_dw: 30      # Balancing price (downward) [EUR/MWh]
+
   general:
-    producer_capacity: 80 # Emax, Producer capacity limit [MW]
+    producer_capacity: 80 # Emax, producer capacity limit [MW]
     discount_rate: 0.07   # Annual discount rate (r)
-    epsilon_steps: 20
-  capacity_bounds:
-    battery_max_mwh: 350      # Maximum battery storage capacity [MWh]
+    epsilon_steps: 10
+
+  # No `capacity_bounds:` block on purpose: the battery's upper bound is derived in
+  # experiment_runner.ipynb from keys.capacity_pct.Battery x max_solar. A value set
+  # here would be silently overwritten.
+
+
+# ----------------------------------------------------
+# KEYS -- WHERE EVERY SURFACE IS EVALUATED
+# One projection year for all four components, and one capacity per component
+# expressed as a multiple of the scenario's maximum hourly solar (1.0 = 100% of
+# peak).
+#
+# `year` also selects the scenario file (paths.scenario_data above), so it must
+# be a year a scenario exists for: 2030, 2040 or 2050.
+#
+# For the electrolyzer, 10-100 MW of resulting capacity is where the datasheet
+# grid has real data (1-100 MW for soec); outside it the surface extrapolates and
+# says so in the run report.
+# ----------------------------------------------------
+keys:
+  year: 2030
+
+  capacity_pct:
+    Battery: 2.0             # -> storage_capacity_mwh [MWh]
+    Electrolyzer: 0.6        # -> charge_mw [MW]
+    Fuel Cell: 0.5           # -> discharge_mw [MW]
+    Hydrogen Storage: 36.0   # -> storage_capacity_mwh [MWh]
+
+
+# ----------------------------------------------------
+# SURFACES
+# How each surface is fitted or read. Where it is evaluated is set under `keys:`.
+# Every catalogue is read at its control estimate.
+#
+#   Battery          -> src/technology_surface_keying/battery_surface.py
+#   Electrolyzer     -> src/technology_surface_keying/electrolyzer_surface.py
+#   Fuel Cell        -> src/technology_surface_keying/fuel_cell_surface.py
+#   Hydrogen Storage -> src/technology_surface_keying/hydrogen_storage_surface.py
+#
+# Only the Battery has settings; the other three surfaces have none.
+# ----------------------------------------------------
+surfaces:
+  Battery:
+    # Sets both the charge_mw/discharge_mw split (energy / duration) and the
+    # duration cost term.
+    duration_hr: 4.0
+
+  Hydrogen Storage:
+    # ENS.DK costs LOHC's investment at a 5500 tpd plant (note E) but takes its
+    # technical data from a 12 tpd one (note A), so the published 531.7 EUR/MWh
+    # carries economies of scale this plant cannot have. Standard process-plant
+    # scaling corrects it: specific cost x (5500tpd_MW / plant_MW) ** (1 - n).
+    # 0.6-0.7 is the usual range; 1.0 disables the correction.
+    # Even corrected, LOHC excludes its hydrogenation/dehydrogenation reactors
+    # while compressed tanks include compression -- the comparison still flatters
+    # LOHC by an unquantified amount.
+    lohc_scale_exponent: 0.65
+
+
 
 # ----------------------------------------------------
 # EXPERIMENT DEFINITION
+# Which technologies to optimize over, by name. Where each one is priced is set
+# under `keys:` above.
+#
+# A technology its surface does not cover cannot be listed: build_tech_data raises
+# and names the ones that surface does cover.
 # ----------------------------------------------------
-# This is the main control panel for deciding what to optimize. To run a different optimization,
-# just change the technologies, years, or scenarios here.
 experiment:
   technologies_to_optimize:
-    Battery:
-      - ['Lithium-ion', 'auto', 'ctrl']
-      - ['Vanadium RFB', 'auto', 'ctrl']
-      - ['Na-S', 'auto', 'ctrl']
-      - ['Na-NiCl2', 'auto', 'ctrl']
-    Hydrogen Storage:
-      - ['LOHC', 'auto', 'ctrl']
-      - ['Compressed H2 tanks', 'auto', 'ctrl']
-    Fuel Cell:
-      - ['sofc', 2022, 'ctrl']      # only 2022 data available
-      - ['pemfc', 2022, 'ctrl']     # only 2022 data available
-    Electrolyzer:
-      - ['aec', 'auto', 'ctrl']
-      - ['pemec', 'auto', 'ctrl']
-      - ['soec', 'auto', 'ctrl']
+    Battery:                    # GNESTE pooled (source, year) points, all 5 variables
+      - 'Lithium-ion'           # 111 pts, 16 sources
+      - 'Lithium-ion LFP'       #  15 pts,  2 sources
+      - 'Lithium-ion NMC'       #  13 pts,  2 sources -- Variable O&M is a proxy of LFP
+      - 'Lead-acid'             #  28 pts,  5 sources
+      - 'Vanadium RFB'          #  39 pts,  5 sources
+      - 'Na-S'                  #  30 pts,  5 sources
+      # Na-NiCl2 is not listed: GNESTE has no rows for it, so the surface cannot key it.
 
-# ----------------------------------------------------
-# INTERPOLATION TARGETS
-# Define per-component or per-tech interpolation targets. For electrolyzers
-# you can provide a target `year` and `charge_mw` (capacity) so the loader
-# will interpolate variables for that (year, capacity) point and return
-# interpolated parameters to the model.
-# Recommended bounds for charge_mw: 10mw-100mw (most data)
-# Bounds for year: 2025-2050 
+    Hydrogen Storage:           # ENS.DK published years x 1 reference system
+      - 'LOHC'                  #   5 pts,  1 source
+      - 'Compressed H2 tanks'   #   5 pts,  1 source
+      # - 'Caverns'               #   5 pts,  1 source / currently excluded, caverns are usually 150.000 Mwh which is only considerable for large plants
 
-interpolation:
-  Electrolyzer:
-    year: 2030
-    charge_mw: 80
+    Fuel Cell:                  # pooled (publication, year, size) points, all 4 variables
+      - 'pemfc'                 # 157 pts, 13 publications
+      # - 'sofc'                #  50 pts,  7 publications -- no evidence past 2023 / currently excluded due to poor capacity evidence (max at 1 MW)
+      - 'mcfc'                  #  32 pts,  8 publications -- no evidence past 2023
+      # - 'pafc'                #  14 pts,  4 publications -- borrows every slope / currently excluded due to poor data evidence
+      # - 'afc'                 #   4 pts,  1 publication  -- level only, everything borrowed / currently excluded due to poor data evidence
+
+    Electrolyzer:               # ENS.DK published grid nodes (3 size variants x 5 years)
+      - 'aec'                   #  15 pts,  1 source
+      - 'pemec'                 #  15 pts,  1 source
+      - 'soec'                  #  15 pts,  1 source

@@ -70,10 +70,15 @@ def build_model(e_data, pi_data, scenarios, tech_data, config):
     # -- Hydrogen Storage (raw parameters) --
     model.h2_capex = Param(model.hydrogen_options,
         initialize={h: tech_data['Hydrogen Storage'][h]['capex_meur'] * 1e6      for h in model.hydrogen_options})
+    # Per MWh of storage capacity, not per MW: that is the basis ENS.DK publishes hydrogen O&M on
+    # (see ENSDK_OM_SCALE in hydrogen_storage_surface.py), so it scales with the store, not its power.
     model.h2_fixed_om = Param(model.hydrogen_options,
-        initialize={h: tech_data['Hydrogen Storage'][h]['fixed_om_per_mw_annual'] for h in model.hydrogen_options})
+        initialize={h: tech_data['Hydrogen Storage'][h]['fixed_om_per_mwh_annual'] for h in model.hydrogen_options})
+    # Also annual per MWh of capacity, not a throughput rate: ENS.DK gives hydrogen-storage O&M only
+    # as %-of-CAPEX per year (LOHC note H, "Variable O&M is treated as 1% of CAPEX"). There is no
+    # throughput-based O&M figure in the catalogue, so cycling the store harder costs nothing here.
     model.h2_variable_om = Param(model.hydrogen_options,
-        initialize={h: tech_data['Hydrogen Storage'][h].get('var_om_per_mwh', 0) for h in model.hydrogen_options})
+        initialize={h: tech_data['Hydrogen Storage'][h].get('var_om_per_mwh_annual', 0) for h in model.hydrogen_options})
     model.h2_charge_efficiency = Param(model.hydrogen_options,
         initialize={h: tech_data['Hydrogen Storage'][h]['charge_efficiency']      for h in model.hydrogen_options})
     model.h2_discharge_efficiency = Param(model.hydrogen_options,
@@ -251,14 +256,12 @@ def build_model(e_data, pi_data, scenarios, tech_data, config):
         annualized_capex = sum(
             m.select_hydrogen[h] * m.h2_capex[h] * m.CRF_h2[h]
             for h in m.hydrogen_options)
-        fixed_om = sum(
-            m.select_hydrogen[h] * m.h2_fixed_om[h] * m.h2_discharge_power[h]
+        # Both O&M terms are annual charges on the store's size (see h2_fixed_om / h2_variable_om),
+        # so they are summed here rather than one of them being billed against throughput.
+        annual_om = sum(
+            m.select_hydrogen[h] * (m.h2_fixed_om[h] + m.h2_variable_om[h]) * m.h2_storage_capacity[h]
             for h in m.hydrogen_options)
-        variable_om = sum(
-            m.pi[t, w] * sum(m.h2_variable_om[h] * m.z_used[h, t, w]
-                             for h in m.hydrogen_options)
-            for t in m.t for w in m.w) * 365
-        return annualized_capex + fixed_om + variable_om
+        return annualized_capex + annual_om
     model.Chydrogen = Expression(rule=Chydrogen_rule)
 
     def Celectrolyzer_rule(m):
@@ -348,8 +351,10 @@ def build_model(e_data, pi_data, scenarios, tech_data, config):
     model.z_used_lb     = Constraint(model.hydrogen_options, model.t, model.w, rule=z_used_lb)
 
     # -- Electrolyzer: z_el_in[e,t,w] = select[e] * (Hproduced / efficiency) --
+    # The `* select` on the upper bound is what forces a non-selected electrolyzer's z to zero;
+    # without it the other two bounds go slack at select=0 and leave z free up to el_power.
     def z_el_ub(m, e, t, w):
-        return m.z_el_in[e, t, w] <= m.el_power[e]
+        return m.z_el_in[e, t, w] <= m.el_power[e] * m.select_electrolyzer[e]
     def z_el_lb(m, e, t, w):
         return m.z_el_in[e, t, w] >= m.Hproduced[t, w] / m.el_efficiency[e] \
                - m.el_power[e] * (1 - m.select_electrolyzer[e])
@@ -361,8 +366,11 @@ def build_model(e_data, pi_data, scenarios, tech_data, config):
     model.z_el_in_ub2 = Constraint(model.electrolyzer_options, model.t, model.w, rule=z_el_ub2)
 
     # -- Fuel cell: z_fc_out[fc,t,w] = select[fc] * (Hused * efficiency) --
+    # As above: without the `* select`, a non-selected fuel cell's z_fc_out stays free up to
+    # fc_power, and since it enters both the energy balance and Etotal it can supply energy from
+    # nothing. Dormant with a single fuel-cell option, live from two upwards.
     def z_fc_ub(m, fc, t, w):
-        return m.z_fc_out[fc, t, w] <= m.fc_power[fc]
+        return m.z_fc_out[fc, t, w] <= m.fc_power[fc] * m.select_fuel_cell[fc]
     def z_fc_lb(m, fc, t, w):
         return m.z_fc_out[fc, t, w] >= m.Hused[t, w] * m.fc_efficiency[fc] \
                - m.fc_power[fc] * (1 - m.select_fuel_cell[fc])
