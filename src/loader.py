@@ -2,7 +2,7 @@ import os
 import re
 import pandas as pd
 import numpy as np
-from scipy.interpolate import RegularGridInterpolator, griddata
+from scipy.interpolate import RegularGridInterpolator
 from src.cleaner import *
 
 
@@ -206,7 +206,45 @@ def load_technology_data_from_db(db_path, tech_selections, scenario_year=None, i
             # Compute interpolation target (prefers per-tech then per-component)
             target_year, target_cap = _get_interpolation_target(interpolation_targets, component, tech_name, year)
 
-            # Interpolation path for Electrolyzer
+            # Interpolation path for Battery / Hydrogen Storage: unlike
+            # Electrolyzer there is no independent capacity axis in either
+            # dataset (each tech/year has exactly one reference capacity —
+            # see interpolation_battery.ipynb for why a 2D grid doesn't apply
+            # here; Hydrogen Storage has the identical shape), so this
+            # interpolates cost/performance parameters linearly over year,
+            # rescales storage_capacity_mwh to the caller-supplied target, and
+            # derives charge_mw/discharge_mw from each technology's own
+            # interpolated power-to-energy ratio (not a caller-supplied MW
+            # target) so per-technology duration differences survive.
+            if component.lower() in ('battery', 'hydrogen storage') and interpolation_targets:
+                cap_target = interpolation_targets.get(tech_name) or interpolation_targets.get(component) or interpolation_targets.get('Battery') or interpolation_targets.get('Hydrogen Storage')
+                if isinstance(cap_target, dict) and 'storage_capacity_mwh' in cap_target:
+                    params = _interpolate_capacity_scaled_params(db_df, tech_name, target_year, cap_target, est)
+                    if params is None:
+                        print(f"Warning: No data available for interpolation for {tech_name} ({est}). Falling back to exact-year lookup.")
+                    else:
+                        all_tech_data[component][tech_name] = params
+                        continue
+
+            # Interpolation path for Fuel Cell: same one-reference-size-per-year
+            # shape as Battery/Hydrogen Storage, but fuel cells only have a
+            # discharge side (no charge_mw/storage_capacity_mwh), so this
+            # interpolates capex per MW, fixed O&M per MW, discharge efficiency,
+            # and lifetime linearly over year, then rescales to the caller-
+            # supplied target discharge_mw. See interpolation_fc.ipynb.
+            if component.lower() == 'fuel cell' and interpolation_targets:
+                fc_target = interpolation_targets.get(tech_name) or interpolation_targets.get(component) or interpolation_targets.get('Fuel Cell')
+                if isinstance(fc_target, dict) and 'discharge_mw' in fc_target:
+                    params = _interpolate_fuel_cell_params(db_df, tech_name, target_year, fc_target, est)
+                    if params is None:
+                        print(f"Warning: No data available for interpolation for {tech_name} ({est}). Falling back to exact-year lookup.")
+                    else:
+                        all_tech_data[component][tech_name] = params
+                        continue
+
+            # Interpolation path for Electrolyzer: a real 2D grid over (year, log
+            # capacity), since electrolyzers have multiple genuine capacity
+            # variants (-10mw/-100mw/-1gw) available at every year.
             if component.lower() == 'electrolyzer' and interpolation_targets:
                 pattern = rf'{re.escape(tech_name)}'
                 tech_all = db_df[db_df['tech_name'].str.contains(pattern, case=False, regex=True, na=False) & (db_df['est'] == est)].copy()
@@ -215,37 +253,29 @@ def load_technology_data_from_db(db_path, tech_selections, scenario_year=None, i
                 else:
                     vars_available = tech_all['variable'].unique()
                     tech_variants = sorted(tech_all['tech_name'].unique())
-                    cap_map = {tv: (float(tech_all[(tech_all['tech_name'] == tv) & (tech_all['variable'] == 'charge_mw')]['value'].unique()[0])
-                                    if len(tech_all[(tech_all['tech_name'] == tv) & (tech_all['variable'] == 'charge_mw')]['value'].unique()) > 0 else np.nan)
-                               for tv in tech_variants}
+                    charge_mw_by_variant = tech_all[tech_all['variable'] == 'charge_mw'].groupby('tech_name')['value'].mean()
+                    cap_map = {tv: float(charge_mw_by_variant.get(tv, np.nan)) for tv in tech_variants}
 
                     capacities = np.array(sorted({v for v in cap_map.values() if not np.isnan(v)}))
                     if capacities.size == 0:
                         print(f"Warning: No capacity variants found for {tech_name}. Falling back to exact lookup.")
                     else:
                         if target_cap is None:
-                            target_cap = float(capacities.mean())
+                            # Capacities span orders of magnitude (10/100/1000 MW),
+                            # so the geometric mean is the "central" choice on the
+                            # log scale the grid itself is built on.
+                            target_cap = float(np.exp(np.mean(np.log(capacities))))
 
                         params = {}
                         for var in vars_available:
                             values, years_arr, log_caps, ordered_cols, grid_df = _build_variant_grid(tech_all, var, cap_map)
-                            if values is None or years_arr.size == 0 or log_caps.size == 0:
+                            if values is None or years_arr.size == 0 or log_caps.size == 0 or np.isnan(values).any():
+                                print(f"[loader] Incomplete data for {tech_name} / {var} — using nearest-variant fallback")
                                 params[var] = _nearest_variant_fallback(tech_all, var, target_year, target_cap)
                                 continue
 
-                            values_filled, used_fill = _fill_grid_with_griddata(values, years_arr, log_caps)
-                            try:
-                                interp = RegularGridInterpolator((years_arr, log_caps), values_filled, bounds_error=False, fill_value=None)
-                                pt = np.array([[float(target_year), np.log(float(target_cap))]])
-                                final_val = interp(pt)[0]
-                                if np.isnan(final_val):
-                                    raise ValueError('interpolator returned NaN')
-                                params[var] = float(final_val)
-                                if used_fill:
-                                    print(f"[loader] griddata fill used for {tech_name} / {var} at year={target_year}, cap={target_cap}")
-                            except Exception:
-                                print(f"[loader] 2D interpolation failed for {tech_name} / {var} at year={target_year}, cap={target_cap} — using nearest-variant fallback")
-                                params[var] = _nearest_variant_fallback(tech_all, var, target_year, target_cap)
+                            interp = RegularGridInterpolator((years_arr, log_caps), values, bounds_error=False, fill_value=None)
+                            params[var] = float(interp([[float(target_year), np.log(float(target_cap))]])[0])
 
                         params['charge_mw'] = float(target_cap)
                         all_tech_data[component][tech_name] = params
@@ -290,10 +320,123 @@ def _normalize_battery_params(all_tech_data):
 
     return all_tech_data
 
+def _interpolate_capacity_scaled_params(db_df, tech_name, target_year, capacity_targets, est):
+    """Interpolate Battery / Hydrogen Storage cost/performance parameters
+    linearly over year for a single technology, then rescale to the
+    caller-supplied target energy capacity.
+
+    There is no independent capacity axis in either dataset — every
+    (tech, year) combination has exactly one reference capacity, which is
+    just whatever example system size the source datasheet used that year,
+    not a genuine design choice like electrolyzer's -10mw/-100mw/-1gw
+    variants. So instead of a 2D (year, capacity) grid, this interpolates the
+    *specific-cost* quantities (capex per MWh, O&M rates, efficiencies,
+    lifetime) over year only, and reconstitutes absolute values using the
+    target capacity. See interpolation_battery.ipynb for the derivation.
+
+    charge_mw/discharge_mw are rescaled from each technology's own
+    interpolated power-to-energy ratio (charge_mw/discharge_mw ÷
+    storage_capacity_mwh in the source data), not from a caller-supplied MW
+    target — this preserves real per-technology duration differences instead
+    of forcing every technology in the component to the same duration.
+
+    Returns a dict in the same raw shape produced by _non_interpolation_lookup
+    (so _normalize_battery_params can consume it unchanged for Battery), or
+    None if no usable data exists for this technology/est.
+    """
+    pattern = rf'{re.escape(tech_name)}'
+    tech_rows = db_df[
+        db_df['tech_name'].str.contains(pattern, case=False, regex=True, na=False)
+        & (db_df['est'] == est)
+    ]
+    if tech_rows.empty:
+        return None
+
+    pivot = tech_rows.pivot_table(index='year', columns='variable', values='value').sort_index()
+    required = ['capex_meur', 'storage_capacity_mwh', 'charge_mw', 'discharge_mw',
+                'fixed_om_per_mw_annual', 'var_om_per_mwh', 'charge_efficiency',
+                'discharge_efficiency', 'lifetime_years']
+    missing = [c for c in required if c not in pivot.columns]
+    if missing:
+        return None
+    pivot = pivot.dropna(subset=required)
+    if pivot.empty:
+        return None
+
+    years = pivot.index.to_numpy(dtype=float)
+    capex_per_mwh = (pivot['capex_meur'] / pivot['storage_capacity_mwh']).to_numpy(dtype=float)
+    c_rate_charge = (pivot['charge_mw'] / pivot['storage_capacity_mwh']).to_numpy(dtype=float)
+    c_rate_discharge = (pivot['discharge_mw'] / pivot['storage_capacity_mwh']).to_numpy(dtype=float)
+
+    def interp(col):
+        return float(np.interp(target_year, years, pivot[col].to_numpy(dtype=float)))
+
+    target_storage = capacity_targets['storage_capacity_mwh']
+    return {
+        'capex_meur': float(np.interp(target_year, years, capex_per_mwh)) * target_storage,
+        'fixed_om_per_mw_annual': interp('fixed_om_per_mw_annual'),
+        'var_om_per_mwh': interp('var_om_per_mwh'),
+        'charge_efficiency': interp('charge_efficiency'),
+        'discharge_efficiency': interp('discharge_efficiency'),
+        'lifetime_years': interp('lifetime_years'),
+        'storage_capacity_mwh': target_storage,
+        'charge_mw': target_storage * float(np.interp(target_year, years, c_rate_charge)),
+        'discharge_mw': target_storage * float(np.interp(target_year, years, c_rate_discharge)),
+    }
+
+
+def _interpolate_fuel_cell_params(db_df, tech_name, target_year, capacity_targets, est):
+    """Interpolate fuel-cell cost/performance parameters linearly over year
+    for a single technology, then rescale to the caller-supplied target
+    discharge_mw.
+
+    Same one-reference-size-per-year shape as
+    _interpolate_capacity_scaled_params, but fuel cells only have a discharge
+    side — no charge_mw or storage_capacity_mwh — so only capex per MW, fixed
+    O&M per MW, discharge efficiency, and lifetime are interpolated. See
+    interpolation_fc.ipynb for the derivation.
+
+    Returns a dict with the same keys _non_interpolation_lookup would produce
+    for Fuel Cell, or None if no usable data exists for this technology/est.
+    """
+    pattern = rf'{re.escape(tech_name)}'
+    tech_rows = db_df[
+        db_df['tech_name'].str.contains(pattern, case=False, regex=True, na=False)
+        & (db_df['est'] == est)
+    ]
+    if tech_rows.empty:
+        return None
+
+    pivot = tech_rows.pivot_table(index='year', columns='variable', values='value').sort_index()
+    required = ['capex_meur', 'discharge_mw', 'fixed_om_per_mw_annual', 'discharge_efficiency', 'lifetime_years']
+    missing = [c for c in required if c not in pivot.columns]
+    if missing:
+        return None
+    pivot = pivot.dropna(subset=required)
+    if pivot.empty:
+        return None
+
+    years = pivot.index.to_numpy(dtype=float)
+    capex_per_mw = (pivot['capex_meur'] / pivot['discharge_mw']).to_numpy(dtype=float)
+
+    def interp(col):
+        return float(np.interp(target_year, years, pivot[col].to_numpy(dtype=float)))
+
+    target_discharge = capacity_targets['discharge_mw']
+    return {
+        'capex_meur': float(np.interp(target_year, years, capex_per_mw)) * target_discharge,
+        'fixed_om_per_mw_annual': interp('fixed_om_per_mw_annual'),
+        'discharge_efficiency': interp('discharge_efficiency'),
+        'lifetime_years': interp('lifetime_years'),
+        'discharge_mw': target_discharge,
+    }
+
+
 def _resolve_auto_year(db_df, tech_name, component, scenario_year, interpolation_targets):
-    """Resolve 'auto' year for a technology. For electrolyzers prefer an explicit
-    year provided in interpolation_targets; otherwise fall back to scenario_year
-    nearest available or the latest if scenario_year is None.
+    """Resolve 'auto' year for a technology. For interpolated components
+    (Electrolyzer, Battery, Hydrogen Storage, Fuel Cell) prefer an explicit
+    year provided in interpolation_targets; otherwise fall back to
+    scenario_year nearest available or the latest if scenario_year is None.
 
     Returns the resolved year or None if no data available.
     Also prints the same informative messages as the previous implementation.
@@ -307,15 +450,22 @@ def _resolve_auto_year(db_df, tech_name, component, scenario_year, interpolation
         return None
 
     # If an interpolation target explicitly provides a year for this tech/component,
-    # prefer that and ignore scenario_year (only for Electrolyzer behavior is required)
+    # prefer that and ignore scenario_year (all interpolated components below do)
     resolved_year = None
-    if interpolation_targets and component.lower() == 'electrolyzer':
+    if interpolation_targets and component.lower() in ('electrolyzer', 'battery', 'hydrogen storage', 'fuel cell'):
         tinfo = None
         if isinstance(interpolation_targets, dict):
             tinfo = interpolation_targets.get(tech_name) or interpolation_targets.get(component) or interpolation_targets.get('Electrolyzer') or interpolation_targets
         if tinfo and isinstance(tinfo, dict) and 'year' in tinfo and tinfo['year'] is not None:
             resolved_year = tinfo['year']
-            print(f"  {component:<20} / {tech_name:<25}: year 'auto' -> {resolved_year} (from interpolation config")
+            print(f"  {component:<20} / {tech_name:<25}: year 'auto' -> {resolved_year} (scenario year, interpolated)")
+        elif scenario_year is not None:
+            # No explicit year override configured. These components all
+            # interpolate continuously, so use the scenario year directly
+            # instead of snapping to the nearest available database year —
+            # snapping would silently defeat the point of interpolating.
+            resolved_year = scenario_year
+            print(f"  {component:<20} / {tech_name:<25}: year 'auto' -> {resolved_year} (scenario year, interpolated)")
 
     if resolved_year is None:
         if scenario_year is not None:
@@ -357,7 +507,12 @@ def _build_variant_grid(tech_all, var, cap_map):
     ordered_cols = [cols[i] for i in order]
     grid = pivot.reindex(columns=ordered_cols).astype(float)
 
-    # Interpolate & forward/backfill along axes to reduce NaNs before griddata
+    # Fill small gaps by interpolating/extending along both axes. The real
+    # electrolyzer database is fully dense (every variant has every year), so
+    # this is a single, simple safety net for future edits rather than
+    # something exercised today — if a whole row/column is missing outright
+    # (nothing to interpolate from), NaNs remain and the caller falls back to
+    # _nearest_variant_fallback instead of silently guessing further.
     try:
         grid = grid.interpolate(axis=0, limit_direction='both').interpolate(axis=1, limit_direction='both')
         grid = grid.fillna(method='ffill', axis=0).fillna(method='bfill', axis=0)
@@ -369,27 +524,6 @@ def _build_variant_grid(tech_all, var, cap_map):
     years = np.array(grid.index.tolist(), dtype=float)
     log_caps = np.log(col_caps[order]) if col_caps.size > 0 else np.array([])
     return values, years, log_caps, ordered_cols, grid
-
-
-def _fill_grid_with_griddata(values, years, log_caps):
-    """Attempt to fill NaNs in the grid using scipy.griddata. Returns (values_filled, used_fill).
-    """
-    used_fill = False
-    if not np.isnan(values).any():
-        return values, False
-    yy, cc = np.meshgrid(years, log_caps, indexing='xy')
-    pts_known = np.column_stack([yy.flatten(), cc.flatten()])
-    vals_known = values.flatten()
-    mask = ~np.isnan(vals_known)
-    if mask.sum() >= 3:
-        filled = griddata(pts_known[mask], vals_known[mask], pts_known, method='linear')
-        if np.isnan(filled).any():
-            filled = griddata(pts_known[mask], vals_known[mask], pts_known, method='nearest')
-        values_filled = filled.reshape(values.shape)
-        used_fill = True
-    else:
-        values_filled = values.copy()
-    return values_filled, used_fill
 
 
 def _nearest_variant_fallback(tech_all, var, target_year, target_cap):
