@@ -20,8 +20,10 @@ trajectory after removing that scale effect is the genuine time trend.
 
 **Gaps are explicit, never silent.** A technology with too little evidence to identify a slope
 borrows one from its peers and says so; every fit carries `n`, `R^2` and a confidence label.
-`pemfc` is the only technology either source projects past 2023, so every other technology's
-forward trend is borrowed from it.
+`pemfc` is the only technology either source projects past 2023 -- but that does not make it the
+sole donor: `mcfc` and `sofc` fit their own trends from evidence ending in 2023, and the two
+technologies that do borrow (`pafc`, `afc`) borrow the n-weighted mean over every peer with a
+fitted trend. Each fit's `confidence` string names its donors.
 """
 
 from __future__ import annotations

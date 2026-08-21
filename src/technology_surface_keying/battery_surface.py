@@ -389,7 +389,8 @@ class BatterySurface:
         - **A 50/50 average of the two** where both exist -- treated as two independent estimates of the
           same fraction rather than pooled by raw point count, since ENS.DK's handful of directly-measured
           years and a noisier multi-study regression aren't comparable "evidence weight".
-        - Else the n-weighted pooled fraction borrowed across technologies that have a fit."""
+        - Else the unweighted mean fraction across the technologies that do have a fit, each evaluated
+          at its own D_ref. One vote per chemistry, for the same reason as `_fit_year_trends`."""
         if variable != "Capital Cost":
             return None
         f = self.duration_shape_fits.get(tech)
