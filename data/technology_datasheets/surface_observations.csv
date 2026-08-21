@@ -1,0 +1,790 @@
+source,component,technology,study,year,charge_mw,discharge_mw,storage_capacity_mwh,duration_hr,capex_per_mw,capex_per_mwh,capex_pcs_per_mw,capex_energy_per_mwh,fixed_om_per_mw_annual,fixed_om_per_mwh_annual,var_om_per_mwh,var_om_per_mwh_annual,charge_efficiency,discharge_efficiency,roundtrip_efficiency,lifetime_years
+GNESTE_Battery_Storage.xlsx,Battery,Lead-acid,"DOE, 2019",2018,,,,,2670567.9419267047,,,,9250.0,,0.036516425823975,,,,0.72,2.6
+GNESTE_Battery_Storage.xlsx,Battery,Lead-acid,"DOE, 2019",2025,,,,,2256715.1159216547,,,,7400.0,,0.036516425823975,,,,0.72,3.0
+GNESTE_Battery_Storage.xlsx,Battery,Lead-acid,"IRENA, 2017",2016,,,,,541525.1759956501,,,,,,,,,,,15.0
+GNESTE_Battery_Storage.xlsx,Battery,Lead-acid,"IRENA, 2017",2016,,,,,758135.2463939101,,,,,,,,,,,9.0
+GNESTE_Battery_Storage.xlsx,Battery,Lead-acid,"IRENA, 2017",2016,,,,,,,,,15472.147885590004,,,,,,0.81,
+GNESTE_Battery_Storage.xlsx,Battery,Lead-acid,"IRENA, 2017",2030,,,,,273341.2793120901,,,,,,,,,,,21.0
+GNESTE_Battery_Storage.xlsx,Battery,Lead-acid,"IRENA, 2017",2030,,,,,381646.31451122,,,,,,,,,,,15.0
+GNESTE_Battery_Storage.xlsx,Battery,Lead-acid,"IRENA, 2017",2030,,,,,,,,,,,,,,,0.84,
+GNESTE_Battery_Storage.xlsx,Battery,Lead-acid,"Kebede, 2021",2021,,,,,,,,,,,,,,,0.7636,8.75
+GNESTE_Battery_Storage.xlsx,Battery,Lead-acid,"PNNL, 2020b",2020,100.0,100.0,500.0,5.0,4788709.382010937,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lead-acid,"PNNL, 2020b",2020,10.0,10.0,20.0,2.0,,,,,8961.327498499999,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lead-acid,"PNNL, 2020b",2020,10.0,10.0,50.0,5.0,3780560.038429687,,,,,,1.2326866057155403,,,,0.84,12.0
+GNESTE_Battery_Storage.xlsx,Battery,Lead-acid,"PNNL, 2020b",2020,10.0,10.0,50.0,5.0,5074351.696025624,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lead-acid,"Schmidt, 2023",2023,,,,4.0,1769869.4364144492,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lead-acid,"Schmidt, 2023",2023,,,,,,,,,22403.410587524675,,0.44806821175049355,,,,0.72,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"BNEF, 2019",2017,20.0,20.0,80.0,4.0,2674211.8806217983,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"BNEF, 2019",2018,20.0,20.0,80.0,4.0,1643174.9630180027,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"BNEF, 2019",2019,20.0,20.0,80.0,4.0,1555743.8669929926,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"BNEF, 2019",2020,20.0,20.0,80.0,4.0,1468272.6465549371,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"BNEF, 2019",2021,20.0,20.0,80.0,4.0,1376227.2430297537,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"BNEF, 2019",2022,20.0,20.0,80.0,4.0,1279567.532004398,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"BNEF, 2019",2023,20.0,20.0,80.0,4.0,1173719.330391742,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"BNEF, 2019",2024,20.0,20.0,80.0,4.0,1077059.6193663864,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"BNEF, 2019",2025,20.0,20.0,80.0,4.0,984974.0914281583,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"BNEF, 2019",2030,20.0,20.0,80.0,4.0,786478.6200946444,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"DOE, 2019",2018,,,,,2283493.82819257,,,,12172.141941325,,0.36516425823974996,,,,0.86,10.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"DOE, 2019",2025,,,,,1760091.7247155951,,,,8488.761999999999,,0.036516425823975,,,,0.86,10.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Deutsche Bank, 2016",2015,,,,,6529259.072306593,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Deutsche Bank, 2016",2016,,,,,5998047.631194761,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Deutsche Bank, 2016",2017,,,,,5245068.30690032,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Deutsche Bank, 2016",2018,,,,,4868578.644753099,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Deutsche Bank, 2016",2019,,,,,4486931.589973724,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Deutsche Bank, 2016",2020,,,,,4254848.921526808,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"EIA, 2020",2019,50.0,50.0,100.0,2.0,980820.5992650002,,,,14973.474237300003,,,,,,,10.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"EIA, 2020",2019,50.0,50.0,200.0,4.0,1612260.1329930003,,,,28786.214037600006,,,,,,,10.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"EIA, 2022",2021,,,,,1493258.2655419488,,,,29456.675207803182,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"EIA, 2023",2022,,,,,1269559.1208112752,,,,45744.11446324721,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"EIA, 2024",2023,150.0,150.0,600.0,4.0,1613200.0,,,,37000.0,,,,,,,20.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"IEA, 2020",2020,,,,,589131.66996013,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"IEA, 2020",2020,,,,,2394260.319858627,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"IEA, 2020",2020,,,,,1134443.6289314902,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"IEA, 2020",2020,,,,,1005418.9243534451,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"IEA, 2020",2020,,,,,550180.81574789,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"IEA, 2020",2025,,,,,,,,,,,,,,,,10.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Kebede, 2021",2021,,,,,,,,,,,,,,,0.8737,12.67
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Lazard, 2023",2023,100.0,100.0,100.0,1.0,,,,,,,,,,,,20.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Lazard, 2023",2023,100.0,100.0,100.0,1.0,,,,,5272.5,,,,,,0.895,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Lazard, 2023",2023,100.0,100.0,,,37925.00000000001,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Lazard, 2023",2023,100.0,100.0,200.0,2.0,,,,,,,,,,,,20.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Lazard, 2023",2023,100.0,100.0,200.0,2.0,,,,,8325.000000000002,,,,,,0.895,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Lazard, 2023",2023,100.0,100.0,,,64287.50000000001,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Lazard, 2023",2023,100.0,100.0,400.0,4.0,,,,,,,,,,,,20.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Lazard, 2023",2023,100.0,100.0,400.0,4.0,,,,,14615.000000000002,,,,,,0.895,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Lazard, 2023",2023,100.0,100.0,,,122100.00000000001,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2020,,,,4.0,1545828.99349125,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2020,,,,4.0,1545828.99349125,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2020,,,,4.0,1545828.99349125,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2021,,,,4.0,1492061.02850025,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2021,,,,4.0,1415889.7447630002,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2021,,,,4.0,1451735.054757,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2022,,,,4.0,1447254.3910077503,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2022,,,,4.0,1299392.4872825,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2022,,,,4.0,1362121.7797720002,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2023,,,,4.0,1411409.08101375,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2023,,,,4.0,1182895.2298019999,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2023,,,,4.0,1268027.84103775,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2024,,,,4.0,1366602.4435212498,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2024,,,,4.0,1066397.9723215,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2024,,,,4.0,1178414.56605275,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2025,,,,4.0,1321795.8060287498,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2025,,,,4.0,954381.37859025,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2025,,,,4.0,1084320.6273184998,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2030,,,,4.0,1111204.609814,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2030,,,,4.0,663138.2348890001,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2030,,,,4.0,887171.4223515,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2040,,,,4.0,1111204.609814,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2040,,,,4.0,515276.33116375003,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2040,,,,4.0,779635.4923695,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2050,,,,4.0,1111204.609814,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2050,,,,4.0,398779.07368325006,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2021",2050,,,,4.0,667618.89863825,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2021,,,,10.0,3842093.8002304,,,,96052.34500575998,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2021,,,,2.0,1029288.1970503599,,,,26196.094092479998,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2021,,,,4.0,1732216.7218652398,,,,43660.156820799995,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2021,,,,6.0,2435145.24668012,,,,61124.219549119975,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2021,,,,8.0,3138073.7714949995,,,,78588.28227744,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2021,,,,,,,,,,,,,,,0.85,15.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2022,,,,10.0,4317989.509577119,,,,108058.88813148001,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2022,,,,2.0,1156994.1557512,,,,29470.605854039994,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2022,,,,4.0,1947242.9942076795,,,,49117.6764234,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2022,,,,6.0,2737491.8326641596,,,,68764.74699275999,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2022,,,,8.0,3527740.6711206394,,,,88411.81756211999,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2022,,,,,,,,,,,,,,,0.85,15.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2023,,,,10.0,3909039.3740222924,,,,97871.51820662666,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2023,,,,2.0,1048935.26761972,,,,26196.094092479994,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2023,,,,4.0,1764234.1702004932,,,,44023.99146097333,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2023,,,,6.0,2479169.238141093,,,,61851.888829466654,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2023,,,,8.0,3194104.306081693,,,,80043.62083813333,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2023,,,,,,,,,,,,,,,0.85,15.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2024,,,,10.0,3795886.8009283864,,,,94597.00644506665,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2024,,,,2.0,1021283.8349665465,,,,25468.424812133326,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2024,,,,4.0,1714752.65913692,,,,42932.48754045333,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2024,,,,6.0,2408585.3179474664,,,,60032.71562859999,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2024,,,,8.0,3102054.14211784,,,,77496.77835692,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2024,,,,,,,,,,,,,,,0.85,15.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2025,,,,10.0,3558666.615535373,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2025,,,,2.0,959431.94613708,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2025,,,,4.0,1609240.6134866532,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2025,,,,6.0,2259049.2808362264,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2025,,,,8.0,2908857.9481857996,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2025,,,,,,,,,,,,,,,0.85,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2030,,,,10.0,2852827.413599107,,,,71311.58947397332,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2030,,,,2.0,796797.8619795999,,,,20010.90520953333,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2030,,,,4.0,1310896.20854452,,,,32745.117615599996,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2030,,,,6.0,1824630.7204692664,,,,45479.33002166666,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2030,,,,8.0,2338729.0670341863,,,,58577.37706790666,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2030,,,,,,,,,,,,,,,0.85,15.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2040,,,,10.0,2484990.592383866,,,,61851.888829466654,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2040,,,,2.0,702564.6901747066,,,,17464.062728319997,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2040,,,,4.0,1148262.1243870398,,,,28742.93657369333,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2040,,,,6.0,1593959.558599373,,,,40021.81041906666,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2040,,,,8.0,2039293.1581715334,,,,50936.84962426665,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2040,,,,,,,,,,,,,,,0.85,15.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2050,,,,10.0,2120428.2829301865,,,,53119.85746530667,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2050,,,,2.0,607240.0144492933,,,,15281.054887279997,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2050,,,,4.0,985628.0402295599,,,,24740.755531786665,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2050,,,,6.0,1364016.0660098267,,,,34200.45617629333,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2050,,,,8.0,1742040.2571499199,,,,43660.156820799995,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"NREL, 2023",2050,,,,,,,,,,,,,,,0.85,15.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"PNNL, 2020a",2020,1.0,1.0,4.0,4.0,,,,,,,0.574104765,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"PNNL, 2020a",2025,1.0,1.0,4.0,4.0,,,,,5051.948377279375,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"PNNL, 2020a",2025,1.0,1.0,4.0,4.0,,,,,5556.02304907,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"PNNL, 2020a",2025,1.0,1.0,4.0,4.0,,,,,4547.87370548875,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"PNNL, 2020a",2025,10.0,10.0,40.0,4.0,,,,,5096.755014771874,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"PNNL, 2020a",2025,10.0,10.0,40.0,4.0,,,,,4167.0172868025,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"PNNL, 2020a",2025,10.0,10.0,40.0,4.0,,,,,4626.285321100624,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"PNNL, 2020a",2025,100.0,100.0,400.0,4.0,,,,,4357.445496145624,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"PNNL, 2020a",2025,100.0,100.0,400.0,4.0,,,,,4783.108552324374,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"PNNL, 2020a",2025,100.0,100.0,400.0,4.0,,,,,3920.580780593749,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"PNNL, 2020a",2030,1.0,1.0,4.0,4.0,,,,,,,0.574104765,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"PNNL, 2020a",2030,1.0,1.0,4.0,4.0,,,,,4144.61396805625,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"PNNL, 2020a",2030,1.0,1.0,4.0,4.0,,,,,4592.680342981249,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"PNNL, 2020a",2030,1.0,1.0,4.0,4.0,,,,,3741.3542306237496,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"PNNL, 2020a",2030,10.0,10.0,40.0,4.0,,,,,4211.823924294999,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"PNNL, 2020a",2030,10.0,10.0,40.0,4.0,,,,,3427.70776817625,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"PNNL, 2020a",2030,10.0,10.0,40.0,4.0,,,,,3797.3625274893748,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"PNNL, 2020a",2030,100.0,100.0,400.0,4.0,,,,,3573.329340026875,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"PNNL, 2020a",2030,100.0,100.0,400.0,4.0,,,,,3965.38741808625,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"PNNL, 2020a",2030,100.0,100.0,400.0,4.0,,,,,3226.07789946,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Sandia, 2019",2019,100.0,100.0,,,,,,,,,,,,,0.825,12.5
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Sandia, 2019",2019,100.0,100.0,200.0,2.0,880964.4870000002,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Sandia, 2019",2019,100.0,100.0,300.0,3.0,1269533.8620000002,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Sandia, 2019",2019,100.0,100.0,400.0,4.0,1624738.08,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Sandia, 2019",2019,100.0,100.0,500.0,5.0,1993101.8475000001,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Sandia, 2019",2019,100.0,100.0,600.0,6.0,2371205.754,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Sandia, 2019",2019,100.0,100.0,700.0,7.0,2748998.805,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Sandia, 2019",2019,100.0,100.0,800.0,8.0,3126791.856,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Sandia, 2019",2020,100.0,100.0,200.0,2.0,986856.4183374002,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Sandia, 2019",2020,100.0,100.0,300.0,3.0,1422131.8322124002,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Sandia, 2019",2020,100.0,100.0,400.0,4.0,1820031.5972160003,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Sandia, 2019",2020,100.0,100.0,500.0,5.0,2232672.6895695003,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Sandia, 2019",2020,100.0,100.0,600.0,6.0,2656224.6856308,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Sandia, 2019",2020,100.0,100.0,700.0,7.0,3079428.461361001,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Sandia, 2019",2020,100.0,100.0,800.0,8.0,3502632.237091201,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2021,,,,4.0,1276994.4034889066,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2021,,,,4.0,1276994.4034889066,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2021,,,,4.0,1276994.4034889066,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2022,,,,4.0,1160496.668433778,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2022,,,,4.0,1227706.9001963523,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2022,,,,4.0,1043998.9333786498,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2023,,,,4.0,1048479.6154961548,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2023,,,,4.0,1173938.714786293,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2023,,,,4.0,869252.3307959572,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2023,,,,,2217937.648164943,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2023,,,,,1241148.946548867,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2023,,,,,2334435.383220071,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2023,,,,,,,,,22403.410587524682,,0.44806821175049355,,,,0.86,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2023,,,,,1841560.3502945283,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2023,,,,,2289628.562045022,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2024,,,,4.0,945423.9267935412,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2024,,,,4.0,1120170.5293762337,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2024,,,,4.0,743793.2315058192,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2030,,,,4.0,542162.5362180971,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2030,,,,4.0,797561.4169158783,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2030,,,,4.0,416703.4369279589,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2040,,,,4.0,353973.88728288986,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2040,,,,4.0,483913.6686905329,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2040,,,,4.0,295725.01975532575,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2050,,,,4.0,295725.01975532575,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2050,,,,4.0,371896.6157529096,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion,"Schmidt, 2023",2050,,,,4.0,250918.19858027634,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"IRENA, 2017",2016,,,,,1031476.525706,,,,,,,,,,,18.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"IRENA, 2017",2016,,,,,2980967.1592903403,,,,,,,,,,,12.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"IRENA, 2017",2016,,,,,,,,,41259.06102824001,,,,,,0.92,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"IRENA, 2017",2030,,,,,397118.4623968101,,,,,,,,,,,31.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"IRENA, 2017",2030,,,,,1155253.7087907202,,,,,,,,,,,20.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"IRENA, 2017",2030,,,,,,,,,,,,,,,0.94,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2020,1.0,1.0,4.0,4.0,,,,,,,0.574104765,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2020,1.0,1.0,4.0,4.0,2008457.5256013125,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2020,1.0,1.0,4.0,4.0,2285138.5121174995,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2020,1.0,1.0,4.0,4.0,1699291.7269030623,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2020,10.0,10.0,40.0,4.0,2092469.9708997495,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2020,10.0,10.0,40.0,4.0,1555910.4869270625,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2020,10.0,10.0,40.0,4.0,1840432.6350044373,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2020,100.0,100.0,400.0,4.0,1726175.7093985623,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2020,100.0,100.0,400.0,4.0,1962530.7221714999,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2020,100.0,100.0,400.0,4.0,1458456.050380875,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2020,,,,,,,,,,,,,,,0.86,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2025,1.0,1.0,4.0,4.0,,,,,4928.730124175001,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2025,1.0,1.0,4.0,4.0,,,,,5421.603136592499,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2025,1.0,1.0,4.0,4.0,,,,,4435.857111757498,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2025,10.0,10.0,40.0,4.0,,,,,4962.335102294374,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2025,10.0,10.0,40.0,4.0,,,,,4066.202352444375,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2025,10.0,10.0,40.0,4.0,,,,,4514.268727369375,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2025,100.0,100.0,400.0,4.0,,,,,4245.4289024143745,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2025,100.0,100.0,400.0,4.0,,,,,4659.89029922,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2025,100.0,100.0,400.0,4.0,,,,,3819.765846235625,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2030,1.0,1.0,4.0,4.0,,,,,,,0.574104765,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2030,1.0,1.0,4.0,4.0,1418130.076637625,,,,4043.799033698125,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2030,1.0,1.0,4.0,4.0,1237783.3607303123,,,,4480.6637492499995,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2030,1.0,1.0,4.0,4.0,1635442.2684762499,,,,3651.7409556387497,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2030,10.0,10.0,40.0,4.0,1494301.360374875,,,,4111.008989936875,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2030,10.0,10.0,40.0,4.0,1129127.264811,,,,3338.09449319125,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2030,10.0,10.0,40.0,4.0,1294911.8235332498,,,,3696.54759313125,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2030,100.0,100.0,400.0,4.0,1210899.3782348125,,,,3472.5144056687495,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2030,100.0,100.0,400.0,4.0,1399087.2557033123,,,,3853.370824355,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2030,100.0,100.0,400.0,4.0,1057436.6448229998,,,,3136.4646244749993,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion LFP,"PNNL, 2020a",2030,,,,,,,,,,,,,,,0.88,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"IRENA, 2017",2016,,,,,1031476.525706,,,,,,,,,,,18.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"IRENA, 2017",2016,,,,,2166100.7039826005,,,,,,,,,,,12.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"IRENA, 2017",2016,,,,,,,,,41259.06102824001,,,,,,0.95,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"IRENA, 2017",2030,,,,,407433.22765387007,,,,,,,,,,,31.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"IRENA, 2017",2030,,,,,861282.8989645101,,,,,,,,,,,20.0
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"IRENA, 2017",2030,,,,,,,,,,,,,,,0.97,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"PNNL, 2020a",2020,1.0,1.0,4.0,4.0,2057744.8268430624,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"PNNL, 2020a",2020,1.0,1.0,4.0,4.0,2378112.284914437,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"PNNL, 2020a",2020,1.0,1.0,4.0,4.0,1721134.962680656,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"PNNL, 2020a",2020,10.0,10.0,40.0,4.0,2181523.1629160936,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"PNNL, 2020a",2020,10.0,10.0,40.0,4.0,1577193.6397359997,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"PNNL, 2020a",2020,10.0,10.0,40.0,4.0,1886919.5214029062,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"PNNL, 2020a",2020,100.0,100.0,400.0,4.0,1770422.2639224061,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"PNNL, 2020a",2020,100.0,100.0,400.0,4.0,2047103.2504385933,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"PNNL, 2020a",2020,100.0,100.0,400.0,4.0,1478619.0372524997,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"PNNL, 2020a",2020,,,,,,,,,,,,,,,0.86,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"PNNL, 2020a",2030,1.0,1.0,4.0,4.0,1219300.622764656,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"PNNL, 2020a",2030,1.0,1.0,4.0,4.0,1388445.6792988435,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"PNNL, 2020a",2030,1.0,1.0,4.0,4.0,1034473.2431080937,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"PNNL, 2020a",2030,10.0,10.0,40.0,4.0,1528466.421462906,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"PNNL, 2020a",2030,10.0,10.0,40.0,4.0,1155451.1643378437,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"PNNL, 2020a",2030,10.0,10.0,40.0,4.0,1348679.78852425,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"PNNL, 2020a",2030,100.0,100.0,400.0,4.0,1263547.1772885,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"PNNL, 2020a",2030,100.0,100.0,400.0,4.0,1433252.316791344,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"PNNL, 2020a",2030,100.0,100.0,400.0,4.0,1080400.0465379062,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Lithium-ion NMC,"PNNL, 2020a",2030,,,,,,,,,,,,,,,0.88,
+GNESTE_Battery_Storage.xlsx,Battery,Sodium-sulphur,"DOE, 2019",2018,,,,,4413618.667924445,,,,12172.141941325,,0.36516425823974996,,,,0.75,13.5
+GNESTE_Battery_Storage.xlsx,Battery,Sodium-sulphur,"DOE, 2019",2019,,,,,3847531.3765000002,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Sodium-sulphur,"DOE, 2019",2025,,,,,3254830.7551103053,,,,8488.761999999999,,0.036516425823975,,,,0.75,13.5
+GNESTE_Battery_Storage.xlsx,Battery,Sodium-sulphur,"IRENA, 2017",2016,,,,,2248618.8260390805,,,,41259.06102824001,,,,,,0.81,
+GNESTE_Battery_Storage.xlsx,Battery,Sodium-sulphur,"Sandia, 2019",2019,100.0,100.0,600.0,6.0,2339498.4930000002,,,,,,,,,,0.75,15.0
+GNESTE_Battery_Storage.xlsx,Battery,Sodium-sulphur,"Sandia, 2019",2020,100.0,100.0,600.0,6.0,2620706.2118586004,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Sodium-sulphur,"Schmidt, 2023",2023,,,,4.0,2742177.4559130203,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Sodium-sulphur,"Schmidt, 2023",2023,,,,,,,,,22403.410587524675,,0.44806821175049355,,,,0.75,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"DOE, 2019",2018,,,,,4175044.6858744742,,,,9250.0,,0.036516425823975,,,,0.675,15.0
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"DOE, 2019",2025,,,,,3162322.4763562353,,,,7400.0,,0.036516425823975,,,,0.7,15.0
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"IRENA, 2017",2016,,,,,1382178.5444460402,,,,56731.20891383001,,,,,,0.72,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Sandia, 2019",2019,100.0,100.0,,,,,,,,,,,,,0.75,20.0
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Sandia, 2019",2019,100.0,100.0,400.0,4.0,1728356.5800000003,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Sandia, 2019",2019,100.0,100.0,600.0,6.0,2337633.3600000003,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Sandia, 2019",2019,100.0,100.0,800.0,8.0,2567251.9560000007,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Sandia, 2019",2020,100.0,100.0,400.0,4.0,1936105.0409160007,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Sandia, 2019",2020,100.0,100.0,600.0,6.0,2618616.8898720006,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Sandia, 2019",2020,100.0,100.0,800.0,8.0,2875835.6411112007,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2019,,,,4.0,3575584.329768938,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2019,,,,4.0,3575584.329768938,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2019,,,,4.0,3575584.329768938,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2021,,,,4.0,2065594.4561697752,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2021,,,,4.0,2500220.6215677536,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2021,,,,4.0,1635448.9728893011,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2022,,,,4.0,1810195.5754719938,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2022,,,,4.0,2280667.197810012,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2022,,,,4.0,1375569.410074015,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2023,,,,4.0,1617526.2444192816,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2023,,,,4.0,2114881.9594623293,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2023,,,,4.0,1187380.761138808,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2023,,,,,,,,,44806.82117504935,,2.2403410587524673,,,,0.68,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2024,,,,4.0,1460702.3703066087,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2024,,,,4.0,1975980.8138196762,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2024,,,,4.0,1048479.6154961548,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2025,,,,4.0,2464375.1646277136,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2025,,,,4.0,2831791.098263119,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2025,,,,4.0,2061113.77405227,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2030,,,,4.0,936462.5625585314,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2030,,,,4.0,1424856.9133665692,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2030,,,,4.0,672102.3176257403,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2040,,,,4.0,690025.04609576,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2040,,,,4.0,990230.7479685906,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2040,,,,4.0,519759.1256305725,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2050,,,,4.0,604892.0858631661,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2050,,,,4.0,824445.5096209081,,,,,,,,,,,
+GNESTE_Battery_Storage.xlsx,Battery,Vanadium Redox-flow,"Schmidt, 2023",2050,,,,4.0,457029.5759855034,,,,,,,,,,,
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,aec,"Danish Energy Agency, Technology Data for Renewable Fuels",2020,10.0,,,,1900000.0,,,,76000.0,,,,0.5772716726516406,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,aec,"Danish Energy Agency, Technology Data for Renewable Fuels",2020,100.0,,,,1200000.0,,,,48000.0,,,,0.5772716726516406,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,aec,"Danish Energy Agency, Technology Data for Renewable Fuels",2020,1000.0,,,,1100000.0,,,,44000.0,,,,0.5772716726516406,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,aec,"Danish Energy Agency, Technology Data for Renewable Fuels",2025,10.0,,,,1400000.0,,,,56000.0,,,,0.5873916939211234,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,aec,"Danish Energy Agency, Technology Data for Renewable Fuels",2025,100.0,,,,875000.0,,,,35000.0,,,,0.5873916939211234,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,aec,"Danish Energy Agency, Technology Data for Renewable Fuels",2025,1000.0,,,,800000.0,,,,32000.0,,,,0.5873916939211234,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,aec,"Danish Energy Agency, Technology Data for Renewable Fuels",2030,10.0,,,,875000.0,,,,35000.0,,,,0.6216648149110374,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,aec,"Danish Energy Agency, Technology Data for Renewable Fuels",2030,100.0,,,,550000.0,,,,22000.0,,,,0.6216648149110374,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,aec,"Danish Energy Agency, Technology Data for Renewable Fuels",2030,1000.0,,,,500000.0,,,,20000.0,,,,0.6216648149110374,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,aec,"Danish Energy Agency, Technology Data for Renewable Fuels",2040,10.0,,,,675000.0,,,,27000.0,,,,0.65322182495898,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,aec,"Danish Energy Agency, Technology Data for Renewable Fuels",2040,100.0,,,,425000.0,,,,17000.0,,,,0.65322182495898,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,aec,"Danish Energy Agency, Technology Data for Renewable Fuels",2040,1000.0,,,,400000.0,,,,16000.0,,,,0.65322182495898,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,aec,"Danish Energy Agency, Technology Data for Renewable Fuels",2050,10.0,,,,475000.0,,,,19000.0,,,,0.6994312207245962,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,aec,"Danish Energy Agency, Technology Data for Renewable Fuels",2050,100.0,,,,300000.0,,,,12000.0,,,,0.6994312207245962,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,aec,"Danish Energy Agency, Technology Data for Renewable Fuels",2050,1000.0,,,,275000.0,,,,11000.0,,,,0.6994312207245962,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,pemec,"Danish Energy Agency, Technology Data for Renewable Fuels",2020,10.0,,,,1900000.0,,,,38000.0,,,,0.5258480962664237,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,pemec,"Danish Energy Agency, Technology Data for Renewable Fuels",2020,100.0,,,,1300000.0,,,,26000.0,,,,0.5258480962664237,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,pemec,"Danish Energy Agency, Technology Data for Renewable Fuels",2020,1000.0,,,,1200000.0,,,,24000.0,,,,0.5258480962664237,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,pemec,"Danish Energy Agency, Technology Data for Renewable Fuels",2025,10.0,,,,1425000.0,,,,28500.0,,,,0.5500358209619864,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,pemec,"Danish Energy Agency, Technology Data for Renewable Fuels",2025,100.0,,,,975000.0,,,,19500.0,,,,0.5500358209619864,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,pemec,"Danish Energy Agency, Technology Data for Renewable Fuels",2025,1000.0,,,,900000.0,,,,18000.0,,,,0.5500358209619864,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,pemec,"Danish Energy Agency, Technology Data for Renewable Fuels",2030,10.0,,,,950000.0,,,,19000.0,,,,0.5849811640756569,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,pemec,"Danish Energy Agency, Technology Data for Renewable Fuels",2030,100.0,,,,650000.0,,,,13000.0,,,,0.5849811640756569,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,pemec,"Danish Energy Agency, Technology Data for Renewable Fuels",2030,1000.0,,,,600000.0,,,,12000.0,,,,0.5849811640756569,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,pemec,"Danish Energy Agency, Technology Data for Renewable Fuels",2040,10.0,,,,725000.0,,,,14500.0,,,,0.6159708045324275,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,pemec,"Danish Energy Agency, Technology Data for Renewable Fuels",2040,100.0,,,,500000.0,,,,10000.0,,,,0.6159708045324275,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,pemec,"Danish Energy Agency, Technology Data for Renewable Fuels",2040,1000.0,,,,450000.0,,,,9000.0,,,,0.6159708045324275,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,pemec,"Danish Energy Agency, Technology Data for Renewable Fuels",2050,10.0,,,,500000.0,,,,10000.0,,,,0.6638902194910357,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,pemec,"Danish Energy Agency, Technology Data for Renewable Fuels",2050,100.0,,,,350000.0,,,,7000.0,,,,0.6638902194910357,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,pemec,"Danish Energy Agency, Technology Data for Renewable Fuels",2050,1000.0,,,,325000.0,,,,6500.0,,,,0.6638902194910357,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,soec,"Danish Energy Agency, Technology Data for Renewable Fuels",2020,1.0,,,,4000000.0,,,,480000.0,,,,0.659685420459087,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,soec,"Danish Energy Agency, Technology Data for Renewable Fuels",2020,10.0,,,,2900000.0,,,,348000.0,,,,0.659685420459087,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,soec,"Danish Energy Agency, Technology Data for Renewable Fuels",2020,100.0,,,,1800000.0,,,,216000.0,,,,0.659685420459087,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,soec,"Danish Energy Agency, Technology Data for Renewable Fuels",2025,1.0,,,,2875000.0,,,,345000.0,,,,0.6738927565499282,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,soec,"Danish Energy Agency, Technology Data for Renewable Fuels",2025,10.0,,,,2075000.0,,,,249000.0,,,,0.6738927565499282,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,soec,"Danish Energy Agency, Technology Data for Renewable Fuels",2025,100.0,,,,1300000.0,,,,156000.0,,,,0.6738927565499282,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,soec,"Danish Energy Agency, Technology Data for Renewable Fuels",2030,1.0,,,,1725000.0,,,,207000.0,,,,0.6958590016038599,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,soec,"Danish Energy Agency, Technology Data for Renewable Fuels",2030,10.0,,,,1250000.0,,,,150000.0,,,,0.6958590016038599,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,soec,"Danish Energy Agency, Technology Data for Renewable Fuels",2030,100.0,,,,775000.0,,,,93000.0,,,,0.6958590016038599,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,soec,"Danish Energy Agency, Technology Data for Renewable Fuels",2040,1.0,,,,1450000.0,,,,174000.0,,,,0.7054090079877647,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,soec,"Danish Energy Agency, Technology Data for Renewable Fuels",2040,10.0,,,,1050000.0,,,,126000.0,,,,0.7054090079877647,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,soec,"Danish Energy Agency, Technology Data for Renewable Fuels",2040,100.0,,,,650000.0,,,,78000.0,,,,0.7054090079877647,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,soec,"Danish Energy Agency, Technology Data for Renewable Fuels",2050,1.0,,,,1100000.0,,,,132000.0,,,,0.7246494581315309,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,soec,"Danish Energy Agency, Technology Data for Renewable Fuels",2050,10.0,,,,800000.0,,,,96000.0,,,,0.7246494581315309,,,25.0
+data_sheets_for_renewable_fuels_14.xlsx,Electrolyzer,soec,"Danish Energy Agency, Technology Data for Renewable Fuels",2050,100.0,,,,500000.0,,,,60000.0,,,,0.7246494581315309,,,25.0
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"EIA, 2020",2015,12.71,12.71,5.52,0.43430369787568845,949169.2116443745,2185496.5,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"EIA, 2020",2016,10.405,10.405,12.219,1.1743392599711677,1729819.8147621334,1473015.4,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"EIA, 2020",2017,5.564,5.564,11.705,2.103702372393961,1650482.6266175413,784560.9,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"EIA, 2020",2018,7.754,7.754,16.135,2.0808614908434357,1351815.6448929585,649642.2999999999,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"EIA, 2020",2019,3.835,3.835,9.838,2.5653194263363757,1571715.545084746,612678.3,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"EIA, 2020",2020,0.142,0.142,0.11,0.7746478873239436,915574.8521126759,1181923.9,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"EIA, 2020",2020,0.053,0.053,0.154,2.9056603773584904,1893010.1320754716,651490.5,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"EIA, 2020",2020,0.173,0.173,1.076,6.219653179190751,3017480.289017341,485152.50000000006,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"EIA, 2020",2020,9.028,9.028,10.47,1.1597252990695615,751263.2063579975,647794.1000000001,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Hatton, 2024",2018,0.02,0.02,0.08,4.0,1430506.8,357626.7,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Hatton, 2024",2019,0.05,0.05,0.2,4.0,1437899.5999999999,359474.89999999997,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Hatton, 2024",2019,0.05,0.05,0.1,2.0,874198.6000000001,437099.30000000005,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Hatton, 2024",2019,0.1,0.1,0.2,2.0,785485.0,392742.5,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Hatton, 2024",2019,0.1,0.1,0.3,3.0,1131098.4,377032.8,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Hatton, 2024",2019,0.1,0.1,0.4,4.0,1448988.8,362247.2,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Hatton, 2024",2019,0.1,0.1,0.5,5.0,1778892.5,355778.5,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Hatton, 2024",2019,0.1,0.1,0.6,6.0,2112492.6,352082.10000000003,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Hatton, 2024",2019,0.1,0.1,0.7,7.0,2451637.3000000003,350233.9,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Hatton, 2024",2019,0.1,0.1,0.8,8.0,2787085.6,348385.7,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Hatton, 2024",2020,,,,4.0,1160669.5999999999,290167.39999999997,,,23213.391999999996,,,,,,0.86,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Hatton, 2024",2023,0.15,0.15,0.6,4.0,1611630.4,402907.6,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Hunter, 2021",2021,100.0,100.0,76.875,0.76875,264269.4975,343765.2,,,3964.0424624999996,,,,,,,12.5
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"IEA, 2024",2022,20.0,20.0,80.0,4.0,1071956.0000000002,267989.00000000006,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Minear, 2020",2020,100.0,100.0,400.0,4.0,1023902.8,255975.7,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Minear, 2020",2020,100.0,100.0,400.0,4.0,1545095.2,386273.8,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Minear, 2020",2020,100.0,100.0,100.0,1.0,414920.9,414920.9,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Minear, 2020",2020,100.0,100.0,100.0,1.0,616374.7000000001,616374.7000000001,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Minear, 2020",2020,50.0,50.0,400.0,8.0,1885164.0,235645.5,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Minear, 2020",2020,50.0,50.0,400.0,8.0,2861013.6,357626.7,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Minear, 2020",2020,50.0,50.0,300.0,6.0,1497042.0,249507.0,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Minear, 2020",2020,50.0,50.0,300.0,6.0,2212295.4000000004,368715.9,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Minear, 2020",2020,20.0,20.0,10.0,0.5,354854.4,709708.8,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Minear, 2020",2020,20.0,20.0,10.0,0.5,556308.2000000001,1112616.4000000001,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Minear, 2020",2020,20.0,20.0,80.0,4.0,1094134.4000000001,273533.60000000003,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Minear, 2020",2020,20.0,20.0,80.0,4.0,1674469.2,418617.3,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Minear, 2020",2020,5.0,5.0,10.0,2.0,698619.6,349309.8,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Minear, 2020",2020,5.0,5.0,10.0,2.0,1199481.8,599740.9,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Minear, 2020",2020,100.0,100.0,200.0,2.0,807663.4,403831.7,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Minear, 2020",2020,100.0,100.0,400.0,4.0,1367668.0000000002,341917.00000000006,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Minear, 2020",2020,100.0,100.0,800.0,8.0,2528337.6,316042.2,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Minear, 2020",2021,100.0,100.0,200.0,2.0,752217.4,376108.7,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Minear, 2020",2021,100.0,100.0,400.0,4.0,1275258.0,318814.5,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Minear, 2020",2021,100.0,100.0,800.0,8.0,2343517.6,292939.7,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"NREL, 2023",2021,60.0,60.0,120.0,2.0,913010.8,456505.4,,,22825.270000000004,,,,,,0.85,15.0
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"NREL, 2023",2021,60.0,60.0,240.0,4.0,1534006.0,383501.5,,,38350.15,,,,,,0.85,15.0
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"NREL, 2023",2021,60.0,60.0,360.0,6.0,2156849.4,359474.89999999997,,,53921.235,,,,,,0.85,15.0
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"NREL, 2023",2021,60.0,60.0,480.0,8.0,2779692.8000000003,347461.60000000003,,,69492.32,,,,,,0.85,15.0
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"NREL, 2023",2021,60.0,60.0,600.0,10.0,3400688.0,340068.8,,,85017.20000000001,,,,,,0.85,15.0
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"NREL, 2023",2021,0.6,0.6,0.6,1.0,1184696.2000000002,1184696.2000000002,,,29617.405000000006,,,,,,0.85,15.0
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"NREL, 2023",2021,0.6,0.6,1.2,2.0,1412024.8,706012.4,,,35300.62,,,,,,0.85,15.0
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"NREL, 2023",2021,0.6,0.6,2.4,4.0,1866682.0,466670.5,,,46667.05,,,,,,0.85,15.0
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"NREL, 2023",2021,0.6,0.6,3.6,6.0,2317642.8,386273.8,,,57941.07,,,,,,0.85,15.0
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"NREL, 2023",2021,0.6,0.6,4.8,8.0,2772300.0,346537.5,,,69307.5,,,,,,0.85,15.0
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"NREL, 2023",2021,0.005,0.005,0.0125,2.5,3560095.25,1424038.1,,,89002.38125,,,,,,0.85,15.0
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"NREL, 2023",2021,0.005,0.005,0.02,4.0,4602018.0,1150504.5,,,115050.45000000001,,,,,,0.85,15.0
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1.0,1.0,2.0,2.0,1057170.4,528585.2,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1.0,1.0,2.0,2.0,864957.6000000001,432478.80000000005,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1.0,1.0,2.0,2.0,961064.0000000001,480532.00000000006,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1.0,1.0,4.0,4.0,1870378.4000000001,467594.60000000003,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1.0,1.0,4.0,4.0,1530309.6,382577.4,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1.0,1.0,4.0,4.0,1700344.0,425086.0,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1.0,1.0,6.0,6.0,2689131.0000000005,448188.50000000006,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1.0,1.0,6.0,6.0,2201206.2,366867.7,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1.0,1.0,6.0,6.0,2445168.5999999996,407528.1,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1.0,1.0,8.0,8.0,3511580.0,438947.5,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1.0,1.0,8.0,8.0,2875799.1999999997,359474.89999999997,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1.0,1.0,8.0,8.0,3193689.6,399211.2,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1.0,1.0,10.0,10.0,4324788.0,432478.80000000005,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1.0,1.0,10.0,10.0,3539303.0,353930.3,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1.0,1.0,10.0,10.0,3936666.0000000005,393666.60000000003,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1.0,1.0,24.0,24.0,10002458.4,416769.10000000003,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1.0,1.0,24.0,24.0,8183829.600000001,340992.9,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1.0,1.0,24.0,24.0,9093144.0,378881.0,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1.0,1.0,100.0,100.0,40383170.0,403831.7,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1.0,1.0,100.0,100.0,33082780.000000004,330827.80000000005,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1.0,1.0,100.0,100.0,36779180.00000001,367791.80000000005,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,10.0,10.0,20.0,2.0,918555.4,459277.7,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,10.0,10.0,20.0,2.0,752217.4,376108.7,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,10.0,10.0,20.0,2.0,835386.4,417693.2,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,10.0,10.0,40.0,4.0,1644898.0000000002,411224.50000000006,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,10.0,10.0,40.0,4.0,1345489.6,336372.4,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,10.0,10.0,40.0,4.0,1497042.0000000002,374260.50000000006,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,10.0,10.0,60.0,6.0,2389722.6,398287.10000000003,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,10.0,10.0,60.0,6.0,1957243.8000000003,326207.30000000005,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,10.0,10.0,60.0,6.0,2173483.2,362247.2,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,10.0,10.0,80.0,8.0,3119761.6,389970.2,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,10.0,10.0,80.0,8.0,2550516.0,318814.5,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,10.0,10.0,80.0,8.0,2838835.2,354854.4,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,10.0,10.0,100.0,10.0,3853497.000000001,385349.70000000007,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,10.0,10.0,100.0,10.0,3151181.0000000005,315118.10000000003,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,10.0,10.0,100.0,10.0,3502339.0,350233.9,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,10.0,10.0,240.0,24.0,8960073.600000001,373336.4,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,10.0,10.0,240.0,24.0,7341050.399999999,305877.1,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,10.0,10.0,240.0,24.0,8139472.800000001,339144.7,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,10.0,10.0,1000.0,100.0,36317130.00000001,363171.30000000005,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,10.0,10.0,1000.0,100.0,29663609.999999996,296636.1,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,10.0,10.0,1000.0,100.0,32990370.0,329903.7,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,100.0,100.0,200.0,2.0,859413.0,429706.5,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,100.0,100.0,200.0,2.0,704164.2000000001,352082.10000000003,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,100.0,100.0,200.0,2.0,781788.6,390894.3,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,100.0,100.0,400.0,4.0,1515524.0,378881.0,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,100.0,100.0,400.0,4.0,1238294.0,309573.5,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,100.0,100.0,400.0,4.0,1378757.2,344689.3,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,100.0,100.0,600.0,6.0,2195661.5999999996,365943.6,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,100.0,100.0,600.0,6.0,1796450.4000000001,299408.4,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,100.0,100.0,600.0,6.0,1996056.0,332676.0,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,100.0,100.0,800.0,8.0,2868406.4000000004,358550.80000000005,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,100.0,100.0,800.0,8.0,2350910.4000000004,293863.80000000005,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,100.0,100.0,800.0,8.0,2609658.4000000004,326207.30000000005,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,100.0,100.0,1000.0,10.0,3548544.0,354854.4,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,100.0,100.0,1000.0,10.0,2901673.9999999995,290167.39999999997,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,100.0,100.0,1000.0,10.0,3225108.9999999995,322510.89999999997,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,100.0,100.0,2400.0,24.0,8250364.800000001,343765.2,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,100.0,100.0,2400.0,24.0,6764412.0,281850.5,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,100.0,100.0,2400.0,24.0,7496299.199999999,312345.8,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,100.0,100.0,10000.0,100.0,33452420.0,334524.2,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,100.0,100.0,10000.0,100.0,27353360.000000004,273533.60000000003,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,100.0,100.0,10000.0,100.0,30402890.000000004,304028.9,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1000.0,1000.0,2000.0,2.0,800270.6000000001,400135.30000000005,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1000.0,1000.0,2000.0,2.0,654262.7999999999,327131.39999999997,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1000.0,1000.0,2000.0,2.0,728190.8,364095.4,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1000.0,1000.0,4000.0,4.0,1430506.8,357626.7,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1000.0,1000.0,4000.0,4.0,1168062.4000000001,292015.60000000003,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1000.0,1000.0,4000.0,4.0,1301132.8,325283.2,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1000.0,1000.0,6000.0,6.0,2068135.7999999998,344689.3,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1000.0,1000.0,6000.0,6.0,1696647.6,282774.60000000003,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1000.0,1000.0,6000.0,6.0,1879619.4000000001,313269.9,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1000.0,1000.0,8000.0,8.0,2713157.6,339144.7,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1000.0,1000.0,8000.0,8.0,2225232.8000000003,278154.10000000003,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1000.0,1000.0,8000.0,8.0,2469195.2,308649.4,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1000.0,1000.0,10000.0,10.0,3363724.0,336372.4,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1000.0,1000.0,10000.0,10.0,2753818.0,275381.8,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1000.0,1000.0,10000.0,10.0,3058771.0,305877.1,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1000.0,1000.0,24000.0,24.0,7851153.6,327131.39999999997,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1000.0,1000.0,24000.0,24.0,6431736.000000002,267989.00000000006,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1000.0,1000.0,24000.0,24.0,7141444.800000001,297560.2,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1000.0,1000.0,100000.0,100.0,30402890.000000004,304028.9,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1000.0,1000.0,100000.0,100.0,24950700.0,249507.0,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"PNNL, 2024",2023,1000.0,1000.0,100000.0,100.0,27630590.000000004,276305.9,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Ralon, 2017",2016,,,,1.25,683834.0000000001,547067.2000000001,,,,,,,,,0.94,12.5
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Ralon, 2017",2016,,,,1.25,1820477.0,1456381.6,,,,,,,,,0.94,12.5
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Ralon, 2017",2016,,,,1.25,288781.25,231025.0,,,,,,,,,0.94,12.5
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Ralon, 2017",2016,,,,1.25,1214036.375,971229.1,,,,,,,,,0.94,12.5
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Ralon, 2017",2016,,,,1.25,505944.75000000006,404755.80000000005,,,,,,,,,0.94,12.5
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Ralon, 2017",2016,,,,1.25,1517834.25,1214267.4,,,,,,,,,0.94,12.5
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion LFP,"Schmidt, 2018",2019,,,,0.8,714883.76,893604.7,,,8913.76259351621,,,,,,0.86,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1.0,1.0,2.0,2.0,1140339.4000000001,570169.7000000001,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1.0,1.0,2.0,2.0,933341.0,466670.5,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1.0,1.0,2.0,2.0,1036840.2000000001,518420.10000000003,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1.0,1.0,4.0,4.0,2036716.4,509179.1,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1.0,1.0,4.0,4.0,1667076.4000000001,416769.10000000003,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1.0,1.0,4.0,4.0,1851896.4000000001,462974.10000000003,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1.0,1.0,6.0,6.0,2933093.4000000004,488848.9,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1.0,1.0,6.0,6.0,2400811.8000000003,400135.30000000005,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1.0,1.0,6.0,6.0,2666952.5999999996,444492.1,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1.0,1.0,8.0,8.0,3836863.2,479607.9,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1.0,1.0,8.0,8.0,3141940.0,392742.5,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1.0,1.0,8.0,8.0,3489401.6,436175.2,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1.0,1.0,10.0,10.0,4731392.0,473139.2,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1.0,1.0,10.0,10.0,3871979.0,387197.9,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1.0,1.0,10.0,10.0,4297065.0,429706.5,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1.0,1.0,24.0,24.0,10956129.600000001,456505.4,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1.0,1.0,24.0,24.0,8960073.600000001,373336.4,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1.0,1.0,24.0,24.0,9958101.600000001,414920.9,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1.0,1.0,100.0,100.0,44264390.0,442643.9,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1.0,1.0,100.0,100.0,36224720.0,362247.2,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1.0,1.0,100.0,100.0,40290760.0,402907.6,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,10.0,10.0,20.0,2.0,1001724.4,500862.2,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,10.0,10.0,20.0,2.0,820600.8,410300.4,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,10.0,10.0,20.0,2.0,911162.6,455581.3,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,10.0,10.0,40.0,4.0,1807539.6,451884.9,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,10.0,10.0,40.0,4.0,1478560.0,369640.0,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,10.0,10.0,40.0,4.0,1644898.0000000002,411224.50000000006,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,10.0,10.0,60.0,6.0,2628140.4000000004,438023.4,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,10.0,10.0,60.0,6.0,2151304.8000000003,358550.80000000005,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,10.0,10.0,60.0,6.0,2389722.6,398287.10000000003,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,10.0,10.0,80.0,8.0,3437652.0,429706.5,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,10.0,10.0,80.0,8.0,2816656.8000000003,352082.10000000003,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,10.0,10.0,80.0,8.0,3127154.4,390894.3,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,10.0,10.0,100.0,10.0,4250860.0,425086.0,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,10.0,10.0,100.0,10.0,3483857.0,348385.7,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,10.0,10.0,100.0,10.0,3871979.0,387197.9,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,10.0,10.0,240.0,24.0,9891566.399999999,412148.6,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,10.0,10.0,240.0,24.0,8095116.000000002,337296.50000000006,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,10.0,10.0,240.0,24.0,9004430.399999999,375184.6,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,10.0,10.0,1000.0,100.0,40105940.0,401059.4,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,10.0,10.0,1000.0,100.0,32805550.0,328055.5,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,10.0,10.0,1000.0,100.0,36501950.0,365019.5,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,100.0,100.0,200.0,2.0,944430.2000000001,472215.10000000003,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,100.0,100.0,200.0,2.0,772547.6,386273.8,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,100.0,100.0,200.0,2.0,859413.0,429706.5,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,100.0,100.0,400.0,4.0,1681862.0,420465.5,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,100.0,100.0,400.0,4.0,1375060.8,343765.2,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,100.0,100.0,400.0,4.0,1530309.6,382577.4,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,100.0,100.0,600.0,6.0,2439624.0000000005,406604.00000000006,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,100.0,100.0,600.0,6.0,1996056.0,332676.0,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,100.0,100.0,600.0,6.0,2217840.0,369640.0,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,100.0,100.0,800.0,8.0,3193689.6,399211.2,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,100.0,100.0,800.0,8.0,2609658.4000000004,326207.30000000005,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,100.0,100.0,800.0,8.0,2905370.4000000004,363171.30000000005,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,100.0,100.0,1000.0,10.0,3955148.0000000005,395514.80000000005,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,100.0,100.0,1000.0,10.0,3234350.0,323435.0,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,100.0,100.0,1000.0,10.0,3594748.9999999995,359474.89999999997,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,100.0,100.0,2400.0,24.0,9226214.4,384425.60000000003,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,100.0,100.0,2400.0,24.0,7540656.0,314194.0,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,100.0,100.0,2400.0,24.0,8383435.199999999,349309.8,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,100.0,100.0,10000.0,100.0,37333640.0,373336.4,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,100.0,100.0,10000.0,100.0,30587709.999999996,305877.1,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,100.0,100.0,10000.0,100.0,34006880.0,340068.8,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1000.0,1000.0,2000.0,2.0,881591.4,440795.7,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1000.0,1000.0,2000.0,2.0,720798.0,360399.0,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1000.0,1000.0,2000.0,2.0,800270.6000000001,400135.30000000005,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1000.0,1000.0,4000.0,4.0,1596844.8,399211.2,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1000.0,1000.0,4000.0,4.0,1308525.5999999999,327131.39999999997,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1000.0,1000.0,4000.0,4.0,1452685.2000000002,363171.30000000005,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1000.0,1000.0,6000.0,6.0,2323187.4000000004,387197.9,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1000.0,1000.0,6000.0,6.0,1901797.7999999998,316966.3,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1000.0,1000.0,6000.0,6.0,2112492.6,352082.10000000003,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1000.0,1000.0,8000.0,8.0,3045833.6,380729.2,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1000.0,1000.0,8000.0,8.0,2491373.6,311421.7,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1000.0,1000.0,8000.0,8.0,2772300.0,346537.5,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1000.0,1000.0,10000.0,10.0,3770328.0,377032.8,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1000.0,1000.0,10000.0,10.0,3086494.0,308649.4,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1000.0,1000.0,10000.0,10.0,3428411.0000000005,342841.10000000003,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1000.0,1000.0,24000.0,24.0,8827003.200000001,367791.80000000005,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1000.0,1000.0,24000.0,24.0,7207980.000000002,300332.50000000006,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1000.0,1000.0,24000.0,24.0,8006402.399999999,333600.1,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1000.0,1000.0,100000.0,100.0,32620730.000000004,326207.30000000005,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1000.0,1000.0,100000.0,100.0,26614080.0,266140.8,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Battery,Lithium-ion NMC,"PNNL, 2024",2023,1000.0,1000.0,100000.0,100.0,29663609.999999996,296636.1,,,,,,,,,,
+techno_economic_data_mictogrids.xlsx,Fuel Cell,afc,"IEA, 2015",2015,,0.25,,,232873.2,,,,6986.196,,,,,0.4230769230769231,,2.2831050228310503
+techno_economic_data_mictogrids.xlsx,Fuel Cell,afc,"IEA, 2015",2015,,0.25,,,815980.3,,,,24479.409,,,,,0.4230769230769231,,3.65296803652968
+techno_economic_data_mictogrids.xlsx,Fuel Cell,mcfc,"Ahmed, 2015",2020,,0.3,,,1854668.7000000002,,,,55640.061,,,,,0.445,,5.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,mcfc,"Ahmed, 2015",2020,,0.3,,,1527537.3,,,,45826.119,,,,,0.445,,5.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,mcfc,"Ahmed, 2015",2020,,0.3,,,2182724.2,,,,65481.726,,,,,0.445,,5.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,mcfc,"Chen, 2022",2022,,68.0,,,1379681.3,,,,41390.439,,,,,0.585,,5.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,mcfc,"Darrow, 2021",2017,,0.3,,,11561415.1,,,,455750.98324200005,,,,,0.3976923076923077,,
+techno_economic_data_mictogrids.xlsx,Fuel Cell,mcfc,"Darrow, 2021",2017,,1.4,,,5318195.5,,,,405107.7615652174,,,,,0.35961538461538456,,
+techno_economic_data_mictogrids.xlsx,Fuel Cell,mcfc,"IEA, 2015",2015,,0.1,,,4662084.5,,,,139862.535,,,,,0.5076923076923077,,11.415525114155251
+techno_economic_data_mictogrids.xlsx,Fuel Cell,mcfc,"IEA, 2015",2015,,10.0,,,6993588.800000001,,,,209807.66400000002,,,,,0.5076923076923077,,11.415525114155251
+techno_economic_data_mictogrids.xlsx,Fuel Cell,mcfc,"Mamaghani, 2014",2015,,0.1,,,3280000.0,,,,98400.0,,,,,,,
+techno_economic_data_mictogrids.xlsx,Fuel Cell,mcfc,"Pérez-Trujillo, 2022",2023,,0.5,,,1450837.0,,,,43525.11,,,,,,,
+techno_economic_data_mictogrids.xlsx,Fuel Cell,mcfc,"Samanta, 2023",2023,,0.1,,,2901674.0,,,,87050.22,,,,,,,
+techno_economic_data_mictogrids.xlsx,Fuel Cell,mcfc,"Staffell, 2019",2019,,0.3,,,6684015.3,,,,200520.45899999997,,,,,0.47,,10.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,mcfc,"Staffell, 2019",2019,,0.3,,,11139101.4,,,,334173.042,,,,,0.47,,10.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pafc,"Darrow, 2021",2017,,0.4,,,8092343.7,,,,364571.64417600003,,,,,0.2902307692307692,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pafc,"IEA, 2015",2015,,11.0,,,4662084.5,,,,139862.535,,,,,0.2961538461538461,,20.54794520547945
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pafc,"IEA, 2015",2015,,11.0,,,5828298.7,,,,174848.961,,,,,0.2961538461538461,,20.54794520547945
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pafc,"Oh, 2023",2023,,0.44,,,1935065.4000000001,,,,58051.962,,,,,,,10.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pafc,"Sadeghi, 2020",2020,,0.2,,,3273162.2,,,,98194.86600000001,,,,,0.3384615384615385,,
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2016a",2016,,0.005,,,8557166.000000002,,,,256714.98000000004,,,,,0.5,,0.91324200913242
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2016a",2016,,0.005,,,4587232.399999999,,,,137616.97199999998,,,,,0.5,,0.91324200913242
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2016a",2016,,0.005,,,3662208.3000000003,,,,109866.24900000001,,,,,0.5,,0.91324200913242
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2016a",2016,,0.005,,,3271314.0000000005,,,,98139.42000000001,,,,,0.5,,0.91324200913242
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2016a",2016,,0.01,,,5092715.100000001,,,,152781.453,,,,,0.5,,0.91324200913242
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2016a",2016,,0.01,,,2937713.9000000004,,,,88131.417,,,,,0.5,,0.91324200913242
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2016a",2016,,0.01,,,2321339.1999999997,,,,69640.17599999999,,,,,0.5,,0.91324200913242
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2016a",2016,,0.01,,,2118961.3,,,,63568.83899999999,,,,,0.5,,0.91324200913242
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2016b",2016,,0.1,,,4785913.9,,,,143577.41700000002,,,,,0.3,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2016b",2016,,0.1,,,3650195.0,,,,109505.84999999999,,,,,0.3,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2016b",2016,,0.1,,,3104051.9,,,,93121.557,,,,,0.3,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2016b",2016,,0.1,,,2833290.6,,,,84998.718,,,,,0.3,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2016b",2016,,0.25,,,3324911.8000000003,,,,99747.354,,,,,0.3,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2016b",2016,,0.25,,,2580087.1999999997,,,,77402.616,,,,,0.3,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2016b",2016,,0.25,,,2179027.8000000003,,,,65370.834,,,,,0.3,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2016b",2016,,0.25,,,1972953.5,,,,59188.604999999996,,,,,0.3,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2017a",2017,,0.1,,,4089142.5,,,,122674.275,,,,,0.3,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2017a",2017,,0.1,,,3420094.1,,,,102602.823,,,,,0.3,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2017a",2017,,0.1,,,3031048.0,,,,90931.44,,,,,0.3,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2017a",2017,,0.1,,,2808339.9,,,,84250.197,,,,,0.3,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2017a",2017,,0.25,,,2914611.4000000004,,,,87438.342,,,,,0.3,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2017a",2017,,0.25,,,2436851.7,,,,73105.551,,,,,0.3,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2017a",2017,,0.25,,,2145760.2,,,,64372.806000000004,,,,,0.3,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2017a",2017,,0.25,,,1970181.2,,,,59105.435999999994,,,,,0.3,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2017b",2017,,0.005,,,10850782.2,,,,325523.46599999996,,,,,0.3,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2017b",2017,,0.005,,,7210752.3,,,,216322.569,,,,,0.3,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2017b",2017,,0.005,,,5974306.500000001,,,,179229.195,,,,,0.3,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2017b",2017,,0.005,,,5474368.4,,,,164231.052,,,,,0.3,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2017b",2017,,0.01,,,7869635.600000001,,,,236089.068,,,,,0.3,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2017b",2017,,0.01,,,5417074.2,,,,162512.226,,,,,0.3,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2017b",2017,,0.01,,,4462478.9,,,,133874.367,,,,,0.3,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2017b",2017,,0.01,,,4103004.0,,,,123090.12,,,,,0.3,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2017b",2017,,0.025,,,5564006.100000001,,,,166920.18300000002,,,,,0.3,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2017b",2017,,0.025,,,4014290.4000000004,,,,120428.712,,,,,0.3,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2017b",2017,,0.025,,,3425638.7,,,,102769.16100000001,,,,,0.3,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Battelle, 2017b",2017,,0.025,,,3180752.1999999997,,,,95422.56599999999,,,,,0.3,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Cappa, 2015",2015,,0.001,,,9202187.799999999,,,,276065.63399999996,,,,,,,10.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Cappa, 2015",2015,,0.001,,,7808645.0,,,,234259.35,,,,,,,10.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Cappa, 2015",2015,,0.001,,,7111873.6,,,,213356.20799999998,,,,,,,10.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Cappa, 2015",2015,,0.005,,,4059571.3000000003,,,,121787.13900000001,,,,,,,10.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Cappa, 2015",2015,,0.005,,,3310126.2,,,,99303.78600000001,,,,,,,10.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Cappa, 2015",2015,,0.005,,,2853620.8000000003,,,,85608.62400000001,,,,,,,10.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Cappa, 2015",2015,,0.005,,,2484904.9,,,,74547.147,,,,,,,10.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Cappa, 2015",2015,,0.025,,,1588527.9000000001,,,,47655.837,,,,,,,10.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Cappa, 2015",2015,,0.025,,,1376909.0,,,,41307.27,,,,,,,10.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Cappa, 2015",2015,,0.025,,,1096906.7,,,,32907.201,,,,,,,10.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Cappa, 2015",2015,,0.025,,,950898.9,,,,28526.967,,,,,,,10.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Cappa, 2015",2015,,0.1,,,1238294.0,,,,37148.82,,,,,,,10.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Cappa, 2015",2015,,0.1,,,1010965.4,,,,30328.962,,,,,,,10.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Cappa, 2015",2015,,0.1,,,792877.7999999999,,,,23786.333999999995,,,,,,,10.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Cappa, 2015",2015,,0.1,,,706012.4,,,,21180.372,,,,,,,10.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Cappa, 2015",2015,,0.01,,,2097707.0,,,,62931.21,,,,,,,10.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Cappa, 2015",2015,,0.01,,,3496794.4000000004,,,,104903.83200000001,,,,,,,10.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Cappa, 2015",2015,,0.025,,,10606819.8,,,,318204.594,,,,,,,10.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"FCH 2 JU, 2020",2014,,0.4,,,7601000.0,,,,228030.0,,,,,0.425,,11.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"FCH 2 JU, 2020",2014,,0.4,,,12669000.0,,,,380070.0,,,,,0.425,,11.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"FCH 2 JU, 2020",2014,,10.0,,,3801000.0,,,,114030.0,,,,,0.45,,20.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"FCH 2 JU, 2020",2014,,10.0,,,5068000.0,,,,152040.0,,,,,0.45,,20.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"FCH 2 JU, 2020",2017,,0.4,,,6335000.0,,,,190050.0,,,,,0.455,,13.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"FCH 2 JU, 2020",2017,,0.4,,,10769000.0,,,,323070.0,,,,,0.455,,13.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"FCH 2 JU, 2020",2017,,10.0,,,3801000.0,,,,114030.0,,,,,0.45,,21.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"FCH 2 JU, 2020",2017,,10.0,,,4434000.0,,,,133020.0,,,,,0.45,,21.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"FCH 2 JU, 2020",2020,,0.4,,,5701000.0,,,,171030.0,,,,,0.485,,14.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"FCH 2 JU, 2020",2020,,0.4,,,9502000.0,,,,285060.0,,,,,0.485,,14.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"FCH 2 JU, 2020",2020,,10.0,,,2534000.0,,,,76020.0,,,,,0.45,,22.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"FCH 2 JU, 2020",2020,,10.0,,,3801000.0,,,,114030.0,,,,,0.45,,22.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"FCH 2 JU, 2020",2023,,0.005,,,12669000.0,,,,380070.0,,,,,0.475,,14.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"FCH 2 JU, 2020",2023,,0.4,,,4434000.0,,,,133020.0,,,,,0.485,,14.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"FCH 2 JU, 2020",2023,,0.4,,,8235000.0,,,,247050.0,,,,,0.485,,14.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"FCH 2 JU, 2020",2023,,10.0,,,1900000.0,,,,57000.0,,,,,0.45,,22.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"FCH 2 JU, 2020",2023,,10.0,,,3167000.0,,,,95010.0,,,,,0.45,,22.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Hunter, 2021",2021,,100.0,,,1419417.6,,,,21291.264,,,,,,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"IEA, 2015",2015,,0.4,,,3496794.4000000004,,,,104903.83200000001,,,,,0.3426923076923077,,27.397260273972602
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"IEA, 2015",2015,,0.025,,,11656597.4,,,,349697.922,,,,,0.35961538461538456,,34.24657534246575
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Mongird, 2020",2018,,100.0,,,931492.8,,,,14615.929180327868,,,,,,,
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Mongird, 2020",2018,,100.0,,,1035916.1000000001,,,,14627.26632244468,,,,,,,
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Mongird, 2020",2018,,100.0,,,1139415.3,,,,14624.679137931034,,,,,,,
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Mongird, 2020",2020,,100.0,,,1296512.3,,,,14623.960286195288,,,,,,,
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Mongird, 2020",2020,,100.0,,,1440671.9000000001,,,,14625.002621212121,,,,,,,
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Mongird, 2020",2020,,100.0,,,1584831.5,,,,14625.855440771351,,,,,,,
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"PNNL, 2024",2021,,100.0,,,1341793.2000000002,,,,22810.484400000005,,,,,,,25.06
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"PNNL, 2024",2021,,100.0,,,1097830.8,,,,18663.123600000003,,,,,,,21.63
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"PNNL, 2024",2021,,100.0,,,1219812.0000000002,,,,20736.804000000004,,,,,,,23.21
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.01,,,4674097.800000001,,,,140222.934,,,,,0.32,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.01,,,3091114.5,,,,92733.435,,,,,0.32,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.01,,,2457181.9,,,,73715.457,,,,,0.32,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.01,,,2191965.2,,,,65758.956,,,,,0.32,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.05,,,2352758.6,,,,70582.758,,,,,0.32,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.05,,,1780740.7,,,,53422.221,,,,,0.32,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.05,,,1449912.9000000001,,,,43497.387,,,,,0.32,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.05,,,1294664.0999999999,,,,38839.922999999995,,,,,0.32,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.1,,,1806615.5,,,,54198.465,,,,,0.32799999999999996,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.1,,,1395391.0,,,,41861.729999999996,,,,,0.32799999999999996,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.1,,,1147732.2000000002,,,,34431.96600000001,,,,,0.32799999999999996,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.1,,,1034992.0,,,,31049.76,,,,,0.32799999999999996,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.25,,,1421265.8,,,,42637.974,,,,,0.33,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.25,,,1142187.5999999999,,,,34265.628,,,,,0.33,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.25,,,986014.7000000001,,,,29580.441000000003,,,,,0.33,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.25,,,884363.7,,,,26530.910999999996,,,,,0.33,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.001,,,5238722.899999999,,,,157161.68699999998,,,,,0.31,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.001,,,3286099.6,,,,98582.988,,,,,0.31,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.001,,,2812960.4,,,,84388.81199999999,,,,,0.31,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.01,,,2404508.2,,,,72135.246,,,,,0.32,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.01,,,1095058.5,,,,32851.755,,,,,0.32,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.01,,,774395.8,,,,23231.874,,,,,0.32,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.01,,,680137.6,,,,20404.127999999997,,,,,0.32,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.05,,,1008193.1000000001,,,,30245.793,,,,,0.32,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.05,,,644097.7000000001,,,,19322.931,,,,,0.32,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.05,,,484228.4,,,,14526.852,,,,,0.32,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.05,,,422313.7,,,,12669.411,,,,,0.32,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.005,,,5100107.9,,,,153003.237,,,,,0.32799999999999996,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.005,,,2271437.8000000003,,,,68143.134,,,,,0.32799999999999996,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.005,,,1616250.9,,,,48487.526999999995,,,,,0.32799999999999996,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.005,,,1411100.7,,,,42333.021,,,,,0.32799999999999996,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.005,,,6589757.1,,,,197692.713,,,,,0.31,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.005,,,5101032.0,,,,153030.96,,,,,0.31,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Saggiorato, 2014",2017,,0.005,,,4518849.0,,,,135565.47,,,,,0.31,,17.5
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Yue, 2021",2021,,0.00265,,,11637000.0,,,,349110.0,,,,,0.36,,5.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Yue, 2021",2021,,0.2025,,,5237000.0,,,,157110.0,,,,,0.5,,5.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Yue, 2021",2021,,0.2025,,,8728000.0,,,,261840.0,,,,,0.5,,5.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Yue, 2021",2021,,15.2,,,2327000.0,,,,69810.0,,,,,0.55,,5.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,pemfc,"Yue, 2021",2021,,15.2,,,3491000.0,,,,104730.0,,,,,0.55,,5.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2016b",2016,,0.1,,,2644774.2,,,,79343.22600000001,,,,,0.4,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2016b",2016,,0.1,,,2081997.3,,,,62459.919,,,,,0.4,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2016b",2016,,0.1,,,1819552.9000000001,,,,54586.587,,,,,0.4,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2016b",2016,,0.1,,,1677241.5,,,,50317.244999999995,,,,,0.4,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2016b",2016,,0.25,,,2081073.2000000002,,,,62432.196,,,,,0.4,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2016b",2016,,0.25,,,1695723.5,,,,50871.705,,,,,0.4,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2016b",2016,,0.25,,,1494269.7,,,,44828.091,,,,,0.4,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2016b",2016,,0.25,,,1371364.4000000001,,,,41140.932,,,,,0.4,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017a",2017,,0.1,,,2568073.9,,,,77042.21699999999,,,,,0.4,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017a",2017,,0.1,,,2036716.4,,,,61101.492,,,,,0.4,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017a",2017,,0.1,,,1783513.0000000002,,,,53505.39000000001,,,,,0.4,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017a",2017,,0.1,,,1642125.7,,,,49263.77099999999,,,,,0.4,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017a",2017,,0.25,,,2018234.4000000001,,,,60547.032,,,,,0.4,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017a",2017,,0.25,,,1666152.3,,,,49984.569,,,,,0.4,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017a",2017,,0.25,,,1460078.0,,,,43802.34,,,,,0.4,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017a",2017,,0.25,,,1339020.9,,,,40170.62699999999,,,,,0.4,,22.831050228310502
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017b",2017,,0.001,,,18255595.5,,,,547667.865,,,,,0.4,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017b",2017,,0.001,,,15206065.5,,,,456181.96499999997,,,,,0.4,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017b",2017,,0.005,,,5442949.000000001,,,,163288.47000000003,,,,,0.4,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017b",2017,,0.005,,,5442949.000000001,,,,163288.47000000003,,,,,0.4,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017b",2017,,0.005,,,4513304.4,,,,135399.132,,,,,0.4,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017b",2017,,0.005,,,4513304.4,,,,135399.132,,,,,0.4,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017b",2017,,0.01,,,3634485.3000000003,,,,109034.55900000001,,,,,0.4,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017b",2017,,0.01,,,3634485.3000000003,,,,109034.55900000001,,,,,0.4,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017b",2017,,0.01,,,3126230.3000000003,,,,93786.909,,,,,0.4,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017b",2017,,0.01,,,3126230.3000000003,,,,93786.909,,,,,0.4,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017b",2017,,0.025,,,2703916.6,,,,81117.498,,,,,0.4,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017b",2017,,0.025,,,2703916.6,,,,81117.498,,,,,0.4,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017b",2017,,0.025,,,2361075.5,,,,70832.265,,,,,0.4,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Battelle, 2017b",2017,,0.025,,,2361075.5,,,,70832.265,,,,,0.4,,18.264840182648403
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"IEA, 2015",2015,,0.2,,,3496794.4000000004,,,,104903.83200000001,,,,,0.5076923076923077,,41.0958904109589
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"IEA, 2015",2015,,0.2,,,4662084.5,,,,139862.535,,,,,0.5076923076923077,,41.0958904109589
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Samanta, 2023",2023,,1.0,,,2901674.0,,,,87050.22,,,,,,,
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Whiston, 2019",2017,,0.1,,,3007945.5000000005,,,,90238.365,,,,,,,
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Whiston, 2019",2020,,0.1,,,2728867.3,,,,81866.01899999999,,,,,,,
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Whiston, 2021",2020,,0.25,,,2581011.3000000003,,,,77430.339,,,,,0.4230769230769231,,5.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Whiston, 2021",2020,,0.25,,,1236445.8,,,,37093.374,,,,,0.4230769230769231,,5.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Whiston, 2021",2020,,0.25,,,8603371.000000002,,,,258101.13000000003,,,,,0.4230769230769231,,5.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Whiston, 2021",2020,,0.001,,,11829404.1,,,,354882.12299999996,,,,,0.4230769230769231,,5.0
+techno_economic_data_mictogrids.xlsx,Fuel Cell,sofc,"Whiston, 2021",2020,,0.001,,,9410110.3,,,,282303.309,,,,,0.4230769230769231,,5.0
+technology_data_for_el_and_dh.xlsx,Fuel Cell,pemfc,"Danish Energy Agency, Technology Data for Generation of Electricity and District Heating",2015,,0.05,,,2020408.1642,,,,101020.40821000001,,,,,0.45,,10.0
+technology_data_for_el_and_dh.xlsx,Fuel Cell,pemfc,"Danish Energy Agency, Technology Data for Generation of Electricity and District Heating",2020,,0.1,,,1382384.5334000003,,,,69119.22667,,,,,0.5,,10.0
+technology_data_for_el_and_dh.xlsx,Fuel Cell,pemfc,"Danish Energy Agency, Technology Data for Generation of Electricity and District Heating",2030,,1.0,,,1169709.9898000003,,,,58485.49949000001,,,,,0.5,,10.0
+technology_data_for_el_and_dh.xlsx,Fuel Cell,pemfc,"Danish Energy Agency, Technology Data for Generation of Electricity and District Heating",2050,,2.0,,,850698.1744000001,,,,42534.90872000001,,,,,0.5,,10.0
+technology_datasheet_for_energy_storage.xlsx,Battery,Lithium-ion NMC,"Danish Energy Agency, Technology Data for Energy Storage",2015,9.6,9.6,3.2,0.33333333333333337,,1369659.2000000002,308386.0,444501.19999999995,,,,,,,0.91,15.0
+technology_datasheet_for_energy_storage.xlsx,Battery,Lithium-ion NMC,"Danish Energy Agency, Technology Data for Energy Storage",2020,18.0,18.0,6.0,0.3333333333333333,,1108062.7999999998,287118.0,246708.8,,,,,,,0.91,20.0
+technology_datasheet_for_energy_storage.xlsx,Battery,Lithium-ion NMC,"Danish Energy Agency, Technology Data for Energy Storage",2030,21.0,21.0,7.0,0.3333333333333333,,661434.8,170144.0,151002.8,,,,,,,0.92,25.0
+technology_datasheet_for_energy_storage.xlsx,Battery,Lithium-ion NMC,"Danish Energy Agency, Technology Data for Energy Storage",2040,24.0,24.0,8.0,0.3333333333333333,,418979.6,106339.99999999999,99959.59999999998,,,,,,,0.92,30.0
+technology_datasheet_for_energy_storage.xlsx,Battery,Lithium-ion NMC,"Danish Energy Agency, Technology Data for Energy Storage",2050,24.0,24.0,8.0,0.3333333333333333,,271167.0,63803.999999999985,79754.99999999999,,,,,,,0.92,30.0
+technology_datasheet_for_energy_storage.xlsx,Battery,Sodium-sulphur,"Danish Energy Agency, Technology Data for Energy Storage",2015,35.0,35.0,250.0,7.142857142857143,,489164.0,669941.9999999999,393457.99999999994,,,,,,,0.83,15.0
+technology_datasheet_for_energy_storage.xlsx,Battery,Sodium-sulphur,"Danish Energy Agency, Technology Data for Energy Storage",2020,50.0,50.0,300.0,6.0,,393458.0,435993.99999999994,319019.99999999994,,,,,,,0.83,19.0
+technology_datasheet_for_energy_storage.xlsx,Battery,Sodium-sulphur,"Danish Energy Agency, Technology Data for Energy Storage",2030,50.0,50.0,300.0,6.0,,244582.0,350921.99999999994,180778.0,,,,,,,0.85,24.0
+technology_datasheet_for_energy_storage.xlsx,Battery,Sodium-sulphur,"Danish Energy Agency, Technology Data for Energy Storage",2050,50.0,50.0,300.0,6.0,,212679.99999999997,350921.99999999994,148875.99999999997,,,,,,,0.85,24.0
+technology_datasheet_for_energy_storage.xlsx,Battery,Vanadium Redox-flow,"Danish Energy Agency, Technology Data for Energy Storage",2015,0.5,0.5,2.0,4.0,,797550.0,478529.99999999994,680575.9999999999,,,,,,,0.78,20.0
+technology_datasheet_for_energy_storage.xlsx,Battery,Vanadium Redox-flow,"Danish Energy Agency, Technology Data for Energy Storage",2020,0.5,0.5,2.0,4.0,,638040.0,435993.99999999994,531700.0,,,,,,,0.78,20.0
+technology_datasheet_for_energy_storage.xlsx,Battery,Vanadium Redox-flow,"Danish Energy Agency, Technology Data for Energy Storage",2030,0.5,0.5,2.0,4.0,,372189.99999999994,350921.99999999994,287117.99999999994,,,,,,,0.78,20.0
+technology_datasheet_for_energy_storage.xlsx,Battery,Vanadium Redox-flow,"Danish Energy Agency, Technology Data for Energy Storage",2050,0.5,0.5,2.0,4.0,,350921.99999999994,350921.99999999994,265850.0,,,,,,,0.78,20.0
+technology_datasheet_for_energy_storage.xlsx,Hydrogen Storage,Caverns,"Danish Energy Agency, Technology Data for Energy Storage",2015,180.0,,150000.0,,,3190.2,,,,67.8491736,,36.07540560312,0.99,1.0,0.99,100.0
+technology_datasheet_for_energy_storage.xlsx,Hydrogen Storage,Caverns,"Danish Energy Agency, Technology Data for Energy Storage",2020,175.0,,150000.0,,,3190.2,,,,67.8491736,,36.07540560312,0.99,1.0,0.99,100.0
+technology_datasheet_for_energy_storage.xlsx,Hydrogen Storage,Caverns,"Danish Energy Agency, Technology Data for Energy Storage",2030,170.0,,150000.0,,,2126.7999999999997,,,,45.2327824,,24.050270402079995,0.99,1.0,0.99,100.0
+technology_datasheet_for_energy_storage.xlsx,Hydrogen Storage,Caverns,"Danish Energy Agency, Technology Data for Energy Storage",2040,150.0,,150000.0,,,1595.1,,,,33.9245868,,18.03770280156,0.99,1.0,0.99,100.0
+technology_datasheet_for_energy_storage.xlsx,Hydrogen Storage,Caverns,"Danish Energy Agency, Technology Data for Energy Storage",2050,150.0,,150000.0,,,1276.0799999999997,,,,27.139669439999995,,14.430162241247997,0.99,1.0,0.99,100.0
+technology_datasheet_for_energy_storage.xlsx,Hydrogen Storage,Compressed H2 tanks,"Danish Energy Agency, Technology Data for Energy Storage",2019,0.1,,16.7,,,60613.799999999996,,,,638.04,,0.0,0.8828762720942689,1.0,0.8828762720942689,25.0
+technology_datasheet_for_energy_storage.xlsx,Hydrogen Storage,Compressed H2 tanks,"Danish Energy Agency, Technology Data for Energy Storage",2020,0.095,,16.7,,,60613.799999999996,,,,638.04,,0.0,0.8828762720942689,1.0,0.8828762720942689,25.0
+technology_datasheet_for_energy_storage.xlsx,Hydrogen Storage,Compressed H2 tanks,"Danish Energy Agency, Technology Data for Energy Storage",2030,0.09000000000000001,,16.7,,,47757.293999999994,,,,531.6999999999999,,0.0,0.8896222342147868,1.0,0.8896222342147868,30.0
+technology_datasheet_for_energy_storage.xlsx,Hydrogen Storage,Compressed H2 tanks,"Danish Energy Agency, Technology Data for Energy Storage",2040,0.08000000000000002,,16.7,,,28765.395360000002,,,,531.6999999999999,,0.0,0.8964709081022295,1.0,0.8964709081022295,30.0
+technology_datasheet_for_energy_storage.xlsx,Hydrogen Storage,Compressed H2 tanks,"Danish Energy Agency, Technology Data for Energy Storage",2050,0.08000000000000002,,16.7,,,22331.399999999998,,,,425.35999999999996,,0.0,0.9024247400109469,1.0,0.9024247400109469,30.0
+technology_datasheet_for_energy_storage.xlsx,Hydrogen Storage,LOHC,"Danish Energy Agency, Technology Data for Energy Storage",2015,0.3,0.1,7.0,,,893.256,,,,37.99553721599999,,9.498884303999997,0.72,1.0,0.72,20.0
+technology_datasheet_for_energy_storage.xlsx,Hydrogen Storage,LOHC,"Danish Energy Agency, Technology Data for Energy Storage",2020,7.0,2.0,7.0,,,893.256,,,,37.99553721599999,,9.498884303999997,0.72,1.0,0.72,20.0
+technology_datasheet_for_energy_storage.xlsx,Hydrogen Storage,LOHC,"Danish Energy Agency, Technology Data for Energy Storage",2030,34.0,5.0,7.0,,,531.6999999999999,,,,22.6163912,,5.6540978,0.74,1.0,0.74,20.0
+technology_datasheet_for_energy_storage.xlsx,Hydrogen Storage,LOHC,"Danish Energy Agency, Technology Data for Energy Storage",2040,70.0,10.0,7.0,,,478.53,,,,20.354752079999997,,5.088688019999999,0.75,1.0,0.75,20.0
+technology_datasheet_for_energy_storage.xlsx,Hydrogen Storage,LOHC,"Danish Energy Agency, Technology Data for Energy Storage",2050,300.0,50.0,7.0,,,425.36,,,,18.09311296,,4.52327824,0.75,1.0,0.75,20.0

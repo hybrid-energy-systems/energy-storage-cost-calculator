@@ -1,14 +1,7 @@
-"""Keyable fuel-cell cost/performance surfaces, fitted over (year, discharge power).
-
-The counterpart to `src/technology_surface_keying/battery_surface.py` for fuel cells. Everything that needs a fuel-cell
-parameter does so by *keying* the surface at a point --
+"""Keyable fuel-cell surfaces, fitted over (year, discharge power).
 
     key = FuelCellKey("pemfc", year=2030, discharge_mw=12.4)
     params = surface.key(key)
-
--- whether that point comes from `config.yaml` (`key_from_config`), from a heatmap grid
-(`surface_grid`, one key per pixel), or from an optimisation that re-sizes the fuel cell and
-therefore has to re-key as it goes (`key_iteratively`).
 
 The surface is
     cost:        ln(value) = a + b_year*year + beta_P*ln(P / P_ref)
@@ -16,32 +9,19 @@ The surface is
 with `P` the fuel cell's discharge rating in MW. There is no duration axis -- unlike a battery, a
 fuel cell's size *is* its power rating.
 
-**Why two sources, and why they are fitted jointly.** Neither source can produce this surface
-alone, and the reason is structural rather than a matter of sample size:
-
-- The **Zenodo hydrogen-microgrid database** surveys published systems, so it carries a genuine
-  size axis (PEMFC: 1 kW to 100 MW, and 9 of its 12 publications report more than one size
-  themselves) -- but it stops at 2023 and cannot project forward.
-- **ENS.DK's LT-PEMFC CHP datasheet** runs 2015-2050 and is the forward projection -- but its own
-  reference unit *grows with the year it describes* (0.05 MW in 2015, 0.1 in 2020, 1 in 2030,
-  2 in 2050). Read on its own, its cost decline is part learning and part economies of scale, with
-  no way to tell how much of each.
-
-Fitting year and size in one regression is what separates them: `beta_P` is identified by the
-microgrid database's within-publication size series, and what is left over in ENS.DK's trajectory
-after removing that scale effect is the genuine time trend. Fitting sequentially -- a year trend
-first, a size exponent afterwards -- would bake ENS.DK's confound into the year term instead.
+**Why the two sources are fitted jointly.** Neither can produce this surface alone, for structural
+reasons rather than sample size: the Zenodo microgrid survey carries a genuine size axis (1 kW to
+100 MW, most publications reporting several sizes themselves) but stops at 2023, while ENS.DK's
+LT-PEMFC datasheet runs to 2050 and is the forward projection -- but its own reference unit grows
+with the year it describes (0.05 MW in 2015, 2 MW in 2050), so read alone its cost decline is part
+learning and part economies of scale. Fitting size and year in one regression separates them:
+`beta_P` is identified by the survey's within-publication size series, and what is left of ENS.DK's
+trajectory after removing that scale effect is the genuine time trend.
 
 **Gaps are explicit, never silent.** A technology with too little evidence to identify a slope
 borrows one from its peers and says so; every fit carries `n`, `R^2` and a confidence label.
 `pemfc` is the only technology either source projects past 2023, so every other technology's
-forward trend is borrowed from it and labelled accordingly.
-
-CLI (see `--help`):
-    python -m src.technology_surface_keying.fuel_cell_surface --tech pemfc --year 2030 --capacity 12.4
-    python -m src.technology_surface_keying.fuel_cell_surface --config config.yaml --tech pemfc --max-solar 20.64
-    python -m src.technology_surface_keying.fuel_cell_surface --tech pemfc --year 2030 --capacity 12.4 \
-        --heatmap "Capital Cost" --out capex.png
+forward trend is borrowed from it.
 """
 
 from __future__ import annotations
@@ -51,69 +31,20 @@ from dataclasses import dataclass, replace
 import numpy as np
 import pandas as pd
 
-from src.technology_surface_keying.surface_keying import (  # noqa: F401  (KeyingResult re-exported)
-    KeyingResult, capacity_percentage, iterate_key, key_block,
-)
-from src.technology_surface_keying.surface_sources import DATA_DIR, SourceSpec, load_sources, read_ensdk_sheet, read_microgrid_sheets
+from src.technology_surface_keying.surface_keying import capacity_percentage, key_block
+from src.technology_surface_keying.surface_sources import read_observations
 
-# ----------------------------------------------------------------------------------
-# Sources
-# ----------------------------------------------------------------------------------
-MICROGRID_PATH = f"{DATA_DIR}/techno_economic_data_mictogrids.xlsx"
-ENSDK_ELDH_PATH = f"{DATA_DIR}/technology_data_for_el_and_dh.xlsx"
+COMPONENT = "Fuel Cell"
+TECHS = ["pemfc", "sofc", "mcfc", "pafc", "afc"]
 
-# Only the LT-PEMFC sheet is read from the electricity & district-heating catalogue. Its other
-# fuel-cell sheet, "11 SOFC-CHP", describes a biogas-fired plant -- a different fuel, a different
-# cost structure, and not the hydrogen fuel cell this project models.
-ENSDK_FUEL_CELL_SHEETS = {"12 LT-PEMFC CHP": "pemfc"}
-
-# The Zenodo survey's sheet groups. `other_FC` holds one row per miscellaneous chemistry and names
-# it in its own `technology` column, which `read_microgrid_sheets` picks up when the mapping is
-# None -- this is where mcfc / pafc / afc come from.
-MICROGRID_FUEL_CELL_GROUPS = {"PEMFC": "pemfc", "SOFC": "sofc", "other_FC": None}
-
-SOURCES = (
-    SourceSpec(
-        name="Zenodo hydrogen-microgrid database",
-        path=MICROGRID_PATH, component="Fuel Cell", reader=read_microgrid_sheets,
-        options={"groups": MICROGRID_FUEL_CELL_GROUPS},
-        citation="https://zenodo.org/records/12784516",
-    ),
-    SourceSpec(
-        name="ENS.DK electricity & district heating",
-        path=ENSDK_ELDH_PATH, component="Fuel Cell", reader=read_ensdk_sheet,
-        options={"sheets": ENSDK_FUEL_CELL_SHEETS,
-                 "capacity_label": "Generating capacity for one unit [MW_e]"},
-        citation="https://ens.dk/en/analyses-and-statistics/technology-data-generation-electricity-and-district-heating",
-    ),
-)
-
-# ENS.DK datasheet labels -> this module's canonical variables. Aliases absorb the catalogue's own
-# renaming between editions; `map_variables(strict=True)` in `load_observations` fails loudly if
-# one of these ever stops matching.
-ENSDK_LABELS = {
-    "capex_meur_per_mw": ["Nominal investment (*total) [MEUR/MW_e]"],
-    "discharge_mw": ["Generating capacity for one unit [MW_e]"],
-    "fixed_om_per_mw_annual": ["Fixed O&M (*total) [EUR/MW_e/y]"],
-    "discharge_efficiency": ["Electrical efficiency (net, annual average) []"],
-    "lifetime_years": ["Technical lifetime [years]"],
-}
-
-# ----------------------------------------------------------------------------------
-# Fitting constants
-# ----------------------------------------------------------------------------------
-DEFAULT_CAPACITY_FACTOR = 0.25  # converts a stack life in operating hours to calendar years
-DEFAULT_OPEX_FRACTION = 0.03    # fixed O&M as a share of capex where the survey states none
 COST_FLOOR_FRACTION = 0.20      # costs floor at 20% of the minimum ever observed
 MIN_N_SLOPE = 5                 # fewer points than this identifies no slope
 MIN_SOURCES_CROSS = 3           # a cross-source size effect needs at least this many publications
+DEFAULT_DISCHARGE_MW = 10.0     # the reference system, used when a caller states no size
 
-TECHS = ["pemfc", "sofc", "mcfc", "pafc", "afc"]
-
-# `trend_sign` is the direction a fitted year trend is allowed to take. Costs are expected to fall
-# with time and performance to improve or hold; a fit that runs the other way has no statistical
-# support in evidence this thin and is treated as noise, exactly as `src/technology_surface_keying/battery_surface.py` treats
-# a rising cost trend. The same convention governs the size exponent's expected sign.
+# `trend_sign` is the direction a fitted trend is allowed to take. Costs are expected to fall with
+# time and size, performance to improve or hold; a fit running the other way has no statistical
+# support in evidence this thin and is treated as noise.
 VARIABLE_SPECS = {
     "Capital Cost": {"transform": "log", "column": "capex_per_mw", "bounds": None,
                      "trend_sign": -1, "unit": "EUR/MW"},
@@ -127,135 +58,24 @@ VARIABLE_SPECS = {
 ALL_VARS = list(VARIABLE_SPECS)
 COST_VARS = [v for v, s in VARIABLE_SPECS.items() if s["transform"] == "log"]
 
-# The name `config.yaml` and `src/loader.py` use, where it differs from the source's own.
-TECH_NAME_MAP = {}
-
-DEFAULT_DISCHARGE_MW = 10.0  # this module's reference system, used when a caller states no size
-
 
 # ----------------------------------------------------------------------------------
 # The key
 # ----------------------------------------------------------------------------------
 @dataclass(frozen=True)
 class FuelCellKey:
-    """A single point to evaluate the surface at: which technology, when, how big.
-
-    A fuel cell has no duration axis -- its size is simply its discharge rating, `discharge_mw`,
-    which is also the `fc_power` parameter `src/model.py` reads.
-    """
+    """A point to evaluate the surface at. A fuel cell's size is its discharge rating,
+    `discharge_mw`, which is also the `fc_power` parameter `src/model.py` reads."""
 
     tech_name: str
     year: float
     discharge_mw: float
 
     def at(self, **changes):
-        """A copy of this key with some fields replaced -- e.g. `key.at(discharge_mw=cap)`."""
         return replace(self, **changes)
 
     def label(self):
         return f"{self.tech_name} | {self.year:g} | {self.discharge_mw:.4g} MW"
-
-
-# ----------------------------------------------------------------------------------
-# Loading: sources -> one observation per (technology, source, year, size)
-# ----------------------------------------------------------------------------------
-def load_observations(sources=SOURCES, capacity_factor=DEFAULT_CAPACITY_FACTOR,
-                      opex_fraction=DEFAULT_OPEX_FRACTION, verbose=False):
-    """Every source, reduced to the common observation schema the fits consume.
-
-    One row per (tech_name, source, year, discharge_mw), with columns `capex_per_mw`,
-    `fixed_om_per_mw_annual`, `discharge_efficiency` and `lifetime_years` -- whichever of them
-    that observation states. Both sources are put on these same units here and nowhere else, so a
-    third source only has to be reduced to this schema to join the fit.
-    """
-    frames = []
-    for spec in sources:
-        tidy = spec.load()
-        reduce_fn = _ENSDK_READERS.get(spec.reader, _observations_from_microgrid)
-        obs = reduce_fn(tidy, spec, capacity_factor=capacity_factor, opex_fraction=opex_fraction)
-        obs["source"] = obs["source"].where(obs["source"].astype(bool), spec.name)
-        obs["source_dataset"] = spec.name
-        frames.append(obs)
-        if verbose:
-            print(f"  {spec.name:<42} {len(obs):4d} observations, "
-                  f"{obs['tech_name'].nunique()} technolog{'y' if obs['tech_name'].nunique() == 1 else 'ies'}, "
-                  f"{obs['year'].min():.0f}-{obs['year'].max():.0f}, "
-                  f"{obs['discharge_mw'].min():g}-{obs['discharge_mw'].max():g} MW")
-
-    obs = pd.concat(frames, ignore_index=True)
-    obs = obs[obs["discharge_mw"] > 0].sort_values(["tech_name", "source", "year", "discharge_mw"])
-    if verbose:
-        print(f"  {'total':<42} {len(obs):4d} observations across {obs['tech_name'].nunique()} technologies")
-    return obs.reset_index(drop=True)
-
-
-def _observations_from_microgrid(tidy, spec, capacity_factor, opex_fraction):
-    """The Zenodo survey: one surveyed system per row, costs already in EUR/kW.
-
-    Fixed O&M is published as a share of capex per year; where a row omits it, the same 3% default
-    `database_management.ipynb` uses is applied and the row is flagged `assumed_opex`. Where a row
-    states only a stack life in operating hours, calendar years are derived at a 25% capacity
-    factor and flagged `derived_lifetime` -- both assumptions travel with the data instead of
-    disappearing into it.
-    """
-    wide = (tidy.pivot_table(index=["tech_name", "source", "year", "capacity_mw"],
-                             columns="variable", values="value")
-            .reset_index().rename(columns={"capacity_mw": "discharge_mw"}))
-    wide.columns.name = None
-    for col in ("capex_eur_per_kw", "efficiency", "opex_frac_of_capex", "lifetime_years",
-                "lifetime_hours"):
-        if col not in wide.columns:
-            wide[col] = np.nan
-
-    out = pd.DataFrame({
-        "tech_name": wide["tech_name"], "source": wide["source"], "year": wide["year"].astype(float),
-        "discharge_mw": wide["discharge_mw"].astype(float),
-        "capex_per_mw": wide["capex_eur_per_kw"] * 1000.0,   # EUR/kW -> EUR/MW
-    })
-
-    # Efficiency is published as a fraction by some publications and as a percent by others.
-    eff = wide["efficiency"].astype(float)
-    out["discharge_efficiency"] = np.where(eff > 1.0, eff / 100.0, eff)
-
-    opex = wide["opex_frac_of_capex"].astype(float)
-    opex = np.where(opex > 1.0, opex / 100.0, opex)          # likewise stated either way
-    out["assumed_opex"] = ~np.isfinite(opex) | (opex <= 0)
-    out["fixed_om_per_mw_annual"] = np.where(out["assumed_opex"], opex_fraction, opex) * out["capex_per_mw"]
-
-    life_y, life_h = wide["lifetime_years"].astype(float), wide["lifetime_hours"].astype(float)
-    derived = ~np.isfinite(life_y) & np.isfinite(life_h)
-    out["derived_lifetime"] = derived
-    out["lifetime_years"] = np.where(derived, life_h / 8760.0 / capacity_factor, life_y)
-    return out
-
-
-def _observations_from_ensdk(tidy, spec, capacity_factor, opex_fraction):
-    """An ENS.DK datasheet: one published reference system per year, costs in MEUR/MW."""
-    from src.technology_surface_keying.surface_sources import map_variables
-
-    tidy = map_variables(tidy, ENSDK_LABELS, strict=True)
-    wide = (tidy.dropna(subset=["variable"])
-            .pivot_table(index=["tech_name", "year"], columns="variable", values="value")
-            .reset_index())
-    wide.columns.name = None
-
-    out = pd.DataFrame({
-        "tech_name": wide["tech_name"], "source": spec.name, "year": wide["year"].astype(float),
-        "discharge_mw": wide["discharge_mw"].astype(float),
-        "capex_per_mw": wide["capex_meur_per_mw"].astype(float) * 1e6,   # MEUR/MW -> EUR/MW
-        "fixed_om_per_mw_annual": wide["fixed_om_per_mw_annual"].astype(float),
-        "discharge_efficiency": wide["discharge_efficiency"].astype(float),
-        "lifetime_years": wide["lifetime_years"].astype(float),
-        "assumed_opex": False, "derived_lifetime": False,
-    })
-    # The catalogue writes an unpublished figure as 0 rather than leaving the cell empty; a
-    # zero-cost fuel cell is a gap, not a free one.
-    for col in ("capex_per_mw", "fixed_om_per_mw_annual"):
-        out.loc[out[col] <= 0, col] = np.nan
-    return out
-
-
-_ENSDK_READERS = {read_ensdk_sheet: _observations_from_ensdk}
 
 
 def _r2(y, pred):
@@ -291,13 +111,10 @@ class FuelCellSurface:
     """
 
     def __init__(self, obs, cost_floor_fraction=COST_FLOOR_FRACTION, techs=None):
-        required = {"tech_name", "source", "year", "discharge_mw"}
-        if not required.issubset(obs.columns):
-            raise ValueError(f"`obs` is missing {sorted(required - set(obs.columns))}; it must come "
-                             f"from load_observations()")
         self.obs = obs.reset_index(drop=True)
         self.cost_floor_fraction = cost_floor_fraction
-        self.techs = list(techs) if techs is not None else [t for t in TECHS if t in set(obs["tech_name"])]
+        self.techs = list(techs) if techs is not None else [t for t in TECHS
+                                                            if t in set(obs["technology"])]
 
         # Two passes, in this order and for the reason in the module docstring: the size exponent
         # is identified first (from the publications that vary size themselves), then the year
@@ -306,27 +123,24 @@ class FuelCellSurface:
         self._fit_year_trends()
 
     @classmethod
-    def fit(cls, sources=SOURCES, cost_floor_fraction=COST_FLOOR_FRACTION,
-            capacity_factor=DEFAULT_CAPACITY_FACTOR, opex_fraction=DEFAULT_OPEX_FRACTION,
-            techs=None, verbose=False):
-        """Load, reduce and fit in one call -- the usual entry point."""
-        obs = load_observations(sources, capacity_factor=capacity_factor,
-                                opex_fraction=opex_fraction, verbose=verbose)
-        return cls(obs, cost_floor_fraction=cost_floor_fraction, techs=techs)
+    def fit(cls, cost_floor_fraction=COST_FLOOR_FRACTION, techs=None):
+        """Read the observation table and fit every surface."""
+        return cls(read_observations(COMPONENT), cost_floor_fraction=cost_floor_fraction,
+                   techs=techs)
 
     # -- points ----------------------------------------------------------------------
     def points(self, tech, variable):
-        """The evidence for one (technology, variable): one row per (source, year, size).
+        """The evidence for one (technology, variable): one row per (study, year, size).
 
-        Pooling to one point per (source, year, size) is what stops a publication that happens to
+        Pooling to one point per (study, year, size) is what stops a publication that happens to
         list many near-identical systems from dominating the fit.
         """
         col = VARIABLE_SPECS[variable]["column"]
-        sub = self.obs[(self.obs["tech_name"] == tech) & self.obs[col].notna()
+        sub = self.obs[(self.obs["technology"] == tech) & self.obs[col].notna()
                        & (self.obs[col] > 0 if VARIABLE_SPECS[variable]["transform"] == "log" else True)]
         if sub.empty:
             return sub.assign(value=[]).iloc[0:0]
-        pts = (sub.groupby(["source", "year", "discharge_mw"], as_index=False)[col]
+        pts = (sub.groupby(["study", "year", "discharge_mw"], as_index=False)[col]
                .mean().rename(columns={col: "value"}))
         return pts
 
@@ -344,7 +158,7 @@ class FuelCellSurface:
         """Regress the transformed value on year + ln(size), in whichever of two ways the evidence
         supports -- the same rule `src/technology_surface_keying/battery_surface.py` applies to its power axis:
 
-        - **Own (source fixed effects)**: if at least one publication reports the size axis at 2+
+        - **Own (study fixed effects)**: if at least one publication reports the size axis at 2+
           distinct values, every publication gets its own intercept, so a publication's
           characteristic price level (different scope, different vintage) cannot leak into the
           shared slope. A single-size publication can then set its own intercept but cannot inform
@@ -370,14 +184,14 @@ class FuelCellSurface:
         ln_p = np.log(pts["discharge_mw"].to_numpy(dtype=float))
         years = pts["year"].to_numpy(dtype=float)
 
-        n_sources = pts["source"].nunique()
-        within_source = (pts.groupby("source")["discharge_mw"].nunique() >= 2).any()
+        n_sources = pts["study"].nunique()
+        within_source = (pts.groupby("study")["discharge_mw"].nunique() >= 2).any()
         # A year column is only meaningful where the evidence spans more than one year.
         design = [ln_p] + ([years] if pts["year"].nunique() >= 2 else [])
         use_fixed_effects = within_source and n >= n_sources + len(design) + 1
 
         if use_fixed_effects:
-            base = pd.get_dummies(pts["source"]).to_numpy(dtype=float)
+            base = pd.get_dummies(pts["study"]).to_numpy(dtype=float)
         else:
             if n_sources < MIN_SOURCES_CROSS:
                 return {"n": n, "insufficient": True}
@@ -458,7 +272,7 @@ class FuelCellSurface:
         y = np.log(raw) if spec["transform"] == "log" else raw
         y = y - beta * np.log(pts["discharge_mw"].to_numpy(dtype=float) / p_ref)
         years = pts["year"].to_numpy(dtype=float)
-        n, n_sources = len(pts), pts["source"].nunique()
+        n, n_sources = len(pts), pts["study"].nunique()
 
         record = {"tech_name": tech, "variable": variable, "n": n, "n_sources": n_sources,
                   "beta_P": beta, "beta_P_source": beta_kind, "p_ref": p_ref,
@@ -473,13 +287,13 @@ class FuelCellSurface:
                     "annual_rate_pct": None,
                     "confidence": f"level only ({reason}, no trend of its own)"}
 
-        within_source = (pts.groupby("source")["year"].nunique() >= 2).any()
+        within_source = (pts.groupby("study")["year"].nunique() >= 2).any()
         use_fixed_effects = within_source and n >= n_sources + 2
         if use_fixed_effects:
             # Fixed effects give each publication its own level; the surface then needs a single
             # level, taken as the mean of the residual level across all points, which is the level
             # the pooled evidence actually supports.
-            base = pd.get_dummies(pts["source"]).to_numpy(dtype=float)
+            base = pd.get_dummies(pts["study"]).to_numpy(dtype=float)
             X = np.column_stack([base, years])
             coef, *_ = np.linalg.lstsq(X, y, rcond=None)
             slope = float(coef[-1])
@@ -619,8 +433,7 @@ class FuelCellSurface:
         return FuelCellKey(key, float(year), float(discharge_mw))
 
     def params(self, key, year=None, discharge_mw=None):
-        """Key the surface and return exactly the parameter shape `src/loader.py` produces for
-        `tech_data['Fuel Cell'][tech_name]` -- what `src/model.py` reads directly."""
+        """The parameter shape `src/model.py` reads for `tech_data['Fuel Cell'][tech_name]`."""
         k = self._as_key(key, year, discharge_mw)
         tech = self.resolve_tech(k.tech_name)
         capex_per_mw = self.eval_surface(tech, "Capital Cost", k.year, k.discharge_mw)[0]
@@ -638,7 +451,7 @@ class FuelCellSurface:
         tech = self.resolve_tech(k.tech_name)
         params = self.params(k)
         params.update({
-            "tech_name": TECH_NAME_MAP.get(tech, tech),
+            "tech_name": tech,
             "year": k.year,
             "capex_per_mw": self.eval_surface(tech, "Capital Cost", k.year, k.discharge_mw)[0],
             "extrapolated": self.is_extrapolated(tech, k.year, k.discharge_mw),
@@ -651,9 +464,7 @@ class FuelCellSurface:
         technology. The surface still answers there -- it is a fitted form, not a lookup -- but the
         answer is extrapolation and says so."""
         tech = self.resolve_tech(tech)
-        sub = self.obs[self.obs["tech_name"] == tech]
-        if sub.empty:
-            return True
+        sub = self.obs[self.obs["technology"] == tech]
         return not (sub["year"].min() <= year <= sub["year"].max()
                     and sub["discharge_mw"].min() <= discharge_mw <= sub["discharge_mw"].max())
 
@@ -662,15 +473,6 @@ class FuelCellSurface:
         df = pd.DataFrame([self.key(k) for k in keys]).drop(columns=["key"])
         return df.set_index(["tech_name", "year", "discharge_mw"]).sort_index()
 
-    def tech_data(self, keys, component="Fuel Cell"):
-        """`{'Fuel Cell': {tech_name: params}}` -- the nested shape `src/model.py` expects, so a set
-        of keys can stand in for `load_technology_data_from_db`'s output."""
-        out = {}
-        for k in keys:
-            rec = self.key(k)
-            rec.pop("key", None)
-            out[rec["tech_name"]] = rec
-        return {component: out}
 
 
 # ----------------------------------------------------------------------------------
@@ -678,44 +480,12 @@ class FuelCellSurface:
 # ----------------------------------------------------------------------------------
 def key_from_config(config, tech_name, max_solar_mw=None, scenario_year=None,
                     discharge_mw=None, year=None):
-    """Build a key from `config.yaml`: year and capacity from its `keys: Fuel Cell:` entry --
-    `year`, and either an explicit `discharge_mw` or `capacity_pct * max_solar_mw`.
-
-    Explicit `discharge_mw` / `year` win over the config -- the seam a dynamic caller uses to
-    override the config's capacity with whatever the model actually chose.
-    """
-    keys = key_block(config)
-    per_tech = keys.get(tech_name) or keys.get("Fuel Cell") or {}
-
-    if year is None:
-        year = per_tech.get("year", scenario_year)
-    if year is None:
-        raise ValueError("no year in config['keys']['Fuel Cell'] and no scenario_year given")
-
+    """Build a key from `config.yaml`'s `keys:` block. Explicit `discharge_mw` / `year` win."""
+    per_tech = key_block(config).get(COMPONENT) or {}
+    year = year if year is not None else per_tech.get("year", scenario_year)
     if discharge_mw is None:
-        discharge_mw = per_tech.get("discharge_mw")
-    if discharge_mw is None and max_solar_mw is not None:
-        discharge_mw = float(max_solar_mw) * capacity_percentage(config, "Fuel Cell")[0]
-    if discharge_mw is None:
-        raise ValueError("no fuel-cell capacity available from config (need max_solar_mw, "
-                         "keys['Fuel Cell'].capacity_pct, or keys['Fuel Cell'].discharge_mw)")
+        discharge_mw = float(max_solar_mw) * capacity_percentage(config, COMPONENT)
     return FuelCellKey(tech_name, float(year), float(discharge_mw))
-
-
-def key_iteratively(surface, tech_name, year, solve_fn, initial_discharge_mw,
-                    tol_rel=0.01, max_iter=12, damping=0.0, verbose=True):
-    """Dynamic keying: let the model choose the capacity the surface is keyed at.
-
-    The surface's size exponent (`beta_P < 0`) means the specific cost depends on how big the fuel
-    cell is -- but the optimiser only knows how big it wants one once it has been given a cost. So:
-    key at a guess, solve, re-key at the capacity the solver picked, repeat until it stops moving.
-
-    `solve_fn(params, key) -> chosen_discharge_mw` (or `-> (chosen_discharge_mw, anything)`). See
-    `src/technology_surface_keying/surface_keying.iterate_key` for `damping` / `tol_rel` semantics and the fixed-point caveat.
-    """
-    key = FuelCellKey(tech_name, float(year), float(initial_discharge_mw))
-    return iterate_key(key, surface.key, solve_fn, "discharge_mw", unit="MW",
-                       tol_rel=tol_rel, max_iter=max_iter, damping=damping, verbose=verbose)
 
 
 # ----------------------------------------------------------------------------------
@@ -758,7 +528,7 @@ def surface_grid(surface, display_name, keys=None, techs=None, cap_range=None,
             continue
 
         panel_keys = keys_by_tech.get(tech, [])
-        evidence = surface.obs[surface.obs["tech_name"] == tech]["discharge_mw"]
+        evidence = surface.obs[surface.obs["technology"] == tech]["discharge_mw"]
         if cap_range is None:
             of_interest = list(evidence) + [k.discharge_mw for k in panel_keys]
             panel_cap_range = (min(of_interest) / 2.0, max(of_interest) * 2.0)
@@ -785,7 +555,7 @@ def surface_grid(surface, display_name, keys=None, techs=None, cap_range=None,
             fig.colorbar(hm, ax=ax, label=f"{display_name} ({unit})")
 
         if show_evidence and not evidence.empty:
-            obs_years = surface.obs[surface.obs["tech_name"] == tech]["year"]
+            obs_years = surface.obs[surface.obs["technology"] == tech]["year"]
             ax.add_patch(plt.Rectangle(
                 (obs_years.min(), evidence.min()),
                 obs_years.max() - obs_years.min(), evidence.max() - evidence.min(),
@@ -814,51 +584,3 @@ def surface_grid(surface, display_name, keys=None, techs=None, cap_range=None,
     if show:
         plt.show()
     return fig
-
-
-# ----------------------------------------------------------------------------------
-# Script entry point
-# ----------------------------------------------------------------------------------
-def _main(argv=None):
-    import argparse
-
-    p = argparse.ArgumentParser(description="Key the fuel-cell surfaces at a point.")
-    p.add_argument("--tech", default="pemfc")
-    p.add_argument("--year", type=float, default=None)
-    p.add_argument("--capacity", type=float, default=None, help="discharge_mw [MW]")
-    p.add_argument("--config", default=None, help="key from a config.yaml instead of --year/--capacity")
-    p.add_argument("--max-solar", type=float, default=None, help="max hourly solar [MW], for the config key")
-    p.add_argument("--heatmap", default=None, help="also plot this variable's surface, keyed at the point")
-    p.add_argument("--out", default=None, help="save the heatmap here instead of showing it")
-    args = p.parse_args(argv)
-
-    surface = FuelCellSurface.fit(verbose=True)
-
-    if args.config:
-        import yaml
-        with open(args.config, "r", encoding="utf-8") as f:
-            config = yaml.safe_load(f)
-        key = key_from_config(config, args.tech, max_solar_mw=args.max_solar,
-                              discharge_mw=args.capacity, year=args.year)
-    else:
-        if args.year is None or args.capacity is None:
-            p.error("--year and --capacity are required unless --config is given")
-        key = FuelCellKey(args.tech, args.year, args.capacity)
-
-    print(f"\nkey: {key.label()}")
-    params = surface.key(key)
-    params.pop("key")
-    width = max(len(k) for k in params)
-    for name, value in params.items():
-        print(f"  {name:<{width}}  {value:.6g}" if isinstance(value, float) else f"  {name:<{width}}  {value}")
-
-    if args.heatmap:
-        fig = surface_grid(surface, args.heatmap, keys=[key], show=args.out is None)
-        if args.out:
-            fig.savefig(args.out, dpi=130)
-            print(f"\nheatmap written to {args.out}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(_main())
