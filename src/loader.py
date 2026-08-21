@@ -1,6 +1,34 @@
 import pandas as pd
 from src.cleaner import *
 
+
+def normalize_capacity_parameters(tech_dict, capacity_key='storage_capacity_mwh'):
+    """
+    Computes per-MWh normalised charge/discharge rates and specific CAPEX
+    from raw reference-unit database values, enabling continuous capacity
+    scaling (analogous to the battery C-rate normalisation).
+ 
+    Parameters:
+        tech_dict (dict): {tech_name: {param_name: value}} for one component (e.g. all_tech_data['Battery']).
+        capacity_key (str): key holding the reference-unit energy capacity (MWh) used as the normalisation basis.
+ 
+    Returns:
+        dict: the same tech_dict, with 'gamma_ch', 'gamma_dis', and 'c_cap_normalized' added to each technology's parameter dict.
+    """
+    for tech, params in tech_dict.items():
+        ref_capacity = params.get(capacity_key, 0)
+        if ref_capacity > 0:
+            params['gamma_ch'] = params.get('charge_mw', 0) / ref_capacity
+            params['gamma_dis'] = params.get('discharge_mw', 0) / ref_capacity
+            params['c_cap_normalized'] = params.get('capex_meur', 0) / ref_capacity
+            params['c_fom_normalized'] = params.get('fixed_om_per_mw_annual', 0) * max(params['gamma_ch'], params['gamma_dis'])
+        else:
+            print(f"Warning: '{tech}' has zero or missing '{capacity_key}'; "
+                  f"gamma_ch, gamma_dis, c_cap_normalized set to 0.")
+            params['gamma_ch'] = params['gamma_dis'] = params['c_cap_normalized'] = params['c_fom_normalized'] = 0
+    return tech_dict
+
+
 def load_trim_based_sheet(filepath, sheet, col_end, row_end):
     """
     Loads and cleans an energy storage sheet from the Excel file of the Danish Energy Database, then converts it to a long format DataFrame.
@@ -110,6 +138,45 @@ def load_and_process_scenario_data(scenario_csv_path):
     return e_data, pi_data, scenarios
 
 
+def load_price_data(price_csv_path):
+    """
+    Loads time-varying market prices (day-ahead, upward-balancing,
+    downward-balancing) and flattens them to the same t_flat index
+    used for the renewable scenario data.
+    """
+    try:
+        price_df = pd.read_csv(price_csv_path)
+    except FileNotFoundError:
+        print(f"Error: The file '{price_csv_path}' was not found.")
+        return None, None, None
+
+    seasons = ['Spring', 'Summer', 'Fall', 'Winter']
+    HOURS_PER_DAY = 24
+    CLUSTERS_PER_SEASON = 3
+
+    lambda_d_data = {}
+    lambda_up_data = {}
+    lambda_dw_data = {}
+
+    for season_idx, season in enumerate(seasons):
+        clusters = sorted(price_df.loc[price_df['Season'] == season, 'Cluster'].unique())
+        for cluster_idx, cluster in enumerate(clusters):
+            for price_type, target_dict in [('D', lambda_d_data), ('UP', lambda_up_data), ('DW', lambda_dw_data)]:
+                row = price_df[
+                    (price_df['Season'] == season) &
+                    (price_df['Cluster'] == cluster) &
+                    (price_df['Price_Type'] == price_type)
+                ].iloc[0]
+
+                for h in range(HOURS_PER_DAY):
+                    t_flat = (season_idx * CLUSTERS_PER_SEASON * HOURS_PER_DAY) + \
+                             (cluster_idx * HOURS_PER_DAY) + h
+                    target_dict[t_flat] = row[f'Hour_{h}']
+
+    print("✅ Market price data loaded and processed successfully.")
+    return lambda_d_data, lambda_up_data, lambda_dw_data
+
+
 
 def load_technology_data_from_db(db_path, tech_selections):
     """
@@ -144,6 +211,10 @@ def load_technology_data_from_db(db_path, tech_selections):
     # This will be the main dictionary that holds all our structured data
     all_tech_data = {}
 
+    # Components whose raw database values are per-reference-unit and
+    # therefore require normalisation to a per-MWh basis.
+    COMPONENTS_REQUIRING_NORMALISATION = ('Battery', 'Hydrogen Storage')
+
     # Iterate over each component type (e.g., 'Battery', 'Fuel Cell')
     for component, selections in tech_selections.items():
         all_tech_data[component] = {}
@@ -164,9 +235,20 @@ def load_technology_data_from_db(db_path, tech_selections):
             # Pivot the filtered data to get a dictionary of {variable: value}
             # This is the most crucial step for creating a structured output
             params = tech_df.set_index('variable')['value'].to_dict()
-            
+
+            # Convert CAPEX from million euros (as stored in the database)
+            # to euros, so all cost parameters are consistently in real €
+            # matching the market price parameters (lambda_d, lambda_up, lambda_dw).
+            if 'capex_meur' in params:
+                params['capex_meur'] = params['capex_meur'] * 2e4
+
             # Add this technology's parameters to our main dictionary
             all_tech_data[component][tech_name] = params
+
+        # Normalise Battery and Hydrogen Storage parameters to a per-MWh
+        # basis, so that continuous capacity scaling can be applied.
+        if component in COMPONENTS_REQUIRING_NORMALISATION and all_tech_data[component]:
+            all_tech_data[component] = normalize_capacity_parameters(all_tech_data[component])
 
     print("✅ Technology database loaded and processed successfully.")
     return all_tech_data

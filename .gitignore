@@ -17,3 +17,5 @@ gurobi.log
 
 
 
+.venv_clean/
+.DS_Store
