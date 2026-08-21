@@ -15,7 +15,7 @@ This repository contains a Python-based optimization tool for conducting techno-
 
 ## Features
 * **Dynamic Technology Selection**: Optimizes over a user-defined set of battery, hydrogen storage, electrolyzer, and fuel cell technologies.
-* **Database Driven**: All technology parameters are loaded from an external Excel database, making it easy to add or modify technologies.
+* **Surface Driven**: Every technology parameter comes from a continuous cost/performance surface fitted to published datasheets, evaluated at the year and plant size a run asks for.
 * **Stochastic Market Participation**: Models bidding in day-ahead and balancing markets under uncertainty using scenario data.
 * **Pareto Front Generation**: Uses the epsilon-constraint method to automatically generate a Pareto front of optimal solutions, trading off cost vs. profit.
 * **Modular Codebase**: Separates data loading, model building, and experimental execution for clarity and maintainability.
@@ -27,22 +27,38 @@ The project is organized to separate logic, data, and experiments, with key file
 ```text
 /
 |-- /data/
-|   |-- 50Hertz_2050 (1).csv  # Example scenario data for renewable energy production
-|   |-- energy_storage_components_data_melted_long.csv # Long Database of all technology parameters for the Model
-|   |-- energy_storage_components_data.xlsx # Wide Readable Database of all technology parameters
+|   |-- /technology_datasheets/          # The published catalogues, and the table built from them
+|   |   |-- surface_observations.csv     # <- every surface reads this, and only this
+|   |   |-- GNESTE_Battery_Storage.xlsx
+|   |   |-- technology_datasheet_for_energy_storage.xlsx
+|   |   |-- technology_data_for_el_and_dh.xlsx
+|   |   |-- data_sheets_for_renewable_fuels_14.xlsx
+|   |   |-- techno_economic_data_mictogrids.xlsx
+|   |-- surface_parameter_tables.xlsx    # The surfaces as readable tables (exported)
+|   |-- 50Hertz_2050 (1).csv             # Example scenario data for renewable generation
 |
 |-- /src/
-|   |-- data_loader.py        # Functions to load and process data from the /data folder.
-|   |-- data_cleaner.py       # Functions to clean data from the /data folder.
-|   |-- model.py              # Contains the core build_model function that defines the Pyomo model.
+|   |-- loader.py                        # Scenario data for the model
+|   |-- model.py                         # The core build_model function defining the Pyomo model
+|   |-- /technology_surface_keying/
+|       |-- surface_sources.py           # Datasheets -> surface_observations.csv
+|       |-- battery_surface.py           # (year, storage capacity, duration)
+|       |-- electrolyzer_surface.py      # (year, charge power)
+|       |-- fuel_cell_surface.py         # (year, discharge power)
+|       |-- hydrogen_storage_surface.py  # (year)
+|       |-- surface_keying.py            # Keys all four and assembles tech_data for the model
 |
-|-- config.yaml               # The main configuration file. EDIT THIS to set up your experiment.
-|-- experiment_runner.ipynb   # The main Jupyter Notebook to run experiments and visualize results.
-|-- README.md                 # This documentation file.
-|-- database_management.ipynb # The Jupyter Notebook to convert manually edited database into long format for automatic processing.
-
-|-- /scenario_generation2/    # The forecasting approach to generate the scenario data.
-|-- /archive/                 # Archive of the project including old notebooks and beginning exploration.
+|-- config.yaml                          # The main configuration file. EDIT THIS to set up your experiment.
+|-- experiment_runner.ipynb              # The main notebook: run experiments and visualize results.
+|-- /surface_notebooks/
+|   |-- surface_data_management.ipynb    # Datasheets -> surface_observations.csv -> Excel tables
+|   |-- battery_surface.ipynb            # One notebook per surface: sources, fits, heatmaps
+|   |-- electrolyzer_surface.ipynb
+|   |-- fuel_cell_surface.ipynb
+|   |-- hydrogen_storage_surface.ipynb
+|   |-- surface_testing.ipynb            # Sweeps all four across years and plant sizes
+|-- /scenario_generation2/               # The forecasting approach used to generate scenario data.
+|-- /archive/                            # Old notebooks and early exploration.
 ```
 
 
@@ -136,27 +152,61 @@ This is the central control panel for the tool. It is divided into several secti
     * `market_prices`, the grid capacity limit (`Emax`), and the `discount_rate`.
     * `epsilon_steps`: **Set the number of points** to compute for the Pareto front. A higher number gives a more detailed curve but takes longer to run.
 
-* **`experiment`**: The most important section. Here you define the `technologies_to_optimize` by providing a list of tuples `['tech_name', year, 'scenario']` for each component type (Battery, Fuel Cell, etc.). The model will only consider these technologies in its optimization.
+* **`keys`**: Where every surface is evaluated: the projection `year` (which also selects the scenario file), and one `capacity_pct` per component, as a multiple of the scenario's peak hourly solar.
+
+* **`surfaces`**: How a surface is read, where it has options -- the battery's `duration_hr`, and the LOHC scale correction.
+
+* **`experiment`**: The most important section. Here you list the `technologies_to_optimize` by name for each component type (Battery, Fuel Cell, etc.). The model will only consider these technologies in its optimization; one its surface does not cover raises rather than being silently dropped.
 
 
 ## Database Management
 
-This section details the structure and management of the input data files. The model's flexibility is entirely dependent on the correct formatting of these files.
+Technology parameters are not looked up in a database. Every component is priced by a **keyed
+surface**: a continuous function of year and size, fitted or interpolated from published
+datasheets, evaluated at the one point `config.yaml` asks for.
 
-### Technology Database (`energy_storage_components_data_melted_long.csv`)
+The data path has two steps:
 
-This file is the core of the model's techno-economic data. It uses a "long" or "melted" data format, which is essential for allowing the `data_loader.py` script to flexibly filter and select any combination of technologies, years, and scenarios. A utility notebook, `database_management.ipynb`, is provided to help convert a more human-readable wide-format Excel sheet into this required long format. One can very easily add additional technology scenarios or experiments, e.g. adjusting for different scenarios where a technology might become more feasible due to better capacity and lower price. To do this, simply add another row in the easily readable Excel file `energy_storage_components_data.xlsx`, specifying all values in their respective units, as they are all required for calculation. Afterwards run the second section of `database_management.ipynb` "Pivot Manually Updated Wide Format to Long Format" to obtain the long format data which will be saved in the proper location for further use. The main notebook will automatically use this updated data.
+1. **`surface_notebooks/surface_data_management.ipynb`** reads the published catalogues in
+   `data/technology_datasheets/` and writes
+   `data/technology_datasheets/surface_observations.csv`. All unit conversion, currency and
+   inflation handling and O&M basis correction happens here, in
+   `src/technology_surface_keying/surface_sources.py`.
+2. **The surfaces** read that CSV and nothing else. `src/technology_surface_keying/` never opens a
+   workbook, so re-running the notebook is the only way a change to a datasheet reaches a run.
 
-The required columns are:
+The same notebook exports the other way too: Section 5 writes `data/surface_parameter_tables.xlsx`,
+the fitted surfaces as readable tables -- one sheet per (technology, year) at 2030/2040/2050, one
+row per size step, one column per parameter.
 
-| Column      | Data Type | Description                                                                                             | Example                    |
-| :---------- | :-------- | :------------------------------------------------------------------------------------------------------ | :------------------------- |
-| `component` | string    | The high-level category of the technology. Must match the keys in the `config.yaml` experiment section. | `Battery`                  |
-| `tech_name` | string    | The specific name of the technology.                                                                    | `Lithium-ion`              |
-| `year`      | integer   | The year for which the data is valid (e.g., for cost projections).                                      | `2015`                     |
-| `est`       | string    | The estimation scenario for the data (e.g., 'ctrl' for central, 'high' for high cost).                  | `ctrl`                     |
-| `variable`  | string    | The name of the parameter. **Must exactly match** the names used in `data_loader.py`.                   | `capex_meur`               |
-| `value`     | float     | The numerical value of the parameter.                                                                   | `0.35`                     |
+### The observation table (`surface_observations.csv`)
+
+One row per (source, component, technology, study, year) system, in EUR, MW, MWh, hours and
+fractions.
+
+| Column | Description | Example |
+| :--- | :--- | :--- |
+| `source` | The datasheet the row was read from | `GNESTE_Battery_Storage.xlsx` |
+| `component` | Battery / Electrolyzer / Fuel Cell / Hydrogen Storage | `Battery` |
+| `technology` | The technology, in the naming `config.yaml` uses | `Lithium-ion NMC` |
+| `study` | The publication the row cites -- the fixed effect in every pooled fit | `PNNL, 2020a` |
+| `year` | The year the value describes | `2030` |
+| `charge_mw`, `discharge_mw`, `storage_capacity_mwh`, `duration_hr` | The size axes of the system described | `10.0` |
+| `capex_per_mw`, `capex_per_mwh`, `capex_pcs_per_mw`, `capex_energy_per_mwh` | Investment, on whichever basis the component uses | `1240000.0` |
+| `fixed_om_per_mw_annual`, `fixed_om_per_mwh_annual`, `var_om_per_mwh`, `var_om_per_mwh_annual` | O&M | `33800.0` |
+| `charge_efficiency`, `discharge_efficiency`, `roundtrip_efficiency` | Efficiencies, as fractions | `0.62` |
+| `lifetime_years` | Technical lifetime | `25.0` |
+
+A component fills the columns its surface interpolates and leaves the rest empty: a fuel cell has
+no `storage_capacity_mwh`, an electrolyzer no `discharge_mw`.
+
+**Adding a source** means writing one builder in `surface_sources.py` and re-running the notebook.
+Nothing downstream changes.
+
+**Where each surface is keyed** is set in `config.yaml` under `keys:` -- one projection year for
+all four components, and a capacity per component expressed as a multiple of the scenario's peak
+solar. `surface_notebooks/` documents and plots each surface; `surface_notebooks/surface_testing.ipynb`
+sweeps all four across years and plant sizes.
 
 ### Scenario Data (`50Hertz_2050 (1).csv`)
 
