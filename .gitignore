@@ -19,3 +19,4 @@ gurobi.log
 
 .venv_clean/
 .DS_Store
+pareto_front_results.xlsx
