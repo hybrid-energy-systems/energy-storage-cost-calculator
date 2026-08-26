@@ -1,5 +1,3 @@
-from xml.parsers.expat import model
-
 from pyomo.environ import *
 
 def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, lambda_up_data, lambda_dw_data):
@@ -153,6 +151,7 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
 
     # -- Battery Operation Variables --
     M_batt = config['model_params']['general']['battery_capacity_max']
+    M_batt_min = config['model_params']['general']['battery_capacity_min']
     model.E_batt_bar = Var(bounds=(0, M_batt), doc="Continuous battery energy capacity [MWh]")
 
     model.SOC = Var(model.t, model.w, bounds=(0, M_batt), doc="Battery State of Charge [MWh]")
@@ -161,8 +160,11 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
 
     # -- Hydrogen / Electrolyser / Fuel Cell Operation Variables --
     M_H2 = config['model_params']['general']['hydrogen_capacity_max']
+    M_H2_min = config['model_params']['general']['hydrogen_capacity_min']
     M_el = config['model_params']['general']['electrolyzer_capacity_max']
+    M_el_min = config['model_params']['general']['electrolyzer_capacity_min']
     M_fc = config['model_params']['general']['fuel_cell_capacity_max']
+    M_fc_min = config['model_params']['general']['fuel_cell_capacity_min']
 
     model.H_bar = Var(bounds=(0, M_H2), doc="Continuous hydrogen storage capacity [MWh]")
     model.P_el_bar = Var(bounds=(0, M_el), doc="Continuous electrolyser capacity [MW]")
@@ -269,6 +271,10 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
         return m.z_cap_battery[b] >= m.E_batt_bar - M_batt * (1 - m.select_battery[b])
     model.z_cap_battery_lb = Constraint(model.battery_options, rule=z_cap_battery_lb_rule)
 
+    def z_cap_battery_min_rule(m, b):
+        return m.z_cap_battery[b] >= M_batt_min * m.select_battery[b]
+    model.z_cap_battery_min = Constraint(model.battery_options, rule=z_cap_battery_min_rule)
+
     def z_cap_h2_ub_rule(m, h):
         return m.z_cap_h2[h] <= M_H2 * m.select_hydrogen[h]
     model.z_cap_h2_ub = Constraint(model.hydrogen_options, rule=z_cap_h2_ub_rule)
@@ -280,6 +286,10 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
     def z_cap_h2_lb_rule(m, h):
         return m.z_cap_h2[h] >= m.H_bar - M_H2 * (1 - m.select_hydrogen[h])
     model.z_cap_h2_lb = Constraint(model.hydrogen_options, rule=z_cap_h2_lb_rule)
+
+    def z_cap_h2_min_rule(m, h):
+        return m.z_cap_h2[h] >= M_H2_min * m.select_hydrogen[h]
+    model.z_cap_h2_min = Constraint(model.hydrogen_options, rule=z_cap_h2_min_rule)
 
     def z_cap_el_ub_rule(m, e):
         return m.z_cap_el[e] <= M_el * m.select_electrolyzer[e]
@@ -293,6 +303,10 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
         return m.z_cap_el[e] >= m.P_el_bar - M_el * (1 - m.select_electrolyzer[e])
     model.z_cap_el_lb = Constraint(model.electrolyzer_options, rule=z_cap_el_lb_rule)
 
+    def z_cap_el_min_rule(m, e):
+        return m.z_cap_el[e] >= M_el_min * m.select_electrolyzer[e]
+    model.z_cap_el_min = Constraint(model.electrolyzer_options, rule=z_cap_el_min_rule)
+
     def z_cap_fc_ub_rule(m, fc):
         return m.z_cap_fc[fc] <= M_fc * m.select_fuel_cell[fc]
     model.z_cap_fc_ub = Constraint(model.fuel_cell_options, rule=z_cap_fc_ub_rule)
@@ -304,6 +318,10 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
     def z_cap_fc_lb_rule(m, fc):
         return m.z_cap_fc[fc] >= m.P_fc_bar - M_fc * (1 - m.select_fuel_cell[fc])
     model.z_cap_fc_lb = Constraint(model.fuel_cell_options, rule=z_cap_fc_lb_rule)
+
+    def z_cap_fc_min_rule(m, fc):
+        return m.z_cap_fc[fc] >= M_fc_min * m.select_fuel_cell[fc]
+    model.z_cap_fc_min = Constraint(model.fuel_cell_options, rule=z_cap_fc_min_rule)
 
     # -- Technology Selection Constraints (At most one of each type) --
     def one_battery_rule(model):
@@ -431,6 +449,29 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
                + sum(m.z_fc_out[fc, t, w] for fc in m.fuel_cell_options)
         )
     model.energy_balance = Constraint(model.t, model.w, rule=regulation_rule)
+
+    # -- Grid Interconnection Capacity Constraint --
+    # Limits the actual physical power flow at the point of common coupling
+    # (day-ahead schedule + real-time balancing corrections) to a multiple
+    # of the PV plant's nominal capacity (model.Emax), in both directions
+    # (import/export).
+    M_grid = 1.5 * model.Emax
+
+    def grid_interconnection_upper_rule(m, t, w):
+        return m.eD[t] + m.eUP[t, w] + m.eDW[t, w] <= M_grid
+    model.grid_interconnection_upper = Constraint(model.t, model.w, rule=grid_interconnection_upper_rule)
+
+    def grid_interconnection_lower_rule(m, t, w):
+        return m.eD[t] + m.eUP[t, w] + m.eDW[t, w] >= -M_grid
+    model.grid_interconnection_lower = Constraint(model.t, model.w, rule=grid_interconnection_lower_rule)
+
+    def eD_bound_upper_rule(m, t):
+        return m.eD[t] <= M_grid
+    model.eD_bound_upper = Constraint(model.t, rule=eD_bound_upper_rule)
+
+    def eD_bound_lower_rule(m, t):
+        return m.eD[t] >= -M_grid
+    model.eD_bound_lower = Constraint(model.t, rule=eD_bound_lower_rule)
 
     # Battery Storage Constraints
     def soc_dynamics_rule(m, t, w):

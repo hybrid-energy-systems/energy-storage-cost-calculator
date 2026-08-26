@@ -8,7 +8,7 @@ paths:
   solver_executable: "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/ampl_module_gurobi/bin/gurobi" # for example "C:/Users/<change_to_your_user_name>/ampl/gurobi.exe" or find it with the command in the README
 
   # these paths are predefined, only change if you use other files for scenario or tech database in the same format
-  scenario_data: "data/TenneT_2030.csv"
+  scenario_data: "data/50Hertz_2050 (1).csv"
   tech_database: "data/energy_storage_components_data_melted_long.csv"
   price_data: "data/market_prices.csv"
 
@@ -23,10 +23,14 @@ model_params:
     producer_capacity: 80   # keep only if still used for renewable rescaling; no longer bounds eD/eUP/eDW
     discount_rate: 0.07     # Annual discount rate (r)
     epsilon_steps: 25       # number of Pareto points swept between 0 and epsilon_max
-    battery_capacity_max: 350      # M^batt, upper bound on continuous battery capacity [MWh]
-    hydrogen_capacity_max: 5000    # M^H2, upper bound on continuous hydrogen storage capacity [MWh]
-    electrolyzer_capacity_max: 200 # M^el, upper bound on continuous electrolyser capacity [MW]
-    fuel_cell_capacity_max: 200    # M^fc, upper bound on continuous fuel-cell capacity [MW]
+    battery_capacity_min: 32
+    battery_capacity_max: 1000
+    hydrogen_capacity_min: 100
+    hydrogen_capacity_max: 20000
+    electrolyzer_capacity_min: 24
+    electrolyzer_capacity_max: 100
+    fuel_cell_capacity_min: 16
+    fuel_cell_capacity_max: 100
     augmentation_weight: 0.000001  # delta, weight on the augmented epsilon-constraint slack term
     kinetic_limited_h2_techs: ['LOHC']  # H^kin: hydrogen storage techs with an independent charge/discharge rate limit
 
@@ -38,16 +42,19 @@ model_params:
 experiment:
   technologies_to_optimize:
     Battery:
-      - ['Lithium-ion', 2030, 'ctrl']
-      - ['Vanadium RFB', 2030, 'ctrl']
-      - ['Na-S', 2030, 'ctrl']
-      - ['Na-NiCl2', 2030, 'ctrl']
+      - ['Lithium-ion LFP', 2050, 'ctrl']
+      - ['Lithium-ion NMC', 2050, 'ctrl']
+      - ['Lead-acid', 2050, 'ctrl']
+      - ['Vanadium RFB', 2050, 'ctrl']
+      - ['Na-S', 2050, 'ctrl']
     Hydrogen Storage:
       - ['LOHC', 2030, 'ctrl']
       - ['Compressed H2 tanks', 2030, 'ctrl']
+      - ['Caverns', 2030, 'ctrl']
     Fuel Cell:
-      - ['sofc', 2022, 'ctrl']
-      - ['pemfc', 2022, 'ctrl']
+      - ['pemfc', 2050, 'ctrl']
+      - ['mcfc', 2050, 'ctrl']
     Electrolyzer:
-      - ['ael', 2022, 'ctrl']
-      - ['pem', 2022, 'ctrl']
+      - ['aec', 2050, 'ctrl']
+      - ['pemec', 2050, 'ctrl']
+      - ['soec', 2050, 'ctrl']

@@ -9,14 +9,30 @@ tech_data = load_technology_data_from_db(
     config['experiment']['technologies_to_optimize']
 )
 
-print("=== Battery: Lithium-ion ===")
-print(tech_data['Battery']['Lithium-ion'])
+print("\n=== Checking all 12 technologies loaded ===\n")
 
-print("\n=== Hydrogen Storage: LOHC ===")
-print(tech_data['Hydrogen Storage']['LOHC'])
+expected = {
+    'Battery': ['Lithium-ion LFP', 'Lithium-ion NMC', 'Lead-acid', 'Vanadium RFB', 'Na-S'],
+    'Hydrogen Storage': ['LOHC', 'Compressed H2 tanks', 'Caverns'],
+    'Fuel Cell': ['pemfc', 'mcfc'],
+    'Electrolyzer': ['aec', 'pemec', 'soec'],
+}
 
-print("\n=== Electrolyzer: ael ===")
-print(tech_data['Electrolyzer']['ael'])
+all_ok = True
+for component, tech_list in expected.items():
+    print(f"--- {component} ---")
+    for tech in tech_list:
+        if tech not in tech_data.get(component, {}):
+            print(f"  ❌ MISSING: {tech}")
+            all_ok = False
+            continue
+        params = tech_data[component][tech]
+        has_gamma = 'gamma_ch' in params and 'gamma_dis' in params
+        has_capex_norm = 'c_cap_normalized' in params
+        capex = params.get('capex_meur', params.get('c_cap_normalized', '?'))
+        print(f"  ✅ {tech}: capex_meur={capex}, "
+              f"gamma_ch={params.get('gamma_ch', 'N/A (not normalized)')}, "
+              f"gamma_dis={params.get('gamma_dis', 'N/A (not normalized)')}, "
+              f"lifetime={params.get('lifetime_years', '?')}")
 
-print("\n=== Hydrogen Storage: Compressed H2 tanks ===")
-print(tech_data['Hydrogen Storage']['Compressed H2 tanks'])
+print("\n" + ("✅ All 13 technologies loaded successfully." if all_ok else "❌ Some technologies are MISSING -- check names/years in config.yaml against the CSV."))

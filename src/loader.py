@@ -240,7 +240,7 @@ def load_technology_data_from_db(db_path, tech_selections):
             # to euros, so all cost parameters are consistently in real €
             # matching the market price parameters (lambda_d, lambda_up, lambda_dw).
             if 'capex_meur' in params:
-                params['capex_meur'] = params['capex_meur'] * 2e4
+                params['capex_meur'] = params['capex_meur'] * 1e6
 
             # Add this technology's parameters to our main dictionary
             all_tech_data[component][tech_name] = params

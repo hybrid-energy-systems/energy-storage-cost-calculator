@@ -1,4 +1,4 @@
-from src.loader import load_technology_data_from_db, load_and_process_scenario_data
+from src.loader import load_technology_data_from_db, load_and_process_scenario_data, load_price_data
 from src.model import build_model
 from pyomo.environ import SolverFactory, value, TerminationCondition
 import yaml
@@ -12,10 +12,11 @@ tech_data = load_technology_data_from_db(
     config['experiment']['technologies_to_optimize']
 )
 e_data, pi_data, scenarios = load_and_process_scenario_data(config['paths']['scenario_data'])
+lambda_d_data, lambda_up_data, lambda_dw_data = load_price_data(config['paths']['price_data'])
 
 # --- 2. Build the model ---
 print("\n--- Building model ---")
-model = build_model(e_data, pi_data, scenarios, tech_data, config)
+model = build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, lambda_up_data, lambda_dw_data)
 
 # --- 3. Solve with an effectively unconstrained CAPEX bound ---
 # (epsilon_capex defaults to 1e9 inside build_model, which is already
@@ -24,7 +25,7 @@ model = build_model(e_data, pi_data, scenarios, tech_data, config)
 print("\n--- Solving (unconstrained CAPEX) ---")
 solver = SolverFactory('gurobi_direct')
 solver.options['TimeLimit'] = 300
-solver.options['MIPGap'] = 0.0
+solver.options['MIPGap'] = 0.001
 result = solver.solve(model, tee=True)
 
 # --- 4. Report results ---
@@ -75,5 +76,12 @@ if result.solver.termination_condition in (TerminationCondition.optimal, Termina
         print(f"\n✅ Battery capacity ({actual_batt_cap:,.2f} MWh) is NOT pinned "
               f"to the upper bound ({M_batt} MWh) — looks like a genuine "
               f"interior economic optimum.")
+
+    # Sanity check: is battery capacity pinned to its LOWER bound?
+    M_batt_min = config['model_params']['general']['battery_capacity_min']
+    if actual_batt_cap > 0 and abs(actual_batt_cap - M_batt_min) < 1e-3:
+        print(f"ℹ️  Note: battery capacity is pinned exactly to its LOWER "
+              f"bound ({M_batt_min} MWh) — could be a genuine corner "
+              f"solution (minimum viable size), worth double-checking.")
 else:
     print("\n❌ Solve did not reach optimal/feasible. Check the log above for details.")
