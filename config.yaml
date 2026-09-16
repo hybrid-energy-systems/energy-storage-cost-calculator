@@ -4,11 +4,33 @@
 paths:
   # Only needed if Pyomo cannot find your solver automatically. Leave blank when
   # the solver was installed via amplpy.modules.
-  solver_executable: "C:/Arbeit/GitBranchRepo/energy-storage-cost-calculator/.venv/Lib/site-packages/ampl_module_gurobi/bin/gurobi.exe"
+  solver_executable: ""
 
   # `{year}` is filled in from keys.year below, so the generation profile and the
   # technology costs always describe the same year.
   scenario_data: "scenario_generation2/TenneT_{year}.csv"
+
+
+# ----------------------------------------------------
+# SCENARIO GENERATION
+# Read by scenario_generation_rework/Germany/notebooks/01_generate_datasets.ipynb,
+# which turns the Fraunhofer T45 vintages into the scenario datasets.
+# ----------------------------------------------------
+scenario_generation:
+  # TSO control areas to build scenarios for. The names must match the SMARD
+  # inputs the notebook registers: "TenneT" and "50Hertz".
+  # With plant_capacity_mw set, only the first area is used -- it is the one the
+  # plant stands in.
+  tso_areas:
+    - TenneT
+    - 50Hertz
+
+  # Nameplate capacity of the single PV plant the Fraunhofer profile is scaled
+  # onto [MW]. Its annual energy is this capacity x the area's mean full-load
+  # hours, and it is written to the datasets' `Plant_MW` column.
+  # Leave empty (~) to scale to the whole TSO control area instead: `Plant_MW`
+  # stays empty and every area listed above gets its own rows.
+  plant_capacity_mw: 71.5
 
 
 # ----------------------------------------------------
