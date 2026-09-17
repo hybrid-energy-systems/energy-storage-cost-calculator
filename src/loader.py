@@ -178,6 +178,57 @@ def load_price_data(price_csv_path):
 
 
 
+def load_day_to_cluster_mapping(mapping_csv_path):
+    """
+    Loads the real-calendar-day -> representative-day mapping produced by
+    scenario_generation.ipynb, and converts it into the representative-day
+    index k (0-11) convention used throughout the rest of the model
+    (k = season_idx*3 + cluster_idx, matching t_flat = k*24 + hour in
+    load_and_process_scenario_data / load_price_data).
+
+    Parameters:
+        mapping_csv_path (str): path to day_to_cluster_mapping.csv
+            (columns: Date, Season, Cluster).
+
+    Returns:
+        tuple:
+            - sequence (list[int]): length-M list, sequence[m] = k for the
+              m-th real calendar day (in ascending date order).
+            - recurrence_count (dict[int, int]): {k: number of real days
+              mapping to representative day k}.
+    """
+    try:
+        mapping_df = pd.read_csv(mapping_csv_path)
+    except FileNotFoundError:
+        print(f"Error: The file '{mapping_csv_path}' was not found.")
+        return None, None
+
+    mapping_df = mapping_df.sort_values('Date').reset_index(drop=True)
+
+    seasons = ['Spring', 'Summer', 'Fall', 'Winter']
+    CLUSTERS_PER_SEASON = 3
+
+    clusters_by_season = {
+        s: sorted(mapping_df.loc[mapping_df['Season'] == s, 'Cluster'].unique())
+        for s in seasons
+    }
+
+    def to_k(season, cluster):
+        season_idx = seasons.index(season)
+        cluster_idx = clusters_by_season[season].index(cluster)
+        return season_idx * CLUSTERS_PER_SEASON + cluster_idx
+
+    sequence = [to_k(row['Season'], row['Cluster']) for _, row in mapping_df.iterrows()]
+
+    recurrence_count = {}
+    for k in sequence:
+        recurrence_count[k] = recurrence_count.get(k, 0) + 1
+
+    print(f"✅ Day-to-cluster mapping loaded: {len(sequence)} real days -> "
+          f"{len(recurrence_count)} representative days.")
+    return sequence, recurrence_count
+
+
 def load_technology_data_from_db(db_path, tech_selections):
     """
     Loads and processes technology data from a structured database.

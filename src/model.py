@@ -1,6 +1,6 @@
 from pyomo.environ import *
 
-def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, lambda_up_data, lambda_dw_data):
+def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, lambda_up_data, lambda_dw_data, h2_day_sequence):
     """
     Builds the core Pyomo ConcreteModel for the energy system optimization.
 
@@ -37,6 +37,10 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
     model.fuel_cell_options = Set(initialize=tech_data.get('Fuel Cell', {}).keys())
     model.electrolyzer_options = Set(initialize=tech_data.get('Electrolyzer', {}).keys())
 
+    # -- Real-calendar-day sets for H2 inter-period linking --
+    model.real_days = RangeSet(0, len(h2_day_sequence) - 1, doc="Real calendar days (366)")
+    model.hours_in_day = RangeSet(0, 23, doc="Hour-of-day index (0-23)")
+
     # ==============================================================================
     # --- 3. PARAMETERS ---
     # ==============================================================================
@@ -46,6 +50,9 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
     model.lambdaUP = Param(model.t, initialize=lambda_up_data)
     model.lambdaDW = Param(model.t, initialize=lambda_dw_data)
     model.Emax = Param(initialize=config['model_params']['general']['producer_capacity'])
+
+    # -- Day-to-representative-day mapping for H2 inter-period linking --
+    model.day_to_repday = Param(model.real_days, initialize={m: h2_day_sequence[m] for m in range(len(h2_day_sequence))})
 
     # -- Scenario Parameters --
     model.e = Param(model.t, model.w, initialize=e_data, doc="Energy from RES [MW]")
@@ -170,9 +177,14 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
     model.P_el_bar = Var(bounds=(0, M_el), doc="Continuous electrolyser capacity [MW]")
     model.P_fc_bar = Var(bounds=(0, M_fc), doc="Continuous fuel-cell capacity [MW]")
 
-    model.Hstored = Var(model.t, model.w, bounds=(0, M_H2), doc="H₂ Stored [MWh]")
-    model.Hproduced = Var(model.t, model.w, domain=NonNegativeReals, doc="H₂ Produced by Electrolyzer [MW]")
-    model.Hused = Var(model.t, model.w, domain=NonNegativeReals, doc="H₂ Used by Fuel Cell [MW]")
+    # H_inter: inter-period baseline at the START of each real calendar day
+    model.H_inter = Var(model.real_days, model.w, domain=Reals, doc="H2 inter-period baseline [MWh]")
+
+    # Hstored is now the INTRA-day net accumulation only (relative to that
+    # representative day's own start, reset every 24h) -- can be negative.
+    model.Hstored = Var(model.t, model.w, domain=Reals, doc="H2 intra-day net accumulation [MWh]")
+    model.Hproduced = Var(model.t, model.w, domain=NonNegativeReals, doc="H2 Produced by Electrolyzer [MW]")
+    model.Hused = Var(model.t, model.w, domain=NonNegativeReals, doc="H2 Used by Fuel Cell [MW]")
 
     # -- Auxiliary Variables for Linearization --
     # These variables help reformulate products of binary and continuous variables.
@@ -473,20 +485,24 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
         return m.eD[t] >= -M_grid
     model.eD_bound_lower = Constraint(model.t, rule=eD_bound_lower_rule)
 
-    # Battery Storage Constraints
+     # Battery Storage Constraints — each 24h representative day is closed
+    # independently (no artificial inter-day continuity across the 12
+    # representative days, since they are not chronologically adjacent).
     def soc_dynamics_rule(m, t, w):
         charge_term = sum(m.battery_charge_efficiency[b] * m.z_charge[b, t, w] for b in m.battery_options)
         discharge_term = sum((1 / m.battery_discharge_efficiency[b]) * m.z_discharge[b, t, w] for b in m.battery_options)
 
-        if t == m.t.first():
+        if t % 24 == 0:
             return m.SOC[t, w] == m.SOC_initial + charge_term - discharge_term
         else:
             return m.SOC[t, w] == m.SOC[t - 1, w] + charge_term - discharge_term
     model.soc_dynamics = Constraint(model.t, model.w, rule=soc_dynamics_rule)
 
-    def soc_periodicity_rule(m, w):
-        return m.SOC[m.t.last(), w] == m.SOC_initial
-    model.soc_periodicity = Constraint(model.w, rule=soc_periodicity_rule)
+    def soc_periodicity_rule(m, t, w):
+        if t % 24 == 23:
+            return m.SOC[t, w] == m.SOC_initial
+        return Constraint.Skip
+    model.soc_periodicity = Constraint(model.t, model.w, rule=soc_periodicity_rule)
 
     def soc_lower_bound_rule(m, t, w):
         return m.SOC[t, w] >= m.SOC_min
@@ -504,28 +520,59 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
         return m.z_discharge[b, t, w] <= m.battery_gamma_dis[b] * m.z_cap_battery[b]
     model.crate_discharge = Constraint(model.battery_options, model.t, model.w, rule=crate_discharge_rule)
 
-    # Hydrogen Storage Constraints
+    # Hydrogen Storage Constraints — two-layer inter/intra formulation
+    # (Kotzur et al. 2018), so that H2 storage can genuinely accumulate
+    # across the real 366-day year, not just within the 12 representative
+    # days flattened into a single 288h block.
+
+    # -- Intra-day layer: net accumulation within each representative day,
+    #    resets to 0 at the start of every 24h block (same as battery). --
     def hydrogen_dynamics_rule(m, t, w):
         produced_term = sum(m.h2_charge_efficiency[h] * m.z_produced[h, t, w] for h in m.hydrogen_options)
         used_term = sum((1 / m.h2_discharge_efficiency[h]) * m.z_used[h, t, w] for h in m.hydrogen_options)
-      
-        if t == m.t.first():
-            return m.Hstored[t, w] == m.Hstored_initial + produced_term - used_term
+
+        if t % 24 == 0:
+            return m.Hstored[t, w] == produced_term - used_term
         else:
             return m.Hstored[t, w] == m.Hstored[t - 1, w] + produced_term - used_term
     model.hydrogen_dynamics = Constraint(model.t, model.w, rule=hydrogen_dynamics_rule)
 
+    # -- Inter-day layer: baseline carried across the real calendar year,
+    #    weighted by how many times each representative day actually
+    #    recurs (via h2_day_sequence). Day 0 starts from the fixed
+    #    Hstored_initial (same convention as the battery's SOC_initial). --
+    def h2_inter_rule(m, day, w):
+        if day == 0:
+            return m.H_inter[day, w] == m.Hstored_initial
+        else:
+            prev_k = m.day_to_repday[day - 1]
+            prev_end = m.Hstored[prev_k * 24 + 23, w]
+            return m.H_inter[day, w] == m.H_inter[day - 1, w] + prev_end
+    model.h2_inter = Constraint(model.real_days, model.w, rule=h2_inter_rule)
+
+    # -- Annual periodicity: the level at the END of the last real day
+    #    must return to the same fixed starting point. --
     def h2_periodicity_rule(m, w):
-        return m.Hstored[m.t.last(), w] == m.Hstored_initial
+        last_day = m.real_days.last()
+        last_k = m.day_to_repday[last_day]
+        last_end = m.Hstored[last_k * 24 + 23, w]
+        return m.H_inter[last_day, w] + last_end == m.Hstored_initial
     model.h2_periodicity = Constraint(model.w, rule=h2_periodicity_rule)
 
-    def hydrogen_lower_bound_rule(m, t, w):
-        return m.Hstored[t, w] >= m.Hstored_min
-    model.hydrogen_lower_bound = Constraint(model.t, model.w, rule=hydrogen_lower_bound_rule)
+    # -- Capacity bounds: checked for EVERY real day and hour (not just
+    #    the 12 representative days), since inter-period accumulation can
+    #    push the true level outside the representative day's own range. --
+    def hydrogen_lower_bound_rule(m, day, g, w):
+        k = m.day_to_repday[day]
+        t = k * 24 + g
+        return m.H_inter[day, w] + m.Hstored[t, w] >= m.Hstored_min
+    model.hydrogen_lower_bound = Constraint(model.real_days, model.hours_in_day, model.w, rule=hydrogen_lower_bound_rule)
 
-    def hydrogen_upper_bound_rule(m, t, w):
-        return m.Hstored[t, w] <= m.Hstored_max
-    model.hydrogen_upper_bound = Constraint(model.t, model.w, rule=hydrogen_upper_bound_rule)
+    def hydrogen_upper_bound_rule(m, day, g, w):
+        k = m.day_to_repday[day]
+        t = k * 24 + g
+        return m.H_inter[day, w] + m.Hstored[t, w] <= m.Hstored_max
+    model.hydrogen_upper_bound = Constraint(model.real_days, model.hours_in_day, model.w, rule=hydrogen_upper_bound_rule)
 
     # Mutual Exclusivity Constraints
     def bat_charge_only_when_ch_rule(m, b, t, w):
