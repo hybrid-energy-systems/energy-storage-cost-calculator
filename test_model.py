@@ -16,7 +16,13 @@ lambda_d_data, lambda_up_data, lambda_dw_data = load_price_data(config['paths'][
 
 # --- 2. Build the model ---
 print("\n--- Building model ---")
-model = build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, lambda_up_data, lambda_dw_data)
+from src.loader import load_day_to_cluster_mapping
+h2_day_sequence, _ = load_day_to_cluster_mapping('data/day_to_cluster_mapping.csv')
+
+model = build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, lambda_up_data, lambda_dw_data, h2_day_sequence)
+
+# --- Check 1: structural verification of per-day periodicity ---
+print("Number of soc_periodicity constraint instances:", len(model.soc_periodicity))
 
 # --- 3. Solve with an effectively unconstrained CAPEX bound ---
 # (epsilon_capex defaults to 1e9 inside build_model, which is already
@@ -47,6 +53,73 @@ if result.solver.termination_condition in (TerminationCondition.optimal, Termina
     actual_fc_cap = sum(value(model.z_cap_fc[fc]) for fc in model.fuel_cell_options)
 
     print(f"\nActual battery capacity: {actual_batt_cap:,.2f} MWh")
+    
+    # --- Check 2: verify each representative day closes independently ---
+    print("\n--- Verifying per-day battery closure ---")
+    soc_initial_val = value(model.SOC_initial)
+    max_deviation = 0
+    for w in model.w:
+        for day in range(12):
+            end_of_day_t = day * 24 + 23
+            soc_end = value(model.SOC[end_of_day_t, w])
+            deviation = abs(soc_end - soc_initial_val)
+            max_deviation = max(max_deviation, deviation)
+            if deviation > 1e-4:
+                print(f"  ⚠️ Day {day}, scenario {w}: SOC_end={soc_end:.4f}, SOC_initial={soc_initial_val:.4f}, diff={deviation:.4f}")
+    print(f"Max deviation across all days/scenarios: {max_deviation:.6f}")
+    if max_deviation < 1e-4:
+        print("✅ Every representative day correctly closes independently.")
+    else:
+        print("❌ Something is wrong — some days don't close.")
+
+    # --- Check 3: verify H2 annual periodicity and capacity bounds ---
+    print("\n--- Verifying H2 inter/intra period linking ---")
+    hstored_initial_val = value(model.Hstored_initial)
+    hstored_min_val = value(model.Hstored_min)
+    hstored_max_val = value(model.Hstored_max)
+    n_real_days = len(model.real_days)
+
+    # 3a. Annual periodicity: does the year close correctly?
+    max_periodicity_deviation = 0
+    for w in model.w:
+        last_day = n_real_days - 1
+        last_k = value(model.day_to_repday[last_day])
+        last_end = value(model.Hstored[last_k * 24 + 23, w])
+        h_inter_last = value(model.H_inter[last_day, w])
+        year_end_level = h_inter_last + last_end
+        deviation = abs(year_end_level - hstored_initial_val)
+        max_periodicity_deviation = max(max_periodicity_deviation, deviation)
+        if deviation > 1e-3:
+            print(f"  ⚠️ Scenario {w}: year-end level={year_end_level:.4f}, "
+                  f"Hstored_initial={hstored_initial_val:.4f}, diff={deviation:.4f}")
+    print(f"Max annual periodicity deviation: {max_periodicity_deviation:.6f}")
+    if max_periodicity_deviation < 1e-3:
+        print("✅ The 366-day cycle correctly closes back to Hstored_initial.")
+    else:
+        print("❌ Annual periodicity is violated — something is wrong.")
+
+    # 3b. Capacity bounds: check EVERY real day/hour/scenario for violations
+    n_bound_violations = 0
+    max_bound_violation = 0
+    for w in model.w:
+        for day in range(n_real_days):
+            k = value(model.day_to_repday[day])
+            h_inter_val = value(model.H_inter[day, w])
+            for g in range(24):
+                t = k * 24 + g
+                level = h_inter_val + value(model.Hstored[t, w])
+                if level < hstored_min_val - 1e-3:
+                    n_bound_violations += 1
+                    max_bound_violation = max(max_bound_violation, hstored_min_val - level)
+                elif level > hstored_max_val + 1e-3:
+                    n_bound_violations += 1
+                    max_bound_violation = max(max_bound_violation, level - hstored_max_val)
+    print(f"H2 capacity bound violations found: {n_bound_violations} "
+          f"(out of {n_real_days * 24 * len(model.w)} checks)")
+    if n_bound_violations == 0:
+        print("✅ H2 level stays within [Hstored_min, Hstored_max] on every real day/hour.")
+    else:
+        print(f"❌ Found bound violations, max magnitude: {max_bound_violation:.4f}")
     print(f"Actual hydrogen storage capacity: {actual_h2_cap:,.2f} MWh")
     print(f"Actual electrolyser capacity: {actual_el_cap:,.2f} MW")
     print(f"Actual fuel-cell capacity: {actual_fc_cap:,.2f} MW")
