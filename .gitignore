@@ -20,3 +20,10 @@ gurobi.log
 .venv_clean/
 .DS_Store
 pareto_front_results.xlsx
+pareto_results.xlsx
+
+# Raw source data (large, reproducible from Fraunhofer/SMARD/NREL Cambium — not tracked)
+data/da_germany/
+data/raw_data/
+data/raw_usa/
+data/tso_data_germany/

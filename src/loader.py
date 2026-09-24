@@ -1,5 +1,4 @@
 import pandas as pd
-from src.cleaner import *
 
 
 def normalize_capacity_parameters(tech_dict, capacity_key='storage_capacity_mwh'):
@@ -29,166 +28,106 @@ def normalize_capacity_parameters(tech_dict, capacity_key='storage_capacity_mwh'
     return tech_dict
 
 
-def load_trim_based_sheet(filepath, sheet, col_end, row_end):
+def load_combined_scenario_price_data(csv_path, year, area=None):
     """
-    Loads and cleans an energy storage sheet from the Excel file of the Danish Energy Database, then converts it to a long format DataFrame.
+    Loads the combined PV generation + price scenario dataset (e.g.
+    dataset_3_generation_price_scenarios.csv), filters it to a single
+    year (and, for datasets covering multiple regions, a single area),
+    and flattens it into the dictionaries required by the Pyomo model --
+    replacing both load_and_process_scenario_data and load_price_data,
+    since day-ahead/balancing prices are now genuinely scenario-dependent
+    (unlike the old synthetic price data).
 
     Parameters:
-    - path_to_excel (str): The file path to the Excel file.
-    - sheet (str): The name of the sheet to be loaded from the Excel file.
-    - col_end (int): The last column index to be included in the trimmed DataFrame.
-    - row_end (int): The last row index to be included in the trimmed DataFrame.
+        csv_path (str): path to the combined dataset CSV. Columns vary
+            slightly by source: the German dataset uses 'TSO'/'Plant_MW'
+            (single region, area filtering not required); the US dataset
+            uses 'Area'/'Farm'/'Farm_MW' (multiple regions -- 'area' MUST
+            be given, or rows from different regions will collide).
+        year (int): the single year to filter to (must match the year
+            used in config.yaml's technologies_to_optimize).
+        area (str, optional): the region/TSO to filter to (e.g.
+            'PJM_East', 'CAISO', 'TenneT'). Required whenever the source
+            file covers more than one region.
 
     Returns:
-    - pd.DataFrame: A long format DataFrame with the cleaned data.
-    """
-    df = pd.read_excel(filepath, sheet_name = sheet)
-    
-    years = get_var_to_flatten(df, 3, col_end, 2) # Column C=3 to K=11 in row 2
-    ests = get_var_to_flatten(df, 3, col_end, 3) # Column C=3 to K=11 in row 3
-    vars_to_flatten = [years, ests]
-    var_names = ["Year", "est"]
-    
-    df_trimmed = trim_vertically(df, 6, row_end) # trim all rows before end row
-    df_trimmed = trim_horizontally(df_trimmed, 2, col_end) # trim all columns before column B=2 and after column K=11 -> df with column B=2 to K=11
-    df_trimmed = df_trimmed.dropna(how = "all")
-    df_trimmed = df_trimmed.fillna(0)
-    long_df = wide_to_long(df_trimmed, vars_to_flatten, var_names)
-    return long_df
-
-
-def load_and_process_scenario_data(scenario_csv_path):
-    """
-    Loads scenario data from a CSV file and processes it into the format 
-    required by the Pyomo model.
-
-    This function reads a CSV containing seasonal, clustered, and hourly
-    scenario data, normalizes probabilities, and flattens the data into
-    dictionaries for energy and probability values.
-
-    Parameters:
-        scenario_csv_path (str): The full path to the scenario data CSV file.
-
-    Returns:
-        tuple: A tuple containing three items:
-            - e_data (dict): Dictionary mapping (t_flat, scenario) to energy values.
-            - pi_data (dict): Dictionary mapping (t_flat, scenario) to probability values.
-            - scenarios (list): A list of the scenario names (e.g., ['w1', 'w2', ...]).
-    """
-    
-    # --- 1. DATA LOADING AND PRE-PROCESSING ---
-    try:
-        scenario_df = pd.read_csv(scenario_csv_path)
-    except FileNotFoundError:
-        print(f"Error: The file '{scenario_csv_path}' was not found.")
-        return None, None, None
-
-    # ASSUMPTIONS about the input CSV structure are handled here.
-    # The probability is normalized across all seasons and scenarios.
-    # Original logic: Divide by 5 scenarios and 4 representative days (seasons).
-    scenario_df["Cluster_Prob"] = scenario_df["Cluster_Prob"] / (5 * 4)
-
-    # --- 2. DEFINE MODEL SETS (dimensions) ---
-    seasons = ['Spring', 'Summer', 'Fall', 'Winter']
-    scenario_ids = sorted(scenario_df['Scenario_ID'].unique())  # e.g., [1, 2, 3, 4, 5]
-    scenarios = ['w' + str(i) for i in scenario_ids]          # Creates ['w1', 'w2', ...]
-    
-    clusters_by_season = {
-        s: sorted(scenario_df.loc[scenario_df['Season'] == s, 'Cluster'].unique())
-        for s in seasons
-    }
-    
-    # Constants for clarity
-    HOURS_PER_DAY = 24
-    CLUSTERS_PER_SEASON = 3
-
-    # --- 3. FLATTEN DATA INTO DICTIONARIES ---
-    # The model expects dictionaries mapping keys to values. We build them here.
-    e_data = {}  # To store energy values for each hour and scenario
-    pi_data = {} # To store probability values for each hour and scenario
-
-    for season_idx, season in enumerate(seasons):
-        clusters = clusters_by_season[season]
-        for cluster_idx, cluster in enumerate(clusters):
-            # Filter the dataframe for the current season and cluster
-            df_c = scenario_df[
-                (scenario_df['Season'] == season) &
-                (scenario_df['Cluster'] == cluster)
-            ]
-            
-            # Get the probability for this representative day (cluster)
-            p_cluster = df_c['Cluster_Prob'].iloc[0]
-
-            for h in range(HOURS_PER_DAY):
-                # Flatten the time index: (season, cluster, hour) -> single integer 't'
-                # This makes it easier to define Pyomo sets.
-                t_flat = (season_idx * CLUSTERS_PER_SEASON * HOURS_PER_DAY) + \
-                         (cluster_idx * HOURS_PER_DAY) + h
-
-                for sid in scenario_ids:
-                    scen = 'w' + str(sid)
-                    # Get the specific row for this scenario
-                    row = df_c[df_c['Scenario_ID'] == sid].iloc[0]
-
-                    # Populate the dictionaries for the model
-                    e_data[(t_flat, scen)] = row[f'Hour_{h}']
-                    pi_data[(t_flat, scen)] = p_cluster
-    
-    print("✅ Scenario data loaded and processed successfully.")
-    return e_data, pi_data, scenarios
-
-
-def load_price_data(price_csv_path):
-    """
-    Loads time-varying market prices (day-ahead, upward-balancing,
-    downward-balancing) and flattens them to the same t_flat index
-    used for the renewable scenario data.
+        tuple: (e_data, pi_data, scenarios, lambda_d_data, lambda_up_data, lambda_dw_data)
     """
     try:
-        price_df = pd.read_csv(price_csv_path)
+        df = pd.read_csv(csv_path)
     except FileNotFoundError:
-        print(f"Error: The file '{price_csv_path}' was not found.")
-        return None, None, None
+        print(f"Error: The file '{csv_path}' was not found.")
+        return None, None, None, None, None, None, None
+
+    df = df[df['Year'] == year]
+
+    area_col = 'Area' if 'Area' in df.columns else ('TSO' if 'TSO' in df.columns else None)
+    if area_col is not None:
+        n_regions = df[area_col].nunique()
+        if n_regions > 1 and area is None:
+            print(f"Error: '{csv_path}' contains {n_regions} regions ({sorted(df[area_col].unique())}) "
+                  f"for Year={year}, but no 'area' was specified. Pass area=... to disambiguate.")
+            return None, None, None, None, None, None, None
+        if area is not None:
+            df = df[df[area_col] == area]
+
+    df = df.reset_index(drop=True)
+    if df.empty:
+        print(f"Error: No rows found for Year={year}"
+              f"{f', {area_col}={area}' if area else ''} in '{csv_path}'.")
+        return None, None, None, None, None, None, None
+
+    capacity_col = 'Farm_MW' if 'Farm_MW' in df.columns else ('Plant_MW' if 'Plant_MW' in df.columns else None)
+    plant_capacity_mw = float(df[capacity_col].iloc[0]) if capacity_col is not None else None
 
     seasons = ['Spring', 'Summer', 'Fall', 'Winter']
     HOURS_PER_DAY = 24
     CLUSTERS_PER_SEASON = 3
 
-    lambda_d_data = {}
-    lambda_up_data = {}
-    lambda_dw_data = {}
+    scenario_ids = sorted(df['Scenario_ID'].unique())
+    scenarios = ['w' + str(i) for i in scenario_ids]
 
-    for season_idx, season in enumerate(seasons):
-        clusters = sorted(price_df.loc[price_df['Season'] == season, 'Cluster'].unique())
-        for cluster_idx, cluster in enumerate(clusters):
-            for price_type, target_dict in [('D', lambda_d_data), ('UP', lambda_up_data), ('DW', lambda_dw_data)]:
-                row = price_df[
-                    (price_df['Season'] == season) &
-                    (price_df['Cluster'] == cluster) &
-                    (price_df['Price_Type'] == price_type)
-                ].iloc[0]
+    e_data, pi_data = {}, {}
+    lambda_d_data, lambda_up_data, lambda_dw_data = {}, {}, {}
 
-                for h in range(HOURS_PER_DAY):
-                    t_flat = (season_idx * CLUSTERS_PER_SEASON * HOURS_PER_DAY) + \
-                             (cluster_idx * HOURS_PER_DAY) + h
-                    target_dict[t_flat] = row[f'Hour_{h}']
+    for _, row in df.iterrows():
+        season_idx = seasons.index(row['Season'])
+        cluster_idx = int(row['Cluster'])
+        scen = 'w' + str(int(row['Scenario_ID']))
+        joint_prob = row['Season_Prob'] * row['Cluster_Prob'] * row['Scenario_Prob']
 
-    print("✅ Market price data loaded and processed successfully.")
-    return lambda_d_data, lambda_up_data, lambda_dw_data
+        for h in range(HOURS_PER_DAY):
+            t_flat = (season_idx * CLUSTERS_PER_SEASON * HOURS_PER_DAY) + \
+                     (cluster_idx * HOURS_PER_DAY) + h
+            e_data[(t_flat, scen)] = row[f'PV_Hour_{h}']
+            pi_data[(t_flat, scen)] = joint_prob
+            lambda_d_data[(t_flat, scen)] = row[f'Price_Hour_{h}']
+            lambda_up_data[(t_flat, scen)] = row[f'Price_Up_Hour_{h}']
+            lambda_dw_data[(t_flat, scen)] = row[f'Price_Down_Hour_{h}']
+
+    print(f"✅ Combined scenario/price data loaded for year {year}: "
+          f"{len(scenarios)} scenarios, {len(df)} rows, "
+          f"plant capacity = {plant_capacity_mw} MW.")
+    return e_data, pi_data, scenarios, lambda_d_data, lambda_up_data, lambda_dw_data, plant_capacity_mw
 
 
-
-def load_day_to_cluster_mapping(mapping_csv_path):
+def load_day_to_cluster_mapping(mapping_csv_path, year=None, area=None):
     """
     Loads the real-calendar-day -> representative-day mapping produced by
-    scenario_generation.ipynb, and converts it into the representative-day
-    index k (0-11) convention used throughout the rest of the model
-    (k = season_idx*3 + cluster_idx, matching t_flat = k*24 + hour in
-    load_and_process_scenario_data / load_price_data).
+    the scenario-generation notebooks, optionally filtering to a single
+    year (and, for multi-region files, a single area), and converts it
+    into the representative-day index k (0-11) convention used throughout
+    the rest of the model (k = season_idx*3 + cluster_idx, matching
+    t_flat = k*24 + hour in load_combined_scenario_price_data).
 
     Parameters:
-        mapping_csv_path (str): path to day_to_cluster_mapping.csv
-            (columns: Date, Season, Cluster).
+        mapping_csv_path (str): path to the (possibly multi-year/region)
+            day_to_cluster_mapping.csv (columns: Date, Season, Cluster,
+            and optionally Year, Area/TSO).
+        year (int, optional): filter to this year; required if the file
+            covers multiple years.
+        area (str, optional): filter to this region; required if the
+            file covers multiple regions.
 
     Returns:
         tuple:
@@ -202,6 +141,12 @@ def load_day_to_cluster_mapping(mapping_csv_path):
     except FileNotFoundError:
         print(f"Error: The file '{mapping_csv_path}' was not found.")
         return None, None
+
+    if year is not None and 'Year' in mapping_df.columns:
+        mapping_df = mapping_df[mapping_df['Year'] == year]
+    area_col = 'Area' if 'Area' in mapping_df.columns else ('TSO' if 'TSO' in mapping_df.columns else None)
+    if area is not None and area_col is not None:
+        mapping_df = mapping_df[mapping_df[area_col] == area]
 
     mapping_df = mapping_df.sort_values('Date').reset_index(drop=True)
 

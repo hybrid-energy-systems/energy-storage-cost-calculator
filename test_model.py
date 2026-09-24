@@ -1,4 +1,4 @@
-from src.loader import load_technology_data_from_db, load_and_process_scenario_data, load_price_data
+from src.loader import load_technology_data_from_db, load_combined_scenario_price_data
 from src.model import build_model
 from pyomo.environ import SolverFactory, value, TerminationCondition
 import yaml
@@ -11,13 +11,41 @@ tech_data = load_technology_data_from_db(
     config['paths']['tech_database'],
     config['experiment']['technologies_to_optimize']
 )
-e_data, pi_data, scenarios = load_and_process_scenario_data(config['paths']['scenario_data'])
-lambda_d_data, lambda_up_data, lambda_dw_data = load_price_data(config['paths']['price_data'])
+
+# --- TEMPORARY SENSITIVITY TEST: sweep all storage/conversion CAPEX down to find the threshold ---
+COST_MULTIPLIER = 1.0  # <-- change this each run: 1.0, 0.8, 0.6, 0.4, 0.2
+for category, cost_keys in [
+    ('Battery', ['c_cap_normalized', 'c_fom_normalized']),
+    ('Hydrogen Storage', ['c_cap_normalized', 'c_fom_normalized']),
+    ('Electrolyzer', ['capex_meur', 'fixed_om_per_mw_annual']),
+    ('Fuel Cell', ['capex_meur', 'fixed_om_per_mw_annual']),
+]:
+    for tech, params in tech_data[category].items():
+        for key in cost_keys:
+            params[key] *= COST_MULTIPLIER
+print(f"ℹ️  All storage/conversion CAPEX & FOM scaled by {COST_MULTIPLIER}")
+
+e_data, pi_data, scenarios, lambda_d_data, lambda_up_data, lambda_dw_data, plant_capacity_mw = load_combined_scenario_price_data(
+    config['paths']['scenario_data'], year=2040, area='50Hertz'
+)
+
+# Auto-derive absolute capacity bounds from the loaded plant's own capacity,
+# so config.yaml's *_ratio values never need manual rescaling per dataset.
+if plant_capacity_mw is not None:
+    gp = config['model_params']['general']
+    gp['producer_capacity'] = plant_capacity_mw
+    for tech in ['battery', 'hydrogen', 'electrolyzer', 'fuel_cell']:
+        gp[f'{tech}_capacity_min'] = gp[f'{tech}_capacity_min_ratio'] * plant_capacity_mw
+        gp[f'{tech}_capacity_max'] = gp[f'{tech}_capacity_max_ratio'] * plant_capacity_mw
+    print(f"ℹ️  Auto-scaled capacity bounds to plant capacity = {plant_capacity_mw:.1f} MW")
 
 # --- 2. Build the model ---
 print("\n--- Building model ---")
 from src.loader import load_day_to_cluster_mapping
-h2_day_sequence, _ = load_day_to_cluster_mapping('data/day_to_cluster_mapping.csv')
+h2_day_sequence, _ = load_day_to_cluster_mapping(
+    'data/results_germany/day_to_cluster_mapping_50Hertz.csv',
+    year=2040, area='50Hertz'
+)
 
 model = build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, lambda_up_data, lambda_dw_data, h2_day_sequence)
 

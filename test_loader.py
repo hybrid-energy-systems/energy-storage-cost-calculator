@@ -12,10 +12,10 @@ tech_data = load_technology_data_from_db(
 print("\n=== Checking all 12 technologies loaded ===\n")
 
 expected = {
-    'Battery': ['Lithium-ion LFP', 'Lithium-ion NMC', 'Lead-acid', 'Vanadium RFB', 'Na-S'],
-    'Hydrogen Storage': ['LOHC', 'Compressed H2 tanks', 'Caverns'],
-    'Fuel Cell': ['pemfc', 'mcfc'],
-    'Electrolyzer': ['aec', 'pemec', 'soec'],
+    'Battery': ['Li-ion LFP', 'Li-ion NMC', 'Vanadium RFB', 'Na-S'],
+    'Hydrogen Storage': ['Compressed H2 tanks', 'Caverns'],
+    'Fuel Cell': ['PEMFC', 'SOFC', 'H2 engine', 'H2 turbine'],
+    'Electrolyzer': ['AEC', 'PEMEC'],
 }
 
 all_ok = True
@@ -35,4 +35,4 @@ for component, tech_list in expected.items():
               f"gamma_dis={params.get('gamma_dis', 'N/A (not normalized)')}, "
               f"lifetime={params.get('lifetime_years', '?')}")
 
-print("\n" + ("✅ All 13 technologies loaded successfully." if all_ok else "❌ Some technologies are MISSING -- check names/years in config.yaml against the CSV."))
+print("\n" + ("✅ All 12 technologies loaded successfully." if all_ok else "❌ Some technologies are MISSING -- check names/years in config.yaml against the CSV."))

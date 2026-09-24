@@ -46,9 +46,9 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
     # ==============================================================================
 
     # -- Market and General Parameters --
-    model.lambdaD = Param(model.t, initialize=lambda_d_data)
-    model.lambdaUP = Param(model.t, initialize=lambda_up_data)
-    model.lambdaDW = Param(model.t, initialize=lambda_dw_data)
+    model.lambdaD = Param(model.t, model.w, initialize=lambda_d_data, doc="Day-ahead price, now scenario-dependent since it comes from the joint PV+price scenario dataset")
+    model.lambdaUP = Param(model.t, model.w, initialize=lambda_up_data)
+    model.lambdaDW = Param(model.t, model.w, initialize=lambda_dw_data)
     model.Emax = Param(initialize=config['model_params']['general']['producer_capacity'])
 
     # -- Day-to-representative-day mapping for H2 inter-period linking --
@@ -61,29 +61,21 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
     # -- DYNAMIC TECHNOLOGY PARAMETERS --
 
     # Battery Parameters
-    model.battery_capex = Param(model.battery_options, initialize={t: p['capex_meur'] for t, p in tech_data['Battery'].items()})
     model.battery_fixed_om = Param(model.battery_options, initialize={t: p['c_fom_normalized'] for t, p in tech_data['Battery'].items()})
     model.battery_variable_om = Param(model.battery_options, initialize={t: p['var_om_per_mwh'] for t, p in tech_data['Battery'].items()})
     model.battery_charge_efficiency = Param(model.battery_options, initialize={t: p['charge_efficiency'] for t, p in tech_data['Battery'].items()})
     model.battery_discharge_efficiency = Param(model.battery_options, initialize={t: p['discharge_efficiency'] for t, p in tech_data['Battery'].items()})
     model.battery_lifetime = Param(model.battery_options, initialize={t: p['lifetime_years'] for t, p in tech_data['Battery'].items()})
-    model.battery_storage_capacity = Param(model.battery_options, initialize={t: p['storage_capacity_mwh'] for t, p in tech_data['Battery'].items()})
-    model.battery_charge_power = Param(model.battery_options, initialize={t: p['charge_mw'] for t, p in tech_data['Battery'].items()})
-    model.battery_discharge_power = Param(model.battery_options, initialize={t: p['discharge_mw'] for t, p in tech_data['Battery'].items()})
     model.battery_gamma_ch = Param(model.battery_options, initialize={t: p['gamma_ch'] for t, p in tech_data['Battery'].items()})
     model.battery_gamma_dis = Param(model.battery_options, initialize={t: p['gamma_dis'] for t, p in tech_data['Battery'].items()})
     model.battery_capex_normalized = Param(model.battery_options, initialize={t: p['c_cap_normalized'] for t, p in tech_data['Battery'].items()})
 
     # Hydrogen Storage Parameters
-    model.h2_capex = Param(model.hydrogen_options, initialize={t: p['capex_meur'] for t, p in tech_data['Hydrogen Storage'].items()})
     model.h2_fixed_om = Param(model.hydrogen_options, initialize={t: p['c_fom_normalized'] for t, p in tech_data['Hydrogen Storage'].items()})
     model.h2_variable_om = Param(model.hydrogen_options, initialize={t: p['var_om_per_mwh'] for t, p in tech_data['Hydrogen Storage'].items()})
     model.h2_charge_efficiency = Param(model.hydrogen_options, initialize={t: p['charge_efficiency'] for t, p in tech_data['Hydrogen Storage'].items()})
     model.h2_discharge_efficiency = Param(model.hydrogen_options, initialize={t: p['discharge_efficiency'] for t, p in tech_data['Hydrogen Storage'].items()})
     model.h2_lifetime = Param(model.hydrogen_options, initialize={t: p['lifetime_years'] for t, p in tech_data['Hydrogen Storage'].items()})
-    model.h2_storage_capacity = Param(model.hydrogen_options, initialize={t: p['storage_capacity_mwh'] for t, p in tech_data['Hydrogen Storage'].items()})
-    model.h2_charge_power = Param(model.hydrogen_options, initialize={t: p['charge_mw'] for t, p in tech_data['Hydrogen Storage'].items()})
-    model.h2_discharge_power = Param(model.hydrogen_options, initialize={t: p['discharge_mw'] for t, p in tech_data['Hydrogen Storage'].items()})
     model.h2_gamma_ch = Param(model.hydrogen_options, initialize={t: p['gamma_ch'] for t, p in tech_data['Hydrogen Storage'].items()})
     model.h2_gamma_dis = Param(model.hydrogen_options, initialize={t: p['gamma_dis'] for t, p in tech_data['Hydrogen Storage'].items()})
     model.h2_capex_normalized = Param(model.hydrogen_options, initialize={t: p['c_cap_normalized'] for t, p in tech_data['Hydrogen Storage'].items()})
@@ -93,7 +85,6 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
     model.fc_fixed_om = Param(model.fuel_cell_options, initialize={t: p['fixed_om_per_mw_annual'] for t, p in tech_data['Fuel Cell'].items()})
     model.fc_variable_om = Param(model.fuel_cell_options, initialize={t: p.get('var_om_per_mwh', 0) for t, p in tech_data['Fuel Cell'].items()})
     model.fc_efficiency = Param(model.fuel_cell_options, initialize={t: p['discharge_efficiency'] for t, p in tech_data['Fuel Cell'].items()})
-    model.fc_power = Param(model.fuel_cell_options, initialize={t: p['discharge_mw'] for t, p in tech_data['Fuel Cell'].items()})
     model.fc_lifetime = Param(model.fuel_cell_options, initialize={t: p['lifetime_years'] for t, p in tech_data['Fuel Cell'].items()})
 
     # Electrolyzer Parameters
@@ -101,7 +92,6 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
     model.el_fixed_om = Param(model.electrolyzer_options, initialize={t: p['fixed_om_per_mw_annual'] for t, p in tech_data['Electrolyzer'].items()})
     model.el_variable_om = Param(model.electrolyzer_options, initialize={t: p.get('var_om_per_mwh', 0) for t, p in tech_data['Electrolyzer'].items()})
     model.el_efficiency = Param(model.electrolyzer_options, initialize={t: p['charge_efficiency'] for t, p in tech_data['Electrolyzer'].items()})
-    model.el_power = Param(model.electrolyzer_options, initialize={t: p['charge_mw'] for t, p in tech_data['Electrolyzer'].items()})
     model.el_lifetime = Param(model.electrolyzer_options, initialize={t: p['lifetime_years'] for t, p in tech_data['Electrolyzer'].items()})
 
     # -- Capital Recovery Factor (CRF) Parameters --
@@ -337,19 +327,19 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
 
     # -- Technology Selection Constraints (At most one of each type) --
     def one_battery_rule(model):
-        return sum(model.select_battery[b] for b in model.battery_options) == 1
+        return sum(model.select_battery[b] for b in model.battery_options) <= 1
     model.one_battery_constraint = Constraint(rule=one_battery_rule)
 
     def one_hydrogen_rule(model):
-        return sum(model.select_hydrogen[h] for h in model.hydrogen_options) == 1
+        return sum(model.select_hydrogen[h] for h in model.hydrogen_options) <= 1
     model.one_hydrogen_constraint = Constraint(rule=one_hydrogen_rule)
 
     def one_electrolyzer_rule(model):
-        return sum(model.select_electrolyzer[e] for e in model.electrolyzer_options) == 1
+        return sum(model.select_electrolyzer[e] for e in model.electrolyzer_options) <= 1
     model.one_electrolyzer_constraint = Constraint(rule=one_electrolyzer_rule)
 
     def one_fuel_cell_rule(model):
-        return sum(model.select_fuel_cell[fc] for fc in model.fuel_cell_options) == 1
+        return sum(model.select_fuel_cell[fc] for fc in model.fuel_cell_options) <= 1
     model.one_fuel_cell_constraint = Constraint(rule=one_fuel_cell_rule)
 
     # -- Big-M Linearization Constraints --
@@ -621,9 +611,9 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
         # Total expected revenue (annualized) from day-ahead and balancing markets
         revenue = sum(
             m.pi[t, w] * (
-                m.lambdaD[t] * m.eD[t] +
-                m.lambdaUP[t] * m.eUP[t, w] +
-                m.lambdaDW[t] * m.eDW[t, w]
+                m.lambdaD[t, w] * m.eD[t] +
+                m.lambdaUP[t, w] * m.eUP[t, w] +
+                m.lambdaDW[t, w] * m.eDW[t, w]
             ) for t in m.t for w in m.w
         ) * 365
 
