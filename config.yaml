@@ -8,7 +8,7 @@ paths:
   solver_executable: "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/ampl_module_gurobi/bin/gurobi" # for example "C:/Users/<change_to_your_user_name>/ampl/gurobi.exe" or find it with the command in the README
 
   # these paths are predefined, only change if you use other files for scenario or tech database in the same format
-  scenario_data: "data/results_germany/dataset_3_generation_price_scenarios_50Hertz.csv"
+  scenario_data: "data/results_usa/dataset_US_NYISO_cider_2050.csv"
   tech_database: "data/energy_storage_components_data_melted_long.csv"
 
 
@@ -22,11 +22,11 @@ model_params:
     producer_capacity: 80   # DEFAULT/fallback only -- automatically overwritten at load time
                              # from the scenario CSV's plant/farm capacity column (Farm_MW/Plant_MW)
     discount_rate: 0.07     # Annual discount rate (r)
-    epsilon_steps: 10       # number of Pareto points swept between 0 and epsilon_max
+    epsilon_steps: 20       # number of Pareto points swept between 0 and epsilon_max
     # Capacity bounds are expressed as ratios of producer_capacity, so they
     # automatically rescale to whichever plant/farm's data is loaded.
     battery_capacity_min_ratio: 0.4
-    battery_capacity_max_ratio: 50.0
+    battery_capacity_max_ratio: 10.0
     hydrogen_capacity_min_ratio: 1
     hydrogen_capacity_max_ratio: 200
     electrolyzer_capacity_min_ratio: 0.1
@@ -50,7 +50,7 @@ experiment:
       - ['Na-S', 2040, 'ctrl']
     Hydrogen Storage:
       - ['Compressed H2 tanks', 2040, 'ctrl']
-      - ['Caverns', 2040, 'ctrl']
+      #- ['Caverns', 2040, 'ctrl']
     Fuel Cell:
       - ['PEMFC', 2040, 'ctrl']
       - ['SOFC', 2040, 'ctrl']

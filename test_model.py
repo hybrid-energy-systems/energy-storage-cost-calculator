@@ -26,7 +26,7 @@ for category, cost_keys in [
 print(f"ℹ️  All storage/conversion CAPEX & FOM scaled by {COST_MULTIPLIER}")
 
 e_data, pi_data, scenarios, lambda_d_data, lambda_up_data, lambda_dw_data, plant_capacity_mw = load_combined_scenario_price_data(
-    config['paths']['scenario_data'], year=2040, area='50Hertz'
+    config['paths']['scenario_data'], year=2050
 )
 
 # Auto-derive absolute capacity bounds from the loaded plant's own capacity,
@@ -43,9 +43,37 @@ if plant_capacity_mw is not None:
 print("\n--- Building model ---")
 from src.loader import load_day_to_cluster_mapping
 h2_day_sequence, _ = load_day_to_cluster_mapping(
-    'data/results_germany/day_to_cluster_mapping_50Hertz.csv',
-    year=2040, area='50Hertz'
+    'data/results_usa/day_to_cluster_mapping_US_NYISO_cider_2050.csv',
+    year=2050
 )
+
+# Override Cluster_Prob-derived weighting to be internally consistent with
+# the day-to-cluster mapping (which showed up to 11pp mismatch vs. the
+# scenario file's own Cluster_Prob, likely because Cluster_Prob reflects a
+# multi-year average while the mapping is a single representative year).
+from collections import Counter
+season_names = ['Spring', 'Summer', 'Fall', 'Winter']
+CLUSTERS_PER_SEASON = 3
+k_to_season = {k: season_names[k // CLUSTERS_PER_SEASON] for k in range(12)}
+season_day_counts = Counter(k_to_season[k] for k in h2_day_sequence)
+k_counts = Counter(h2_day_sequence)
+corrected_cluster_prob = {
+    k: k_counts[k] / season_day_counts[k_to_season[k]] for k in range(12)
+}
+
+import pandas as pd
+_raw = pd.read_csv(config['paths']['scenario_data'])
+_raw = _raw[_raw['Year'] == 2050]
+season_prob_map = _raw.drop_duplicates('Season').set_index('Season')['Season_Prob'].to_dict()
+scenario_prob_map = _raw.drop_duplicates('Scenario_ID').set_index('Scenario_ID')['Scenario_Prob'].to_dict()
+
+for (t, scen) in list(pi_data.keys()):
+    k = t // 24
+    season = k_to_season[k]
+    sid = int(scen[1:])  # 'w1' -> 1
+    pi_data[(t, scen)] = season_prob_map[season] * corrected_cluster_prob[k] * scenario_prob_map[sid]
+
+print("ℹ️  Corrected pi_data using mapping-derived Cluster_Prob for internal consistency.")
 
 model = build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, lambda_up_data, lambda_dw_data, h2_day_sequence)
 

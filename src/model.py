@@ -327,19 +327,19 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
 
     # -- Technology Selection Constraints (At most one of each type) --
     def one_battery_rule(model):
-        return sum(model.select_battery[b] for b in model.battery_options) <= 1
+        return sum(model.select_battery[b] for b in model.battery_options) == 1
     model.one_battery_constraint = Constraint(rule=one_battery_rule)
 
     def one_hydrogen_rule(model):
-        return sum(model.select_hydrogen[h] for h in model.hydrogen_options) <= 1
+        return sum(model.select_hydrogen[h] for h in model.hydrogen_options) == 1
     model.one_hydrogen_constraint = Constraint(rule=one_hydrogen_rule)
 
     def one_electrolyzer_rule(model):
-        return sum(model.select_electrolyzer[e] for e in model.electrolyzer_options) <= 1
+        return sum(model.select_electrolyzer[e] for e in model.electrolyzer_options) == 1
     model.one_electrolyzer_constraint = Constraint(rule=one_electrolyzer_rule)
 
     def one_fuel_cell_rule(model):
-        return sum(model.select_fuel_cell[fc] for fc in model.fuel_cell_options) <= 1
+        return sum(model.select_fuel_cell[fc] for fc in model.fuel_cell_options) == 1
     model.one_fuel_cell_constraint = Constraint(rule=one_fuel_cell_rule)
 
     # -- Big-M Linearization Constraints --
