@@ -20,7 +20,18 @@ def normalize_capacity_parameters(tech_dict, capacity_key='storage_capacity_mwh'
             params['gamma_ch'] = params.get('charge_mw', 0) / ref_capacity
             params['gamma_dis'] = params.get('discharge_mw', 0) / ref_capacity
             params['c_cap_normalized'] = params.get('capex_meur', 0) / ref_capacity
-            params['c_fom_normalized'] = params.get('fixed_om_per_mw_annual', 0) * max(params['gamma_ch'], params['gamma_dis'])
+            # Fixed O&M basis is taken from whichever column the database
+            # carries, so old and new databases keep their own meaning:
+            #   fixed_om_per_mwh_annual -- per MWh of energy capacity, as the
+            #     surface_parameter_tables workbooks define it (2.0-2.5% of the
+            #     per-MWh capex). Used directly: it is already the per-MWh rate
+            #     that model.py multiplies by z_cap.
+            #   fixed_om_per_mw_annual  -- legacy DEA-schema databases, where the
+            #     figure really is per MW and must be converted with gamma.
+            if 'fixed_om_per_mwh_annual' in params:
+                params['c_fom_normalized'] = params['fixed_om_per_mwh_annual']
+            else:
+                params['c_fom_normalized'] = params.get('fixed_om_per_mw_annual', 0) * max(params['gamma_ch'], params['gamma_dis'])
         else:
             print(f"Warning: '{tech}' has zero or missing '{capacity_key}'; "
                   f"gamma_ch, gamma_dis, c_cap_normalized set to 0.")

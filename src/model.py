@@ -176,6 +176,25 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
     model.Hproduced = Var(model.t, model.w, domain=NonNegativeReals, doc="H2 Produced by Electrolyzer [MW]")
     model.Hused = Var(model.t, model.w, domain=NonNegativeReals, doc="H2 Used by Fuel Cell [MW]")
 
+    # -- Per-technology capacity limits --
+    # Absolute overrides from config['model_params']['general']
+    # ['technology_capacity_bounds'][component][tech] = {'min': .., 'max': ..},
+    # for technologies whose cost data is only valid over a restricted size
+    # range (e.g. a salt cavern, tabulated from 30,000 MWh upwards). Anything
+    # not listed keeps the category-wide bound, so behaviour is unchanged for
+    # every other technology. If a technology's own minimum exceeds the
+    # category maximum, its selection binary is forced to 0 by the pair of
+    # z_cap constraints below -- i.e. the technology is simply unavailable at
+    # that plant size.
+    _tech_bounds = config['model_params']['general'].get('technology_capacity_bounds', {}) or {}
+
+    def tech_bound(component, tech, kind, default):
+        entry = _tech_bounds.get(component, {}).get(tech, {})
+        value = entry.get(kind)
+        if value is None:
+            return default
+        return min(value, default) if kind == 'max' else max(value, default)
+
     # -- Auxiliary Variables for Linearization --
     # These variables help reformulate products of binary and continuous variables.
     
@@ -262,7 +281,7 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
 
     # -- Capacity Linearization (z_cap_tech = select_tech * capacity_bar) --
     def z_cap_battery_ub_rule(m, b):
-        return m.z_cap_battery[b] <= M_batt * m.select_battery[b]
+        return m.z_cap_battery[b] <= tech_bound('Battery', b, 'max', M_batt) * m.select_battery[b]
     model.z_cap_battery_ub = Constraint(model.battery_options, rule=z_cap_battery_ub_rule)
 
     def z_cap_battery_lt_rule(m, b):
@@ -274,11 +293,11 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
     model.z_cap_battery_lb = Constraint(model.battery_options, rule=z_cap_battery_lb_rule)
 
     def z_cap_battery_min_rule(m, b):
-        return m.z_cap_battery[b] >= M_batt_min * m.select_battery[b]
+        return m.z_cap_battery[b] >= tech_bound('Battery', b, 'min', M_batt_min) * m.select_battery[b]
     model.z_cap_battery_min = Constraint(model.battery_options, rule=z_cap_battery_min_rule)
 
     def z_cap_h2_ub_rule(m, h):
-        return m.z_cap_h2[h] <= M_H2 * m.select_hydrogen[h]
+        return m.z_cap_h2[h] <= tech_bound('Hydrogen Storage', h, 'max', M_H2) * m.select_hydrogen[h]
     model.z_cap_h2_ub = Constraint(model.hydrogen_options, rule=z_cap_h2_ub_rule)
 
     def z_cap_h2_lt_rule(m, h):
@@ -290,11 +309,11 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
     model.z_cap_h2_lb = Constraint(model.hydrogen_options, rule=z_cap_h2_lb_rule)
 
     def z_cap_h2_min_rule(m, h):
-        return m.z_cap_h2[h] >= M_H2_min * m.select_hydrogen[h]
+        return m.z_cap_h2[h] >= tech_bound('Hydrogen Storage', h, 'min', M_H2_min) * m.select_hydrogen[h]
     model.z_cap_h2_min = Constraint(model.hydrogen_options, rule=z_cap_h2_min_rule)
 
     def z_cap_el_ub_rule(m, e):
-        return m.z_cap_el[e] <= M_el * m.select_electrolyzer[e]
+        return m.z_cap_el[e] <= tech_bound('Electrolyzer', e, 'max', M_el) * m.select_electrolyzer[e]
     model.z_cap_el_ub = Constraint(model.electrolyzer_options, rule=z_cap_el_ub_rule)
 
     def z_cap_el_lt_rule(m, e):
@@ -306,11 +325,11 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
     model.z_cap_el_lb = Constraint(model.electrolyzer_options, rule=z_cap_el_lb_rule)
 
     def z_cap_el_min_rule(m, e):
-        return m.z_cap_el[e] >= M_el_min * m.select_electrolyzer[e]
+        return m.z_cap_el[e] >= tech_bound('Electrolyzer', e, 'min', M_el_min) * m.select_electrolyzer[e]
     model.z_cap_el_min = Constraint(model.electrolyzer_options, rule=z_cap_el_min_rule)
 
     def z_cap_fc_ub_rule(m, fc):
-        return m.z_cap_fc[fc] <= M_fc * m.select_fuel_cell[fc]
+        return m.z_cap_fc[fc] <= tech_bound('Fuel Cell', fc, 'max', M_fc) * m.select_fuel_cell[fc]
     model.z_cap_fc_ub = Constraint(model.fuel_cell_options, rule=z_cap_fc_ub_rule)
 
     def z_cap_fc_lt_rule(m, fc):
@@ -322,7 +341,7 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
     model.z_cap_fc_lb = Constraint(model.fuel_cell_options, rule=z_cap_fc_lb_rule)
 
     def z_cap_fc_min_rule(m, fc):
-        return m.z_cap_fc[fc] >= M_fc_min * m.select_fuel_cell[fc]
+        return m.z_cap_fc[fc] >= tech_bound('Fuel Cell', fc, 'min', M_fc_min) * m.select_fuel_cell[fc]
     model.z_cap_fc_min = Constraint(model.fuel_cell_options, rule=z_cap_fc_min_rule)
 
     # -- Technology Selection Constraints (At most one of each type) --
