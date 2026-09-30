@@ -10,7 +10,7 @@ so the same technology meets two market environments.
 
 > **Studying the four case-study plants?** [RUNS.md](RUNS.md) documents the campaigns
 > on this branch: how to run one, the scenario and technology data pipelines, where the
-> results live, how to reproduce them, and the open issues that would change them.
+> results live, and how to reproduce them.
 
 ## Table of Contents
 1.  [Features](#features)

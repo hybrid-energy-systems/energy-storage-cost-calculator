@@ -9,7 +9,6 @@ The [README](README.md) documents the tool itself; this file documents the study
 4. [Configurations](#configurations)
 5. [Results](#results)
 6. [Reproducibility](#reproducibility)
-7. [Known issues](#known-issues)
 
 ---
 
@@ -214,51 +213,3 @@ Problem size, for reference: 13 selection binaries plus 2|T||W| = 2,880
 mutual-exclusivity binaries; 209,643 rows, 45,344 columns, 584,425 non-zeros.
 The deterministic base-year instance is 42,435 × 9,324 with 589 binaries.
 Median solve time per ε point is 139 s stochastic, 2 s deterministic.
-
----
-
-## Known issues
-
-Open questions that would change results if resolved differently. None are fixed on
-this branch.
-
-**1. Is `capex_meur` per nameplate or per usable capacity?** The workbook says
-"per kWh usable" for batteries but anchors on an all-in installed EPC figure
-(200 EUR/kWh), which the literature quotes per nameplate. The model charges capex on
-the full capacity variable while the state of charge is restricted to 10-90%, so only
-80% is usable. If the basis is "usable", storage is over-costed by 25% — larger than
-the fixed-O&M correction. The cavern is unambiguous: its cost is per tonne of *usable*
-H₂ with cushion gas capitalised in, so the 10% floor double-counts the derating.
-
-**2. Battery power conversion is free.** The workbook's Method sheet flags it:
-PCS/DC-DC is excluded from capex as "a cost common to the DC bus", while `src/model.py`
-enforces `charge_mw`/`discharge_mw` as a binding C-rate. The battery gets its power
-rating for nothing, roughly 28% of system cost. The same sheet also calls those rates
-"indicative only" — they are energy divided by an assumed duration, not sourced power
-ratings.
-
-**3. Converter floors dominate the hydrogen result.** `electrolyzer_capacity_min_ratio`
-and `fuel_cell_capacity_min_ratio` of 0.1 force 58 MW of each at CAISO, ~91% of the
-forced hydrogen cost, and more than the store's flow limit can use. Against the
-PV-only baselines, three cases — CAISO 2030, NYISO 2030 and 2040 — are *worse* with
-their best storage configuration than with none at all.
-
-**4. "Build nothing" is inexpressible.** Selection is `== 1` per category, so every
-solution contains all four component types. Relaxing to `<= 1` is a one-line change
-and would settle whether hydrogen is ever built voluntarily.
-
-**5. CAISO 2040 does not converge at `1e-3`.** 9 of 20 points hit the time limit in
-both datasets. The cause is a weak root relaxation, not the data: with 13% of CAISO
-hours priced below zero, the LP lets the exclusivity binaries sit fractional and
-charge and discharge in the same hour, giving a root bound of 5.69 M€ against a true
-optimum near 2.89 M€. Cuts close this to 1.19% at the root but only 0.83% after 8,000
-nodes. Tightening the hydrogen big-M did not help. A valid inequality of the form
-`z_charge/γ_ch + z_discharge/γ_dis ≤ z_cap` would cut the fractional loophole without
-changing any integer solution; it has not been tested. At `1e-2` the same runs
-complete in a quarter of the time with full fronts.
-
-**6. The battery cap binds.** `battery_capacity_max_ratio = 10` is reached in several
-runs, so the reported size is the bound rather than the optimum. The battery also
-charges from the grid — at 50Hertz 2050 it discharges roughly 3.8× the plant's own
-annual generation — so these are grid-connected merchant batteries co-located with a
-solar farm, not self-charging solar-plus-storage plants.
