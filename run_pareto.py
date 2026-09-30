@@ -40,7 +40,9 @@ from src.model import build_model
 import build_tech_db_vsa2
 
 # Results land in the main working tree, not in this disposable worktree.
-MAIN_TREE = '/Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator'
+# Results are written to the repository this file lives in, unless
+# ESC_MAIN_TREE points somewhere else (used when running from a worktree).
+MAIN_TREE = os.environ.get('ESC_MAIN_TREE', os.path.dirname(os.path.abspath(__file__)))
 
 # Dataset versions. v1's five scenarios vary PV only (its price columns are
 # identical across scenarios); v2 adds genuinely scenario-dependent day-ahead
@@ -55,8 +57,13 @@ DATA_VERSIONS = {
 # only has the size-limited restricted licence, which rejects this model
 # ("Model too large for size-limited license"), so 'gurobi_direct' is not usable
 # here and the ASL driver is used instead.
-GUROBI_ASL = ('/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/'
-              'site-packages/ampl_module_gurobi/bin/gurobiasl')
+# AMPL-driver Gurobi. pip's gurobipy carries only the size-limited licence,
+# which rejects this model, so the ASL driver is used instead. Override with
+# GUROBI_ASL if the AMPL module lives elsewhere.
+GUROBI_ASL = os.environ.get(
+    'GUROBI_ASL',
+    '/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/'
+    'site-packages/ampl_module_gurobi/bin/gurobiasl')
 
 SEASON_NAMES = ['Spring', 'Summer', 'Fall', 'Winter']
 CLUSTERS_PER_SEASON = 3

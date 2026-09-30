@@ -396,8 +396,17 @@ def build_model(e_data, pi_data, scenarios, tech_data, config, lambda_d_data, la
     model.z_discharge_lower = Constraint(model.battery_options, model.t, model.w, rule=z_discharge_lower_bound_rule)
 
     # 2. Hydrogen Linearization
-    U_prod = M_H2 
-    U_used = M_H2     
+    # Big-M on the hourly hydrogen flow. Using M_H2 (the store's capacity
+    # bound) is valid but around 200x looser than anything reachable: flow into
+    # the store cannot exceed the electrolyser's output, and flow out cannot
+    # exceed what the fuel cell can consume. The loose bound leaves the LP
+    # relaxation very weak, which is what makes proving optimality expensive on
+    # the harder instances. These tighter constants are exact -- they cut off
+    # nothing the conversion constraints do not already forbid.
+    U_prod = max(tech_data['Electrolyzer'][e]['charge_efficiency']
+                 for e in tech_data['Electrolyzer']) * M_el
+    U_used = M_fc / min(tech_data['Fuel Cell'][fc]['discharge_efficiency']
+                        for fc in tech_data['Fuel Cell'])
 
     def z_produced_upper_bound_rule(m, h, t, w):
         return m.z_produced[h, t, w] <= U_prod * m.select_hydrogen[h]

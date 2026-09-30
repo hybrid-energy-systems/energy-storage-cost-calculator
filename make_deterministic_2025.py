@@ -20,7 +20,9 @@ the run measures arbitrage value under perfect foresight.
 
 import pandas as pd
 
-MAIN = '/Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data'
+import os
+MAIN = os.path.join(os.environ.get('ESC_MAIN_TREE',
+                    os.path.dirname(os.path.abspath(__file__))), 'data')
 
 SITES = {
     'DE_50HZ_weesow':     f'{MAIN}/results_de_v2',
