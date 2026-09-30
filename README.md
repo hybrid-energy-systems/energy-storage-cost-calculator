@@ -2,6 +2,16 @@
 
 This repository contains a Python-based optimization tool for conducting techno-economic analysis of hybrid energy storage systems. It uses Pyomo to model the system and a compatible solver (like Gurobi or CPLEX) to find the optimal combination of technologies and market bidding strategies. The primary goal is to generate a Pareto front that illustrates the trade-off between the total annualized cost of a system and the potential revenue it can generate by participating in electricity markets.
 
+![Case-study photovoltaic plants](docs/img/sites.png)
+
+The case study follows four operating or permitted utility-scale PV plants, two in
+Germany and two in the United States, each pair split across two system-operator areas
+so the same technology meets two market environments.
+
+> **Studying the four case-study plants?** [RUNS.md](RUNS.md) documents the campaigns
+> on this branch: how to run one, the scenario and technology data pipelines, where the
+> results live, how to reproduce them, and the open issues that would change them.
+
 ## Table of Contents
 1.  [Features](#features)
 2.  [Project Structure](#project-structure)
@@ -27,22 +37,33 @@ The project is organized to separate logic, data, and experiments, with key file
 ```text
 /
 |-- /data/
-|   |-- 50Hertz_2050 (1).csv  # Example scenario data for renewable energy production
-|   |-- energy_storage_components_data_melted_long.csv # Long Database of all technology parameters for the Model
-|   |-- energy_storage_components_data.xlsx # Wide Readable Database of all technology parameters
+|   |-- dataset_v1/, dataset_v2/        # scenario generator output (v2 adds price scenarios)
+|   |-- results_de/, results_de_v2/     # run-ready combined files + day-to-cluster mappings
+|   |-- results_usa/, results_usa_v2/   #   named <stem>_<tag>.csv, selected with --dataset-tag
+|   |-- surface_parameter_tables_Vsa*.xlsx  # technology cost surfaces (Vsa5 is current)
+|   |-- tech_db/                        # per-plant technology databases built from those
+|   |-- pareto_runs_*/                  # campaign results, one folder per campaign
 |
 |-- /src/
-|   |-- data_loader.py        # Functions to load and process data from the /data folder.
-|   |-- data_cleaner.py       # Functions to clean data from the /data folder.
-|   |-- model.py              # Contains the core build_model function that defines the Pyomo model.
+|   |-- loader.py             # loads scenario, mapping and technology data
+|   |-- model.py              # the Pyomo model (build_model)
 |
-|-- config.yaml               # The main configuration file. EDIT THIS to set up your experiment.
-|-- experiment_runner.ipynb   # The main Jupyter Notebook to run experiments and visualize results.
-|-- README.md                 # This documentation file.
-|-- database_management.ipynb # The Jupyter Notebook to convert manually edited database into long format for automatic processing.
-
-|-- /scenario_generation2/    # The forecasting approach to generate the scenario data.
-|-- /archive/                 # Archive of the project including old notebooks and beginning exploration.
+|-- /dataset_builder/         # scenario generation: weather, generation, prices, scenarios
+|
+|-- run_pareto.py             # campaign driver: sweeps the Pareto front for any case
+|-- build_tech_db_vsa2.py     # builds a per-plant technology database from a workbook
+|-- make_deterministic_2025.py# collapses the 2025 base year to a single scenario
+|-- diag_h2.py, probe_point.py# diagnostics: hydrogen dispatch, single-point solves
+|-- plot_*.py, make_nature_*.py, ne_style.py   # figures and tables
+|
+|-- config.yaml               # single-case configuration (used by the notebook)
+|-- config_Vsa5*.yaml         # campaign configurations
+|-- experiment_runner.ipynb   # interactive single-case runner
+|-- database_management.ipynb # wide -> long technology database conversion
+|-- RUNS.md                   # campaign guide: data, results, reproducibility, known issues
+|
+|-- /scenario_generation2/    # earlier scenario work, superseded by dataset_builder/
+|-- /archive/                 # old notebooks and early exploration
 ```
 
 
@@ -89,7 +110,15 @@ python -m ipykernel install --user --name=.venv --display-name "Python (.venv)"
 ```
 
 ### Step 3: Install a Solver via AMPL
-This model is complex and requires a high-performance solver. The recommended method is to install it using the `amplpy` Python module, which simplifies licensing and path management.
+This model is complex and requires a high-performance solver, installed through the
+`amplpy` module so that licensing and paths are handled for you.
+
+> **pip's `gurobipy` is not sufficient.** It ships a size-limited licence that rejects
+> this model outright (`Model too large for size-limited license`), so Pyomo's
+> `gurobi_direct` interface cannot be used. The campaigns call the AMPL driver
+> (`gurobi_ampl` → `ampl_module_gurobi/bin/gurobiasl`) under an academic licence
+> instead. `run_pareto.py` finds it automatically; override with the `GUROBI_ASL`
+> environment variable if your AMPL module lives elsewhere.
 ```bash
 # Install solver modules (e.g., Gurobi and CPLEX)
 python -m amplpy.modules install cplex gurobi
@@ -145,7 +174,12 @@ This section details the structure and management of the input data files. The m
 
 ### Technology Database (`energy_storage_components_data_melted_long.csv`)
 
-This file is the core of the model's techno-economic data. It uses a "long" or "melted" data format, which is essential for allowing the `data_loader.py` script to flexibly filter and select any combination of technologies, years, and scenarios. A utility notebook, `database_management.ipynb`, is provided to help convert a more human-readable wide-format Excel sheet into this required long format. One can very easily add additional technology scenarios or experiments, e.g. adjusting for different scenarios where a technology might become more feasible due to better capacity and lower price. To do this, simply add another row in the easily readable Excel file `energy_storage_components_data.xlsx`, specifying all values in their respective units, as they are all required for calculation. Afterwards run the second section of `database_management.ipynb` "Pivot Manually Updated Wide Format to Long Format" to obtain the long format data which will be saved in the proper location for further use. The main notebook will automatically use this updated data.
+This file is the core of the model's techno-economic data. It uses a "long" or "melted" data format, which is essential for allowing the `src/loader.py` module to flexibly filter and select any combination of technologies, years, and scenarios. A utility notebook, `database_management.ipynb`, is provided to help convert a more human-readable wide-format Excel sheet into this required long format. One can very easily add additional technology scenarios or experiments, e.g. adjusting for different scenarios where a technology might become more feasible due to better capacity and lower price. To do this, simply add another row in the easily readable Excel file `energy_storage_components_data.xlsx`, specifying all values in their respective units, as they are all required for calculation. Afterwards run the second section of `database_management.ipynb` "Pivot Manually Updated Wide Format to Long Format" to obtain the long format data which will be saved in the proper location for further use. The main notebook will automatically use this updated data.
+
+For the case-study campaigns this database is not edited by hand: `build_tech_db_vsa2.py`
+generates it from a `surface_parameter_tables_Vsa*.xlsx` cost surface, averaged over the
+capacity range the model can actually choose from, so it is rebuilt per plant size. See
+[RUNS.md](RUNS.md#technology-data).
 
 The required columns are:
 
@@ -155,12 +189,15 @@ The required columns are:
 | `tech_name` | string    | The specific name of the technology.                                                                    | `Lithium-ion`              |
 | `year`      | integer   | The year for which the data is valid (e.g., for cost projections).                                      | `2015`                     |
 | `est`       | string    | The estimation scenario for the data (e.g., 'ctrl' for central, 'high' for high cost).                  | `ctrl`                     |
-| `variable`  | string    | The name of the parameter. **Must exactly match** the names used in `data_loader.py`.                   | `capex_meur`               |
+| `variable`  | string    | The name of the parameter. **Must exactly match** the names used in `src/loader.py`.                   | `capex_meur`               |
 | `value`     | float     | The numerical value of the parameter.                                                                   | `0.35`                     |
 
-### Scenario Data (`50Hertz_2050 (1).csv`)
+### Scenario Data
 
-This file provides the stochastic input for the model, representing uncertain renewable energy generation across different representative days and scenarios.
+The model reads one combined file per site, holding generation **and** prices for every
+representative day and scenario — for example
+`data/results_de_v2/dataset_DE_50HZ_weesow_2025-2050_actual.csv`. Older single-year files
+such as `50Hertz_2050 (1).csv` follow the reduced format below and are kept for reference.
 
 The required columns are:
 
@@ -172,43 +209,49 @@ The required columns are:
 | `Scenario_ID`  | integer   | An identifier for a specific scenario (e.g., a specific wind/solar pattern) within that cluster.          | `1`           |
 | `Hour_0`...`Hour_23` | float     | The energy value (e.g., in MW) for each hour of the day for that specific scenario.                       | `15.7`        |
 
+The combined files used by the campaigns carry, in addition: `Area`, `Farm`, `Farm_MW`,
+`Year` and `Season_Prob` as identifiers, and four hourly blocks —
+`PV_Hour_0..23`, `Price_Hour_0..23`, `Price_Up_Hour_0..23` and `Price_Down_Hour_0..23`.
+Each is paired with a `day_to_cluster_mapping_*.csv` giving, for every real calendar day
+of the vintage, the season and cluster whose representative profile applies. That mapping
+is what allows hydrogen storage to carry energy between days and seasons.
+
 ### Scenario generation process
-1. Data Preparation
-    1. Import PV time series (e.g. TenneT.csv).
-    2. Select the PV generation column.
-    3. Remove nighttime values (set PV=0 for 22:00–04:00).
-    4. Optionally, rescale PV production to represent a single plant using capacity factors.
 
-2. Feature Engineering
-    1. Extract time features: year, hour, month, day of year.
-    2. Add cyclical encodings (sin/cos of hour).
-    3. Interaction feature (Hour × Month).
+![Scenario inputs](docs/img/scenarios.png)
 
-3. Model Training
-    1. Use LightGBM regression to model PV output as a function of time features.
-    2. Chronological 80/20 split for train/test.
-    3. Evaluate model accuracy with 𝑅^2
+Scenarios are built by `dataset_builder/`, from reanalysis weather through an explicit
+physical chain — not by fitting a learner to calendar time. The full method, including
+sources and coefficients, is in `dataset_builder/METHODS.md`.
 
-4. Future Forecast
-    1. Generate an hourly time index for the year 2040.
-   2.  Apply same features as above.
-    3. Predict PV output with trained LightGBM.
-    4. Clip negative predictions to zero.
-
-5. Season Assignment
-    1. Assign each day in 2040 to a season (Winter, Spring, Summer, Fall).
-    2. Create daily profiles (rows = days, columns = 24 hours).
-    3. Clustering Daily Profiles
-    4. Normalize daily profiles (each divided by its daily max).
-    5. Standardize and apply KMeans clustering (3 clusters per season).
-    6. Estimate probabilities of each cluster (relative frequency).
-    7. For each cluster, build PCA models to capture main variability.
-
-6. Scenario Generation
-    1. From each cluster’s PCA distribution:
-    2. Sample random realizations using multivariate normal.
-    3. Reconstruct daily PV profiles.
-    4. Force physically realistic corrections (negative → 0, night hours → 0).
+1. **Weather** (`weather.py`) — hourly irradiance, temperature and wind for each site's
+   coordinates from the ERA5 reanalysis, 2015-2025, in local standard time (no daylight
+   saving, so every day has exactly 24 hours).
+2. **Generation** (`generation.py`) — solar position (Reda & Andreas), transposition to
+   the plane of array (Hay & Davies), single-axis tracking with backtracking for the US
+   plants, Sandia cell temperature, PVWatts DC power, a 14% system loss and an inverter
+   clipped at the AC nameplate.
+3. **Projection** — three deterministic factors applied to each of the eleven weather
+   years: module degradation, a CMIP6 surface-radiation trend and an optional repowering
+   term. Making the projection explicit is deliberate: a tree-based regressor with the
+   calendar year as a feature cannot extrapolate past its training data, so every split
+   saturates at the last observed year and the trend vanishes from the output.
+4. **Prices** (`prices.py`, `price_scenarios.py`) — observed day-ahead prices for the
+   base year, rescaled by a market-specific level factor and a merit-order term that
+   depresses hours of high solar output. Balancing legs come from observed regulation
+   prices where the market publishes them, and from a spread around the day-ahead price
+   where it does not. US prices are converted to EUR at the 2025 ECB mean rate.
+5. **Representative days** (`scenarios.py`) — four astronomical seasons, each partitioned
+   by k-means into three clusters of *shape-normalised* daily profiles, so clusters
+   separate operating regimes rather than sunny from dull days. Probabilities come from
+   actual day counts.
+6. **Scenario draws** — a PCA with at most five components per (season, cluster), from
+   which five profiles are drawn and clipped to the AC nameplate, giving 4 × 3 × 5 = 60
+   generation scenarios per site and vintage. In the v2 datasets each draw additionally
+   carries its own price vector, conditioned on that draw's own generation.
+7. **Assembly** (`combine_stochastic.py`) — stacks the vintages into the run-ready files
+   in `data/results_de(_v2)` and `data/results_usa(_v2)`, and emits the chronological
+   day-to-cluster mapping that lets hydrogen storage carry energy across the year.
 
 ## License
 
