@@ -1,0 +1,2 @@
+area,year,point,epsilon_capex,ccapex,net_profit,Battery,battery_capacity_mwh,battery_power_mw,battery_duration_h,Hydrogen,h2_capacity_mwh,Electrolyzer,el_capacity_mw,FuelCell,fc_capacity_mw,s_slack,solve_seconds
+NYISO,2025,1,0.0,0.0,41021694.510965064,None,0.0,0.0,0.0,None,0.0,None,0.0,None,0.0,0.0,5.399790048599243

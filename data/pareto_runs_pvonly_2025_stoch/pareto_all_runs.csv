@@ -1,0 +1,5 @@
+area,year,point,epsilon_capex,ccapex,net_profit,Battery,battery_capacity_mwh,battery_power_mw,battery_duration_h,Hydrogen,h2_capacity_mwh,Electrolyzer,el_capacity_mw,FuelCell,fc_capacity_mw,s_slack,solve_seconds
+50Hertz,2025,1,0.0,0.0,7029303.671216422,None,0.0,0.0,0.0,None,0.0,None,0.0,None,0.0,0.0,8.370834827423096
+TenneT,2025,1,0.0,0.0,5781411.802931686,None,0.0,0.0,0.0,None,0.0,None,0.0,None,0.0,0.0,5.0058839321136475
+CAISO,2025,1,0.0,0.0,20555659.429927945,None,0.0,0.0,0.0,None,0.0,None,0.0,None,0.0,0.0,4.9679248332977295
+NYISO,2025,1,0.0,0.0,41021694.510965064,None,0.0,0.0,0.0,None,0.0,None,0.0,None,0.0,0.0,5.399790048599243

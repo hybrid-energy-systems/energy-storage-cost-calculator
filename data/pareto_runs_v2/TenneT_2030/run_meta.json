@@ -1,0 +1,30 @@
+{
+  "area": "TenneT",
+  "year": 2030,
+  "farm": "Solarpark Schornhof",
+  "plant_capacity_mw": 100.0,
+  "data_version": "v2",
+  "scenario_file": "data/results_de_v2/dataset_DE_TTG_schornhof_2030-2050_actual.csv",
+  "mapping_file": "data/results_de_v2/day_to_cluster_mapping_DE_TTG_schornhof_2030-2050_actual.csv",
+  "tech_db": "data/tech_db/energy_storage_components_data_M100_melted_long.csv",
+  "tech_vintage": 2030,
+  "epsilon_min": 2066686.2712261227,
+  "epsilon_max": 13982547.158586618,
+  "epsilon_steps": 20,
+  "points_solved": 20,
+  "max_profit": 11858479.869648604,
+  "max_profit_point": {
+    "Battery": "Li-ion NMC",
+    "battery_capacity_mwh": 860.04,
+    "battery_power_mw": 215.01,
+    "battery_duration_h": 4.0,
+    "Hydrogen": "Compressed H2 tanks",
+    "h2_capacity_mwh": 100.0,
+    "Electrolyzer": "PEMEC",
+    "el_capacity_mw": 10.0,
+    "FuelCell": "H2 engine",
+    "fc_capacity_mw": 10.0
+  },
+  "commit": "e22877011cba133e8bc881767701149cf2f8ae94",
+  "wall_seconds": 1551.2456152439117
+}

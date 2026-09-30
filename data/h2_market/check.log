@@ -1,0 +1,13 @@
+model code: /Users/saber/Documents/Documents - Mac/esc-new-tech-dataset @ e228770 (src/ has uncommitted changes)
+
+TenneT 2050 — study check
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 100.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [check] optimal in 134.3s
+    reproduction: 16.578 vs 16.556 M€/yr (+0.13%)
+    [] profit 16.58 M€/yr | PEMEC 10.0 MW, Compressed H2 tanks 100 MWh, H2 engine 10.0 MW | H2 sold 0.02 kt/yr
+    (135s)
+
+✅ 1 cases -> /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data/h2_market/results_v2.csv

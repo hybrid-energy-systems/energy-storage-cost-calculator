@@ -1,0 +1,30 @@
+{
+  "area": "50Hertz",
+  "year": 2030,
+  "farm": "Solarpark Weesow-Willmersdorf",
+  "plant_capacity_mw": 150.0,
+  "data_version": "v2",
+  "scenario_file": "data/results_de_v2/dataset_DE_50HZ_weesow_2030-2050_actual.csv",
+  "mapping_file": "data/results_de_v2/day_to_cluster_mapping_DE_50HZ_weesow_2030-2050_actual.csv",
+  "tech_db": "data/tech_db/energy_storage_components_data_M150_melted_long.csv",
+  "tech_vintage": 2030,
+  "epsilon_min": 2999741.5326236323,
+  "epsilon_max": 20594642.13844139,
+  "epsilon_steps": 20,
+  "points_solved": 20,
+  "max_profit": 16294234.614318743,
+  "max_profit_point": {
+    "Battery": "Li-ion NMC",
+    "battery_capacity_mwh": 1270.76,
+    "battery_power_mw": 317.69,
+    "battery_duration_h": 4.0,
+    "Hydrogen": "Compressed H2 tanks",
+    "h2_capacity_mwh": 150.0,
+    "Electrolyzer": "PEMEC",
+    "el_capacity_mw": 15.0,
+    "FuelCell": "H2 engine",
+    "fc_capacity_mw": 15.0
+  },
+  "commit": "e22877011cba133e8bc881767701149cf2f8ae94",
+  "wall_seconds": 1228.554724931717
+}

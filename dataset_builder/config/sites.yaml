@@ -1,0 +1,156 @@
+# ---------------------------------------------------------------------------
+# SITE DEFINITIONS
+# ---------------------------------------------------------------------------
+# Four real utility-scale PV plants: two in Germany (different TSO control
+# areas) and two in the US (different ISO/RTO markets).
+#
+# IMPORTANT: coordinates are approximate array centroids taken from public
+# project documentation and open mapping data. They are accurate to roughly
+# 1-2 km, which is well inside a single ERA5 grid cell (~30 km), so the
+# irradiance series is unaffected. Replace them with surveyed coordinates if
+# you have them.
+#
+# `mount`, `tilt`, `azimuth`, `dc_ac_ratio` are the plant design assumptions
+# that drive the pvlib conversion. Where the operator has not published a
+# value, the field carries `assumed: true` and uses a technology-typical
+# default (documented in METHODS.md, Step 2).
+# ---------------------------------------------------------------------------
+
+regions:
+
+  DE:
+    label: "Germany"
+    currency: "EUR"
+    price_unit: "EUR/MWh"
+    # Local STANDARD time (no DST) used for all hour indexing. See METHODS.md
+    # Step 0 on why DST is removed rather than preserved.
+    tz_standard_offset_hours: 1        # CET = UTC+1
+    market: "DE-LU day-ahead (EPEX SPOT / SMARD)"
+    sites:
+      - id: "DE_50HZ_weesow"
+        name: "Solarpark Weesow-Willmersdorf"
+        operator: "EnBW"
+        tso: "50Hertz"
+        state: "Brandenburg, DE"
+        latitude: 52.6597
+        longitude: 13.7361
+        elevation_m: 70
+        commissioning_year: 2020
+        dc_capacity_mwp: 187.0
+        ac_capacity_mw: 150.0
+        mount: "fixed"                 # published: fixed-tilt, south-facing
+        tilt_deg: 20                   # assumed: true (typical for DE utility PV)
+        azimuth_deg: 180
+        module_type: "c-Si bifacial"
+        source_note: >-
+          Capacity and commissioning from EnBW project pages and German
+          Marktstammdatenregister. Tilt is an assumption.
+
+      - id: "DE_TTG_schornhof"
+        name: "Solarpark Schornhof"
+        operator: "Anumar / MEAG"
+        tso: "TenneT"
+        state: "Bavaria, DE"
+        latitude: 48.6483
+        longitude: 11.2231
+        elevation_m: 400
+        commissioning_year: 2021
+        dc_capacity_mwp: 120.0
+        ac_capacity_mw: 100.0
+        mount: "fixed"
+        tilt_deg: 22                   # assumed: true
+        azimuth_deg: 180
+        module_type: "c-Si"
+        source_note: >-
+          Capacity and commissioning from Anumar project documentation and
+          Marktstammdatenregister. Tilt is an assumption.
+
+  US:
+    label: "United States"
+    currency: "USD"
+    price_unit: "USD/MWh"
+    market: "CAISO / NYISO day-ahead"
+    sites:
+      - id: "US_CAISO_solarstar"
+        name: "Solar Star (I + II)"
+        operator: "Terra-Gen / Capital Dynamics"
+        iso: "CAISO"
+        pricing_node: "TH_SP15_GEN-APND"     # SP15 generation trading hub
+        # CAISO's AS market is NESTED: the clearing price a resource actually
+        # sees is the SUM of the shadow prices of every region it sits inside.
+        # AS_SP26 alone is 0 in most hours - the value lives in the system-wide
+        # AS_CAISO_EXP price. Summing all three is what gives a SP15 resource
+        # its true Reg Up / Reg Down price.
+        as_regions: ["AS_CAISO_EXP", "AS_SP26_EXP", "AS_SP26"]
+        market_timezone: "America/Los_Angeles"   # used ONLY to build OASIS query windows
+        state: "Kern County, CA, US"
+        latitude: 34.8300
+        longitude: -118.3980
+        elevation_m: 700
+        tz_standard_offset_hours: -8         # PST = UTC-8
+        commissioning_year: 2015
+        dc_capacity_mwp: 747.0
+        ac_capacity_mw: 579.0
+        mount: "single-axis"                 # published: horizontal single-axis tracking
+        axis_tilt_deg: 0
+        axis_azimuth_deg: 180
+        max_tracker_angle_deg: 60
+        backtrack: true
+        gcr: 0.35                            # assumed: true
+        module_type: "c-Si"
+        source_note: >-
+          Capacity, tracking type and COD from EIA-860 and operator
+          disclosures. GCR is an assumption.
+
+      - id: "US_NYISO_cider"
+        name: "Cider Solar Farm"
+        operator: "Hecate Energy"
+        iso: "NYISO"
+        pricing_zone: "GENESE"               # NYISO Zone B (Genesee)
+        as_region: "NYCA"                    # regulation is procured statewide
+        market_timezone: "America/New_York"
+        state: "Genesee County, NY, US"
+        latitude: 43.0730
+        longitude: -78.1890
+        elevation_m: 260
+        tz_standard_offset_hours: -5         # EST = UTC-5
+        commissioning_year: 2027             # under construction at time of build
+        dc_capacity_mwp: 650.0
+        ac_capacity_mw: 500.0
+        mount: "single-axis"
+        axis_tilt_deg: 0
+        axis_azimuth_deg: 180
+        max_tracker_angle_deg: 55
+        backtrack: true
+        gcr: 0.33                            # assumed: true
+        module_type: "c-Si"
+        source_note: >-
+          500 MW AC from the NYSERDA/ORES Article VIII permit filing. Plant is
+          NOT yet operating, so no metered history exists; the weather-based
+          method does not require any. DC capacity is an assumption at a
+          1.30 DC:AC ratio.
+
+# ---------------------------------------------------------------------------
+# WEATHER / HISTORY WINDOW
+# ---------------------------------------------------------------------------
+weather:
+  # Reanalysis years pooled to form the climate ensemble each target year is
+  # built from. 11 years -> ~1000 days per season -> ~330 days per cluster,
+  # which is what makes the per-cluster PCA covariance well-conditioned.
+  #
+  # end_year MUST include `price_base_year` below: the base year's own PV
+  # profile is what assigns each 2025 price day to a cluster, which is how
+  # prices and generation end up describing the same days.
+  start_year: 2015
+  end_year: 2025
+  source: "Open-Meteo ERA5 archive (archive-api.open-meteo.com)"
+
+# ---------------------------------------------------------------------------
+# TARGET YEARS
+# ---------------------------------------------------------------------------
+target_years:
+  generation: [2030, 2040, 2050]
+  prices: [2025, 2030, 2040, 2050]
+
+# Year whose observed market prices anchor every projection.
+price_base_year: 2025

@@ -1,0 +1,29 @@
+{
+  "area": "CAISO",
+  "year": 2030,
+  "farm": "Solar Star (I + II)",
+  "plant_capacity_mw": 579.0,
+  "scenario_file": "data/results_usa/dataset_US_CAISO_solarstar_2030-2050_actual.csv",
+  "mapping_file": "data/results_usa/day_to_cluster_mapping_US_CAISO_solarstar_2030-2050_actual.csv",
+  "tech_db": "data/tech_db/energy_storage_components_data_M579_melted_long.csv",
+  "tech_vintage": 2030,
+  "epsilon_min": 11126161.539031403,
+  "epsilon_max": 11805760.370641192,
+  "epsilon_steps": 20,
+  "points_solved": 20,
+  "max_profit": 2963945.743071297,
+  "max_profit_point": {
+    "Battery": "Li-ion NMC",
+    "battery_capacity_mwh": 231.6,
+    "battery_power_mw": 57.9,
+    "battery_duration_h": 4.0,
+    "Hydrogen": "Compressed H2 tanks",
+    "h2_capacity_mwh": 579.0,
+    "Electrolyzer": "AEC",
+    "el_capacity_mw": 57.9,
+    "FuelCell": "H2 engine",
+    "fc_capacity_mw": 57.9
+  },
+  "commit": "e22877011cba133e8bc881767701149cf2f8ae94",
+  "wall_seconds": 603.2550127506256
+}
