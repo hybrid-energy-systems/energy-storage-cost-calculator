@@ -1,0 +1,17 @@
+site,year,M,pv_only,batt,batt_h,batt_bound,h2,h2_mwh,el,el_mw,fc,fc_mw,capex_max,capex_min,value_max,value_min,breakeven_capex,ret_first,pts
+50Hertz,2025,150.0,63.8994,Li-ion LFP,7.9049,False,Compressed H2 tanks,150.0,PEMEC,15.0,H2 engine,15.0,122.9897,23.5402,55.5181,-20.4216,44.543,0.9859,20/20
+50Hertz,2030,150.0,33.6895,Sodium-ion,9.6595,False,Compressed H2 tanks,150.0,PEMEC,15.0,H2 engine,15.0,116.3624,18.4298,95.8644,-9.1948,24.0339,1.6454,20/20
+50Hertz,2040,150.0,23.98,Sodium-ion,10.0,True,Compressed H2 tanks,182.7436,PEMEC,15.0,H2 engine,15.0,87.9669,15.1588,132.847,-4.489,16.7976,2.7392,20/20
+50Hertz,2050,150.0,19.6739,Sodium-ion,10.0,True,Compressed H2 tanks,229.08,PEMEC,15.0,H2 engine,15.0,70.4436,12.7515,140.7903,-1.8317,13.276,3.4923,20/20
+TenneT,2025,100.0,70.5678,Li-ion LFP,7.8305,False,Compressed H2 tanks,100.0,PEMEC,10.0,H2 engine,10.0,123.2077,24.4153,53.2896,-21.4816,46.699,1.0177,20/20
+TenneT,2030,100.0,43.2511,Sodium-ion,9.6886,False,Compressed H2 tanks,100.0,PEMEC,10.0,H2 engine,10.0,117.6951,19.1117,96.2344,-10.6982,25.615,1.6554,20/20
+TenneT,2040,100.0,31.6018,Sodium-ion,10.0,True,Compressed H2 tanks,100.0,PEMEC,10.0,H2 engine,10.0,88.5293,15.7611,132.4084,-6.1334,18.0077,2.7301,20/20
+TenneT,2050,100.0,25.3071,Sodium-ion,10.0,True,Compressed H2 tanks,144.9313,PEMEC,10.0,H2 engine,10.0,71.0538,13.2776,140.2554,-3.2416,14.1981,3.5217,20/20
+CAISO,2025,579.0,36.5598,Li-ion LFP,0.4,False,Compressed H2 tanks,579.0,PEMEC,57.9,H2 engine,57.9,24.8301,22.4578,-25.6614,-27.3324,,12.8192,20/20
+CAISO,2030,579.0,23.8649,Sodium-ion,0.4,False,Compressed H2 tanks,579.0,PEMEC,57.9,H2 engine,57.9,19.8805,17.3883,-18.2851,-19.515,,4.1366,20/20
+CAISO,2040,579.0,17.4127,Sodium-ion,10.0,True,Compressed H2 tanks,579.0,PEMEC,57.9,H2 engine,57.9,86.7292,14.383,3.7071,-15.1336,59.5981,0.45,11/20
+CAISO,2050,579.0,14.5296,Sodium-ion,10.0,True,Compressed H2 tanks,884.2488,PEMEC,57.9,H2 engine,57.9,69.6466,12.0935,23.3118,-12.0411,27.4027,0.9369,17/20
+NYISO,2025,500.0,86.15,Li-ion LFP,0.4,False,Compressed H2 tanks,500.0,PEMEC,50.0,H2 engine,50.0,24.8599,22.5453,-27.3478,-28.2667,,0.8245,20/20
+NYISO,2030,500.0,67.259,Sodium-ion,0.4,False,Compressed H2 tanks,500.0,PEMEC,50.0,H2 engine,50.0,19.9043,17.6552,-19.3164,-19.4634,,0.0767,20/20
+NYISO,2040,500.0,60.7854,Sodium-ion,5.9058,False,Compressed H2 tanks,500.0,PEMEC,50.0,H2 engine,50.0,56.7278,14.4745,-7.1265,-14.1302,,0.3985,20/20
+NYISO,2050,500.0,53.6001,Sodium-ion,6.0,False,Compressed H2 tanks,500.0,PEMEC,50.0,H2 engine,50.0,46.025,12.1542,9.8567,-10.6347,27.4017,0.8782,20/20

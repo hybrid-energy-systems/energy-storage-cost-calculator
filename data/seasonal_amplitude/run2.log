@@ -1,0 +1,54 @@
+model code: /Users/saber/Documents/Documents - Mac/esc-new-tech-dataset @ e228770 (src/ has uncommitted changes)
+
+50Hertz 2050  k_price=1 k_pv=1.5  winter-spring 37.6 €/MWh, season means 55.5 / 62.7 / 78.2 / 93.1, negative hours spring 20%
+    [pv] optimal in 1.9s
+    [pv] profit 3.64 M€/yr | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | H2 chain net +0.00 M€/yr (3s)
+    [free] optimal in 294.4s
+    [free] profit 25.81 M€/yr | Sodium-ion 1500 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | H2 chain net +0.00 M€/yr (296s)
+    [forced] optimal in 359.4s
+    [forced] profit 23.86 M€/yr | Sodium-ion 1500 MWh | PEMEC 15.0 MW, Compressed H2 tanks 150 MWh, H2 engine 15.0 MW | H2 chain net -1.94 M€/yr (362s)
+
+✅ 3 solves -> /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data/seasonal_amplitude/results.csv
+model code: /Users/saber/Documents/Documents - Mac/esc-new-tech-dataset @ e228770 (src/ has uncommitted changes)
+
+50Hertz 2050  k_price=1 k_pv=1  winter-spring 37.6 €/MWh, season means 55.5 / 62.7 / 78.2 / 93.1, negative hours spring 20%
+    [pv] optimal in 2.5s
+    [pv] profit 2.95 M€/yr | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | H2 chain net +0.00 M€/yr (5s)
+    [free] optimal in 405.9s
+    [free] profit 25.90 M€/yr | Sodium-ion 1500 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | H2 chain net +0.00 M€/yr (408s)
+    [forced] optimal in 347.3s
+    [forced] profit 24.07 M€/yr | Sodium-ion 1500 MWh | PEMEC 15.0 MW, Compressed H2 tanks 229 MWh, H2 engine 15.0 MW | H2 chain net -1.86 M€/yr (349s)
+
+✅ 3 solves -> /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data/seasonal_amplitude/results.csv
+model code: /Users/saber/Documents/Documents - Mac/esc-new-tech-dataset @ e228770 (src/ has uncommitted changes)
+
+50Hertz 2050  k_price=6 k_pv=1  winter-spring 225.6 €/MWh, season means -27.8 / 15.3 / 108.4 / 197.8, negative hours spring 70%
+    [free] optimal in 1818.2s
+    [free] profit 26.58 M€/yr | Sodium-ion 1500 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | H2 chain net +0.00 M€/yr (1820s)
+    [forced] optimal in 1188.3s
+    [forced] profit 25.42 M€/yr | Sodium-ion 1500 MWh | PEMEC 15.0 MW, Compressed H2 tanks 229 MWh, H2 engine 15.0 MW | H2 chain net -0.86 M€/yr (1190s)
+
+✅ 2 solves -> /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data/seasonal_amplitude/results.csv
+model code: /Users/saber/Documents/Documents - Mac/esc-new-tech-dataset @ e228770 (src/ has uncommitted changes)
+
+50Hertz 2050  k_price=8 k_pv=1  winter-spring 300.8 €/MWh, season means -61.2 / -3.7 / 120.4 / 239.6, negative hours spring 96%
+WARNING: Loading a SolverResults object with a warning status into
+model.name="HybridEnergySystemOptimization";
+    - termination condition: maxIterations
+    - message from solver: Gurobi 13.0.0\x3a time limit with a feasible
+      solution; objective 27705518.393417448; 990494 simplex iterations; 1916
+      branch-and-cut nodes; absmipgap = 3.38e+06, relmipgap = 0.122; No
+      basis.; No dual variables returned.
+    [free] maxIterations in 2402.8s
+    [free] profit 27.70 M€/yr | Sodium-ion 1500 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | H2 chain net +0.00 M€/yr (2404s)
+WARNING: Loading a SolverResults object with a warning status into
+model.name="HybridEnergySystemOptimization";
+    - termination condition: maxIterations
+    - message from solver: Gurobi 13.0.0\x3a time limit with a feasible
+      solution; objective 24944129.17357708; 178804 simplex iterations; 1
+      branch-and-cut nodes; absmipgap = 1.02e+07, relmipgap = 0.411; No
+      basis.; No dual variables returned.
+    [forced] maxIterations in 2804.9s
+    [forced] profit 24.94 M€/yr | Sodium-ion 1500 MWh | PEMEC 15.0 MW, Salt cavern 3300 MWh, H2 turbine 15.0 MW | H2 chain net -2.40 M€/yr (2806s)
+
+✅ 2 solves -> /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data/seasonal_amplitude/results.csv

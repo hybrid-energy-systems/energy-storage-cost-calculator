@@ -1,0 +1,2 @@
+area,year,point,epsilon_capex,ccapex,net_profit,Battery,battery_capacity_mwh,battery_power_mw,battery_duration_h,Hydrogen,h2_capacity_mwh,Electrolyzer,el_capacity_mw,FuelCell,fc_capacity_mw,s_slack,solve_seconds
+TenneT,2030,1,0.0,0.0,4325109.6893489715,None,0.0,0.0,0.0,None,0.0,None,0.0,None,0.0,0.0,4.394151926040649

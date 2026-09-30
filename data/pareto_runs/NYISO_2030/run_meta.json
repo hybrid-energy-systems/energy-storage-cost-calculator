@@ -1,0 +1,29 @@
+{
+  "area": "NYISO",
+  "year": 2030,
+  "farm": "Cider Solar Farm",
+  "plant_capacity_mw": 500.0,
+  "scenario_file": "data/results_usa/dataset_US_NYISO_cider_2030-2050_actual.csv",
+  "mapping_file": "data/results_usa/day_to_cluster_mapping_US_NYISO_cider_2030-2050_actual.csv",
+  "tech_db": "data/tech_db/energy_storage_components_data_M500_melted_long.csv",
+  "tech_vintage": 2030,
+  "epsilon_min": 9621033.040932758,
+  "epsilon_max": 10745570.314590575,
+  "epsilon_steps": 20,
+  "points_solved": 20,
+  "max_profit": 23250851.65965903,
+  "max_profit_point": {
+    "Battery": "Li-ion NMC",
+    "battery_capacity_mwh": 200.0,
+    "battery_power_mw": 50.0,
+    "battery_duration_h": 4.0,
+    "Hydrogen": "Compressed H2 tanks",
+    "h2_capacity_mwh": 500.0,
+    "Electrolyzer": "PEMEC",
+    "el_capacity_mw": 50.0,
+    "FuelCell": "H2 engine",
+    "fc_capacity_mw": 50.0
+  },
+  "commit": "e22877011cba133e8bc881767701149cf2f8ae94",
+  "wall_seconds": 697.9304351806641
+}

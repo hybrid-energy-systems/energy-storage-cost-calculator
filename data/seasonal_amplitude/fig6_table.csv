@@ -1,0 +1,7 @@
+k,spread,spring_mean,mandate_cost,free_h2_mw,free_store,storage_value,chain_revenue,chain_cost,store,store_mwh_per_mw,fc_warm_gwh,fc_cold_gwh,fc_share_fall_winter,el_warm_gwh,el_cold_gwh,inter_swing_share,el_full_load_h,time_limited,max_gap
+1.0,37.6,55.498,13.007,0.0,,149.285,1.365,14.277,Compressed H2 tanks,1.0,2.695,0.203,0.07,10.093,0.782,0.767,724.986,False,
+2.0,75.199,38.829,12.291,0.0,,148.05,3.391,14.922,Compressed H2 tanks,1.446,4.619,0.223,0.046,17.401,0.766,0.761,1211.096,False,
+3.0,112.799,22.16,11.358,0.0,,146.294,4.661,15.049,Compressed H2 tanks,1.527,5.19,0.227,0.042,19.66,0.662,0.717,1354.836,False,
+4.0,150.398,5.491,10.303,0.0,,144.834,5.839,15.057,Compressed H2 tanks,1.527,5.398,0.193,0.034,20.449,0.525,0.721,1398.271,False,
+5.0,187.998,-11.178,9.2,0.0,,144.282,7.689,15.084,Compressed H2 tanks,1.527,6.054,0.153,0.025,22.928,0.36,0.688,1552.522,False,
+6.0,225.597,-27.847,7.758,0.0,,144.117,9.36,15.112,Compressed H2 tanks,1.527,6.71,0.147,0.021,25.426,0.298,0.727,1714.976,False,0.001

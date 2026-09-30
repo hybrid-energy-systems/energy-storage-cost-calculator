@@ -1,0 +1,13 @@
+Season,Cluster,Base_Year_Days,Conditioned,Conditional_R2,DA_Std_EURMWh
+Spring,0,12,True,0.1279,17.86
+Spring,1,37,True,0.1139,20.509
+Spring,2,43,True,0.0948,17.986
+Summer,0,3,False,0.0,6.726
+Summer,1,42,True,0.1886,10.948
+Summer,2,49,True,0.1585,12.676
+Fall,0,11,True,0.5493,11.645
+Fall,1,68,True,0.3414,13.814
+Fall,2,10,True,0.3035,13.915
+Winter,0,19,True,0.3066,13.823
+Winter,1,49,True,0.2441,21.218
+Winter,2,21,True,0.3246,27.151

@@ -8,7 +8,7 @@ paths:
   solver_executable: "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/ampl_module_gurobi/bin/gurobi" # for example "C:/Users/<change_to_your_user_name>/ampl/gurobi.exe" or find it with the command in the README
 
   # these paths are predefined, only change if you use other files for scenario or tech database in the same format
-  scenario_data: "data/50Hertz_2050 (1).csv"
+  scenario_data: "data/results_usa/dataset_US_NYISO_cider_2050.csv"
   tech_database: "data/energy_storage_components_data_melted_long.csv"
 
 
@@ -18,14 +18,23 @@ paths:
 # ----------------------------------------------------
 # Parameters that are passed directly into the Pyomo model
 model_params:
-  market:
-    lambda_d: 80       # Day-ahead market price [EUR/MWh]
-    lambda_up: 120     # Balancing price (upward) [EUR/MWh]
-    lambda_dw: 30      # Balancing price (downward) [EUR/MWh]
   general:
-    producer_capacity: 80 # Emax, Producer capacity limit [MW]
-    discount_rate: 0.07   # Annual discount rate (r)
-    epsilon_steps: 25
+    producer_capacity: 80   # DEFAULT/fallback only -- automatically overwritten at load time
+                             # from the scenario CSV's plant/farm capacity column (Farm_MW/Plant_MW)
+    discount_rate: 0.07     # Annual discount rate (r)
+    epsilon_steps: 20       # number of Pareto points swept between 0 and epsilon_max
+    # Capacity bounds are expressed as ratios of producer_capacity, so they
+    # automatically rescale to whichever plant/farm's data is loaded.
+    battery_capacity_min_ratio: 0.4
+    battery_capacity_max_ratio: 10.0
+    hydrogen_capacity_min_ratio: 1
+    hydrogen_capacity_max_ratio: 200
+    electrolyzer_capacity_min_ratio: 0.1
+    electrolyzer_capacity_max_ratio: 1.5
+    fuel_cell_capacity_min_ratio: 0.1
+    fuel_cell_capacity_max_ratio: 1.5
+    augmentation_weight: 0.000001  # delta, weight on the augmented epsilon-constraint slack term
+    kinetic_limited_h2_techs: []  # H^kin: no hydrogen storage tech in the current dataset has an independent kinetic rate limit
 
 # ----------------------------------------------------
 # EXPERIMENT DEFINITION
@@ -35,16 +44,18 @@ model_params:
 experiment:
   technologies_to_optimize:
     Battery:
-      - ['Lithium-ion', 2015, 'ctrl']
-      - ['Vanadium RFB', 2015, 'ctrl']
-      - ['Na-S', 2015, 'ctrl']
-      - ['Na-NiCl2', 2015, 'ctrl']
+      - ['Li-ion LFP', 2040, 'ctrl']
+      - ['Li-ion NMC', 2040, 'ctrl']
+      - ['Vanadium RFB', 2040, 'ctrl']
+      - ['Na-S', 2040, 'ctrl']
     Hydrogen Storage:
-      - ['LOHC', 2015, 'ctrl']
-      - ['Compressed H2 tanks', 2019, 'ctrl']
+      - ['Compressed H2 tanks', 2040, 'ctrl']
+      #- ['Caverns', 2040, 'ctrl']
     Fuel Cell:
-      - ['sofc', 2022, 'ctrl']
-      - ['pemfc', 2022, 'ctrl']
+      - ['PEMFC', 2040, 'ctrl']
+      - ['SOFC', 2040, 'ctrl']
+      - ['H2 engine', 2040, 'ctrl']
+      - ['H2 turbine', 2040, 'ctrl']
     Electrolyzer:
-      - ['ael', 2022, 'ctrl']
-      - ['pem', 2022, 'ctrl']
+      - ['AEC', 2040, 'ctrl']
+      - ['PEMEC', 2040, 'ctrl']

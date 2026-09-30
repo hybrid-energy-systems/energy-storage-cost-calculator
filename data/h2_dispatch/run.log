@@ -1,0 +1,182 @@
+=== start Tue Sep 29 09:29:07 CEST 2026
+model code: /Users/saber/Documents/Documents - Mac/esc-new-tech-dataset @ e228770 (src/ has uncommitted changes)
+
+50Hertz 2025
+✅ Combined scenario/price data loaded for year 2025: 1 scenarios, 12 rows, plant capacity = 150.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+  design: Li-ion LFP 1,186 MWh | Compressed H2 tanks 150 MWh | PEMEC 15 MW | H2 engine 15 MW
+    [dispatch] optimal in 1.4s
+  net profit 17.913 M€/yr vs Pareto 17.913 (-0.00%)
+  electrolyser 369 h, reconversion 76 h, battery 454 cycles, H2 level range 80% (mean over scenarios)
+  (2s)
+
+50Hertz 2030
+✅ Combined scenario/price data loaded for year 2030: 5 scenarios, 60 rows, plant capacity = 150.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+  design: Sodium-ion 1,449 MWh | Compressed H2 tanks 150 MWh | PEMEC 15 MW | H2 engine 15 MW
+    [dispatch] optimal in 10.3s
+  net profit 19.433 M€/yr vs Pareto 19.433 (-0.00%)
+  electrolyser 594 h, reconversion 132 h, battery 425 cycles, H2 level range 73% (mean over scenarios)
+  (11s)
+
+50Hertz 2040
+✅ Combined scenario/price data loaded for year 2040: 5 scenarios, 60 rows, plant capacity = 150.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+  design: Sodium-ion 1,500 MWh | Compressed H2 tanks 183 MWh | PEMEC 15 MW | H2 engine 15 MW
+    [dispatch] optimal in 12.0s
+  net profit 23.523 M€/yr vs Pareto 23.524 (-0.01%)
+  electrolyser 848 h, reconversion 204 h, battery 422 cycles, H2 level range 72% (mean over scenarios)
+  (13s)
+
+50Hertz 2050
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 150.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+  design: Sodium-ion 1,500 MWh | Compressed H2 tanks 229 MWh | PEMEC 15 MW | H2 engine 15 MW
+    [dispatch] optimal in 15.2s
+  net profit 24.070 M€/yr vs Pareto 24.070 (-0.00%)
+  electrolyser 958 h, reconversion 255 h, battery 423 cycles, H2 level range 76% (mean over scenarios)
+  (16s)
+
+TenneT 2025
+✅ Combined scenario/price data loaded for year 2025: 1 scenarios, 12 rows, plant capacity = 100.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+  design: Li-ion LFP 783 MWh | Compressed H2 tanks 100 MWh | PEMEC 10 MW | H2 engine 10 MW
+    [dispatch] optimal in 0.8s
+  net profit 12.386 M€/yr vs Pareto 12.386 (-0.00%)
+  electrolyser 408 h, reconversion 84 h, battery 456 cycles, H2 level range 74% (mean over scenarios)
+  (1s)
+
+TenneT 2030
+✅ Combined scenario/price data loaded for year 2030: 5 scenarios, 60 rows, plant capacity = 100.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+  design: Sodium-ion 969 MWh | Compressed H2 tanks 100 MWh | PEMEC 10 MW | H2 engine 10 MW
+    [dispatch] optimal in 12.2s
+  net profit 13.948 M€/yr vs Pareto 13.949 (-0.00%)
+  electrolyser 598 h, reconversion 133 h, battery 428 cycles, H2 level range 76% (mean over scenarios)
+  (13s)
+
+TenneT 2040
+✅ Combined scenario/price data loaded for year 2040: 5 scenarios, 60 rows, plant capacity = 100.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+  design: Sodium-ion 1,000 MWh | Compressed H2 tanks 100 MWh | PEMEC 10 MW | H2 engine 10 MW
+    [dispatch] optimal in 13.1s
+  net profit 16.402 M€/yr vs Pareto 16.401 (+0.00%)
+  electrolyser 708 h, reconversion 170 h, battery 431 cycles, H2 level range 77% (mean over scenarios)
+  (14s)
+
+TenneT 2050
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 100.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+  design: Sodium-ion 1,000 MWh | Compressed H2 tanks 145 MWh | PEMEC 10 MW | H2 engine 10 MW
+    [dispatch] optimal in 15.9s
+  net profit 16.556 M€/yr vs Pareto 16.556 (-0.00%)
+  electrolyser 935 h, reconversion 249 h, battery 429 cycles, H2 level range 71% (mean over scenarios)
+  (17s)
+
+CAISO 2025
+✅ Combined scenario/price data loaded for year 2025: 1 scenarios, 12 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+  design: Li-ion LFP 232 MWh | Compressed H2 tanks 579 MWh | PEMEC 57.9 MW | H2 engine 57.9 MW
+    [dispatch] optimal in 0.8s
+  net profit 6.312 M€/yr vs Pareto 6.310 (+0.03%)
+  electrolyser 986 h, reconversion 203 h, battery 333 cycles, H2 level range 46% (mean over scenarios)
+  (1s)
+
+CAISO 2030
+✅ Combined scenario/price data loaded for year 2030: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+  design: Sodium-ion 232 MWh | Compressed H2 tanks 579 MWh | PEMEC 57.9 MW | H2 engine 57.9 MW
+    [dispatch] optimal in 13.1s
+  net profit 3.231 M€/yr vs Pareto 3.231 (+0.00%)
+  electrolyser 1,119 h, reconversion 249 h, battery 379 cycles, H2 level range 64% (mean over scenarios)
+  (14s)
+
+CAISO 2040
+✅ Combined scenario/price data loaded for year 2040: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+  design: Sodium-ion 5,790 MWh | Compressed H2 tanks 579 MWh | PEMEC 57.9 MW | H2 engine 57.9 MW
+    [dispatch] optimal in 14.5s
+  net profit 12.228 M€/yr vs Pareto 12.228 (-0.00%)
+  electrolyser 1,106 h, reconversion 266 h, battery 330 cycles, H2 level range 58% (mean over scenarios)
+  (16s)
+
+CAISO 2050
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+  design: Sodium-ion 5,790 MWh | Compressed H2 tanks 884 MWh | PEMEC 57.9 MW | H2 engine 57.9 MW
+    [dispatch] optimal in 12.1s
+  net profit 21.905 M€/yr vs Pareto 21.910 (-0.02%)
+  electrolyser 1,653 h, reconversion 440 h, battery 325 cycles, H2 level range 55% (mean over scenarios)
+  (13s)
+
+NYISO 2025
+✅ Combined scenario/price data loaded for year 2025: 1 scenarios, 12 rows, plant capacity = 500.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+  design: Li-ion LFP 200 MWh | Compressed H2 tanks 500 MWh | PEMEC 50 MW | H2 engine 50 MW
+    [dispatch] optimal in 0.9s
+  net profit 29.401 M€/yr vs Pareto 29.401 (+0.00%)
+  electrolyser 8 h, reconversion 2 h, battery 415 cycles, H2 level range 40% (mean over scenarios)
+  (1s)
+
+NYISO 2030
+✅ Combined scenario/price data loaded for year 2030: 5 scenarios, 60 rows, plant capacity = 500.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+  design: Sodium-ion 200 MWh | Compressed H2 tanks 500 MWh | PEMEC 50 MW | H2 engine 50 MW
+    [dispatch] optimal in 14.3s
+  net profit 23.971 M€/yr vs Pareto 23.971 (+0.00%)
+  electrolyser 140 h, reconversion 31 h, battery 473 cycles, H2 level range 75% (mean over scenarios)
+  (15s)
+
+NYISO 2040
+✅ Combined scenario/price data loaded for year 2040: 5 scenarios, 60 rows, plant capacity = 500.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+  design: Sodium-ion 2,953 MWh | Compressed H2 tanks 500 MWh | PEMEC 50 MW | H2 engine 50 MW
+    [dispatch] optimal in 12.6s
+  net profit 26.811 M€/yr vs Pareto 26.829 (-0.07%)
+  electrolyser 193 h, reconversion 46 h, battery 471 cycles, H2 level range 76% (mean over scenarios)
+  (14s)
+
+NYISO 2050
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 500.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+  design: Sodium-ion 3,000 MWh | Compressed H2 tanks 500 MWh | PEMEC 50 MW | H2 engine 50 MW
+    [dispatch] optimal in 11.7s
+  net profit 31.740 M€/yr vs Pareto 31.728 (+0.04%)
+  electrolyser 242 h, reconversion 64 h, battery 470 cycles, H2 level range 75% (mean over scenarios)
+  (13s)
+
+✅ 16 results -> /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data/h2_dispatch/summary_v2.csv
+saved /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/paper/figures/fig_h2_operation_2050.pdf / .png
+=== H2 DISPATCH DONE Tue Sep 29 09:32:03 CEST 2026

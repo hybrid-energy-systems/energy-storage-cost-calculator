@@ -1,0 +1,65 @@
+model code: /Users/saber/Documents/Documents - Mac/esc-new-tech-dataset @ e228770 (src/ has uncommitted changes)
+
+50Hertz 2050  k_price=1 k_pv=1  winter-spring 37.6 €/MWh, season means 55.5 / 62.7 / 78.2 / 93.1, negative hours spring 20%
+    [pv] optimal in 2.1s
+    [pv] profit 4.06 M€/yr | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | H2 chain net +0.00 M€/yr (3s)
+    [free] optimal in 166.5s
+    [free] profit 26.45 M€/yr | Sodium-ion 1500 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | H2 chain net +0.00 M€/yr (168s)
+    [forced] optimal in 244.9s
+    [forced] profit 24.50 M€/yr | Sodium-ion 1500 MWh | PEMEC 15.0 MW, Compressed H2 tanks 150 MWh, H2 engine 15.0 MW | H2 chain net -1.94 M€/yr (246s)
+
+50Hertz 2050  k_price=2 k_pv=1  winter-spring 75.2 €/MWh, season means 38.8 / 53.2 / 84.2 / 114.0, negative hours spring 23%
+    [pv] optimal in 1.9s
+    [pv] profit 3.97 M€/yr | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | H2 chain net +0.00 M€/yr (3s)
+    [free] optimal in 400.7s
+    [free] profit 26.18 M€/yr | Sodium-ion 1500 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | H2 chain net +0.00 M€/yr (402s)
+    [forced] optimal in 317.6s
+    [forced] profit 24.34 M€/yr | Sodium-ion 1500 MWh | PEMEC 15.0 MW, Compressed H2 tanks 217 MWh, H2 engine 15.0 MW | H2 chain net -1.73 M€/yr (319s)
+
+50Hertz 2050  k_price=3 k_pv=1  winter-spring 112.8 €/MWh, season means 22.2 / 43.7 / 90.3 / 135.0, negative hours spring 27%
+    [pv] optimal in 1.9s
+    [pv] profit 4.07 M€/yr | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | H2 chain net +0.00 M€/yr (3s)
+    [free] optimal in 457.8s
+    [free] profit 26.02 M€/yr | Sodium-ion 1500 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | H2 chain net +0.00 M€/yr (459s)
+    [forced] optimal in 331.7s
+    [forced] profit 24.31 M€/yr | Sodium-ion 1500 MWh | PEMEC 15.0 MW, Compressed H2 tanks 229 MWh, H2 engine 15.0 MW | H2 chain net -1.56 M€/yr (333s)
+
+50Hertz 2050  k_price=4 k_pv=1  winter-spring 150.4 €/MWh, season means 5.5 / 34.2 / 96.3 / 155.9, negative hours spring 32%
+    [pv] optimal in 2.0s
+    [pv] profit 4.27 M€/yr | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | H2 chain net +0.00 M€/yr (3s)
+    [free] optimal in 494.6s
+    [free] profit 25.99 M€/yr | Sodium-ion 1500 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | H2 chain net +0.00 M€/yr (496s)
+    [forced] optimal in 394.1s
+    [forced] profit 24.45 M€/yr | Sodium-ion 1500 MWh | PEMEC 15.0 MW, Compressed H2 tanks 229 MWh, H2 engine 15.0 MW | H2 chain net -1.38 M€/yr (395s)
+
+50Hertz 2050  k_price=5 k_pv=1  winter-spring 188.0 €/MWh, season means -11.2 / 24.8 / 102.3 / 176.8, negative hours spring 46%
+    [pv] optimal in 2.1s
+    [pv] profit 4.58 M€/yr | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | H2 chain net +0.00 M€/yr (4s)
+    [free] optimal in 689.5s
+    [free] profit 26.22 M€/yr | Sodium-ion 1500 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | H2 chain net +0.00 M€/yr (691s)
+    [forced] optimal in 359.0s
+    [forced] profit 24.84 M€/yr | Sodium-ion 1500 MWh | PEMEC 15.0 MW, Compressed H2 tanks 229 MWh, H2 engine 15.0 MW | H2 chain net -1.11 M€/yr (360s)
+
+50Hertz 2050  k_price=6 k_pv=1  winter-spring 225.6 €/MWh, season means -27.8 / 15.3 / 108.4 / 197.8, negative hours spring 70%
+    [pv] optimal in 2.1s
+    [pv] profit 4.97 M€/yr | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | H2 chain net +0.00 M€/yr (3s)
+WARNING: Loading a SolverResults object with a warning status into
+model.name="HybridEnergySystemOptimization";
+    - termination condition: maxIterations
+    - message from solver: Gurobi 13.0.0\x3a time limit with a feasible
+      solution; objective 26585804.07845455; 849681 simplex iterations; 3734
+      branch-and-cut nodes; No basis.; No dual variables returned.
+    [free] maxIterations in 1202.0s
+  ❌ free: no solution: maxIterations
+WARNING: Loading a SolverResults object with a warning status into
+model.name="HybridEnergySystemOptimization";
+    - termination condition: maxIterations
+    - message from solver: Gurobi 13.0.0\x3a time limit with a feasible
+      solution; objective 25411166.90412181; 648902 simplex iterations; 2056
+      branch-and-cut nodes; No basis.; No dual variables returned.
+    [forced] maxIterations in 1202.3s
+  ❌ forced: no solution: maxIterations
+
+50Hertz 2050  k_price=8 k_pv=1  winter-spring 300.8 €/MWh, season means -61.2 / -3.7 / 120.4 / 239.6, negative hours spring 96%
+    [pv] optimal in 2.6s
+    [pv] profit 5.91 M€/yr | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | H2 chain net +0.00 M€/yr (4s)

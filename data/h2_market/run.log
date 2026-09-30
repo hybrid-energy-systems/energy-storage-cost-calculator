@@ -1,0 +1,96 @@
+=== start Tue Sep 29 09:34:02 CEST 2026
+model code: /Users/saber/Documents/Documents - Mac/esc-new-tech-dataset @ e228770 (src/ has uncommitted changes)
+
+TenneT 2050 — study check
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 100.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [check] optimal in 134.3s
+    reproduction: 16.578 vs 16.556 M€/yr (+0.13%)
+    [] profit 16.58 M€/yr | PEMEC 10.0 MW, Compressed H2 tanks 100 MWh, H2 engine 10.0 MW | H2 sold 0.02 kt/yr
+    (135s)
+
+✅ 1 cases -> /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data/h2_market/results_v2.csv
+model code: /Users/saber/Documents/Documents - Mac/esc-new-tech-dataset @ e228770 (src/ has uncommitted changes)
+
+50Hertz 2050 — study S1
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 150.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [S1] optimal in 30.7s
+    [mandate=none, h2_price=3.0] profit 29.12 M€/yr | AEC 125.1 MW, None 0 MWh, None 0.0 MW | H2 sold 5.14 kt/yr
+    (32s)
+
+TenneT 2050 — study S1
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 100.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [S1] optimal in 31.5s
+    [mandate=none, h2_price=3.0] profit 19.25 M€/yr | AEC 66.7 MW, None 0 MWh, None 0.0 MW | H2 sold 2.71 kt/yr
+    (33s)
+
+CAISO 2050 — study S1
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [S1] optimal in 35.6s
+    [mandate=none, h2_price=3.0] profit 256.46 M€/yr | AEC 868.5 MW, None 0 MWh, None 0.0 MW | H2 sold 159.05 kt/yr
+    (37s)
+
+NYISO 2050 — study S1
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 500.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [S1] optimal in 41.8s
+    [mandate=none, h2_price=3.0] profit 111.52 M€/yr | AEC 750.0 MW, None 0 MWh, None 0.0 MW | H2 sold 94.87 kt/yr
+    (43s)
+
+✅ 4 cases -> /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data/h2_market/results_v2.csv
+model code: /Users/saber/Documents/Documents - Mac/esc-new-tech-dataset @ e228770 (src/ has uncommitted changes)
+
+CAISO 2050 — study S3
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [S3] optimal in 28.2s
+    [mandate=none, h2_price=3.0, green=True] profit 139.73 M€/yr | AEC 868.5 MW, None 0 MWh, None 0.0 MW | H2 sold 59.20 kt/yr
+    (29s)
+
+50Hertz 2050 — study S3
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 150.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [S3] optimal in 24.2s
+    [mandate=none, h2_price=3.0, green=True] profit 28.59 M€/yr | AEC 104.5 MW, None 0 MWh, None 0.0 MW | H2 sold 3.56 kt/yr
+    (25s)
+
+✅ 2 cases -> /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data/h2_market/results_v2.csv
+model code: /Users/saber/Documents/Documents - Mac/esc-new-tech-dataset @ e228770 (src/ has uncommitted changes)
+
+CAISO 2050 — study S3
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [S3] optimal in 24.4s
+    [mandate=none, h2_price=3.0, s_kg=1.0, green=True] profit 175.41 M€/yr | AEC 868.5 MW, None 0 MWh, None 0.0 MW | H2 sold 59.20 kt/yr
+    (25s)
+
+50Hertz 2050 — study S3
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 150.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [S3] optimal in 18.6s
+    [mandate=none, h2_price=3.0, s_kg=1.0, green=True] profit 31.02 M€/yr | AEC 137.1 MW, None 0 MWh, None 0.0 MW | H2 sold 4.58 kt/yr
+    (20s)
+
+✅ 2 cases -> /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data/h2_market/results_v2.csv
+=== H2 MARKET DONE Tue Sep 29 09:40:24 CEST 2026

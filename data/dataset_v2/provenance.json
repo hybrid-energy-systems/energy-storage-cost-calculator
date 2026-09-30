@@ -1,0 +1,443 @@
+{
+  "sites": {
+    "DE_50HZ_weesow": {
+      "name": "Solarpark Weesow-Willmersdorf",
+      "tso_or_iso": "50Hertz",
+      "market_key": "DE",
+      "ac_capacity_mw": 150.0,
+      "coordinates": [
+        52.6597,
+        13.7361
+      ],
+      "weather_years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "mean_capacity_factor": 0.1505,
+      "native_currency": "EUR",
+      "price_file_currency": "EUR",
+      "fx_rate_applied": 1.0,
+      "fx_rate_source": "ECB euro foreign exchange reference rates, calendar-2025 mean of daily observations, retrieved via api.frankfurter.dev",
+      "annual_yield_gwh": {
+        "2015": 193.6,
+        "2016": 185.3,
+        "2017": 177.5,
+        "2018": 209.6,
+        "2019": 201.3,
+        "2020": 199.4,
+        "2021": 186.6,
+        "2022": 209.3,
+        "2023": 198.9,
+        "2024": 203.4,
+        "2025": 212.8
+      },
+      "observed_price_stats": {
+        "da": {
+          "mean": 89.322,
+          "min": -250.32,
+          "max": 583.4,
+          "hours_negative": 576,
+          "n_hours": 8760
+        }
+      },
+      "projection_factors": {
+        "2025": {
+          "projection_factor": 1.0,
+          "degradation": 1.0,
+          "climate": 1.0,
+          "repowering": 1.0
+        },
+        "2030": {
+          "projection_factor": 0.95111,
+          "degradation": 0.95111,
+          "climate": 1.0,
+          "repowering": 1.0
+        },
+        "2040": {
+          "projection_factor": 0.909134,
+          "degradation": 0.90461,
+          "climate": 1.005,
+          "repowering": 1.0
+        },
+        "2050": {
+          "projection_factor": 0.868988,
+          "degradation": 0.860384,
+          "climate": 1.01,
+          "repowering": 1.0
+        }
+      },
+      "files": [
+        "DE/mapping/day_cluster_map_DE_50HZ_weesow_2025.csv",
+        "DE/scenarios/scenarios_DE_50HZ_weesow_2025_actual.csv",
+        "DE/scenarios/scenarios_DE_50HZ_weesow_2025_scaled.csv",
+        "DE/prices/price_scenario_diagnostics_DE_50HZ_weesow_2025.csv",
+        "DE/prices/prices_DE_50HZ_weesow_2025.csv",
+        "DE/mapping/day_cluster_map_DE_50HZ_weesow_2030.csv",
+        "DE/scenarios/scenarios_DE_50HZ_weesow_2030_actual.csv",
+        "DE/scenarios/scenarios_DE_50HZ_weesow_2030_scaled.csv",
+        "DE/prices/price_scenario_diagnostics_DE_50HZ_weesow_2030.csv",
+        "DE/prices/prices_DE_50HZ_weesow_2030.csv",
+        "DE/mapping/day_cluster_map_DE_50HZ_weesow_2040.csv",
+        "DE/scenarios/scenarios_DE_50HZ_weesow_2040_actual.csv",
+        "DE/scenarios/scenarios_DE_50HZ_weesow_2040_scaled.csv",
+        "DE/prices/price_scenario_diagnostics_DE_50HZ_weesow_2040.csv",
+        "DE/prices/prices_DE_50HZ_weesow_2040.csv",
+        "DE/mapping/day_cluster_map_DE_50HZ_weesow_2050.csv",
+        "DE/scenarios/scenarios_DE_50HZ_weesow_2050_actual.csv",
+        "DE/scenarios/scenarios_DE_50HZ_weesow_2050_scaled.csv",
+        "DE/prices/price_scenario_diagnostics_DE_50HZ_weesow_2050.csv",
+        "DE/prices/prices_DE_50HZ_weesow_2050.csv"
+      ]
+    },
+    "DE_TTG_schornhof": {
+      "name": "Solarpark Schornhof",
+      "tso_or_iso": "TenneT",
+      "market_key": "DE",
+      "ac_capacity_mw": 100.0,
+      "coordinates": [
+        48.6483,
+        11.2231
+      ],
+      "weather_years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "mean_capacity_factor": 0.1577,
+      "native_currency": "EUR",
+      "price_file_currency": "EUR",
+      "fx_rate_applied": 1.0,
+      "fx_rate_source": "ECB euro foreign exchange reference rates, calendar-2025 mean of daily observations, retrieved via api.frankfurter.dev",
+      "annual_yield_gwh": {
+        "2015": 135.1,
+        "2016": 132.6,
+        "2017": 133.3,
+        "2018": 143.6,
+        "2019": 138.9,
+        "2020": 139.3,
+        "2021": 137.0,
+        "2022": 145.7,
+        "2023": 139.4,
+        "2024": 134.3,
+        "2025": 142.0
+      },
+      "observed_price_stats": {
+        "da": {
+          "mean": 89.322,
+          "min": -250.32,
+          "max": 583.4,
+          "hours_negative": 576,
+          "n_hours": 8760
+        }
+      },
+      "projection_factors": {
+        "2025": {
+          "projection_factor": 1.0,
+          "degradation": 1.0,
+          "climate": 1.0,
+          "repowering": 1.0
+        },
+        "2030": {
+          "projection_factor": 0.95589,
+          "degradation": 0.95589,
+          "climate": 1.0,
+          "repowering": 1.0
+        },
+        "2040": {
+          "projection_factor": 0.913702,
+          "degradation": 0.909156,
+          "climate": 1.005,
+          "repowering": 1.0
+        },
+        "2050": {
+          "projection_factor": 0.873355,
+          "degradation": 0.864708,
+          "climate": 1.01,
+          "repowering": 1.0
+        }
+      },
+      "files": [
+        "DE/mapping/day_cluster_map_DE_TTG_schornhof_2025.csv",
+        "DE/scenarios/scenarios_DE_TTG_schornhof_2025_actual.csv",
+        "DE/scenarios/scenarios_DE_TTG_schornhof_2025_scaled.csv",
+        "DE/prices/price_scenario_diagnostics_DE_TTG_schornhof_2025.csv",
+        "DE/prices/prices_DE_TTG_schornhof_2025.csv",
+        "DE/mapping/day_cluster_map_DE_TTG_schornhof_2030.csv",
+        "DE/scenarios/scenarios_DE_TTG_schornhof_2030_actual.csv",
+        "DE/scenarios/scenarios_DE_TTG_schornhof_2030_scaled.csv",
+        "DE/prices/price_scenario_diagnostics_DE_TTG_schornhof_2030.csv",
+        "DE/prices/prices_DE_TTG_schornhof_2030.csv",
+        "DE/mapping/day_cluster_map_DE_TTG_schornhof_2040.csv",
+        "DE/scenarios/scenarios_DE_TTG_schornhof_2040_actual.csv",
+        "DE/scenarios/scenarios_DE_TTG_schornhof_2040_scaled.csv",
+        "DE/prices/price_scenario_diagnostics_DE_TTG_schornhof_2040.csv",
+        "DE/prices/prices_DE_TTG_schornhof_2040.csv",
+        "DE/mapping/day_cluster_map_DE_TTG_schornhof_2050.csv",
+        "DE/scenarios/scenarios_DE_TTG_schornhof_2050_actual.csv",
+        "DE/scenarios/scenarios_DE_TTG_schornhof_2050_scaled.csv",
+        "DE/prices/price_scenario_diagnostics_DE_TTG_schornhof_2050.csv",
+        "DE/prices/prices_DE_TTG_schornhof_2050.csv"
+      ]
+    },
+    "US_CAISO_solarstar": {
+      "name": "Solar Star (I + II)",
+      "tso_or_iso": "CAISO",
+      "market_key": "CAISO",
+      "ac_capacity_mw": 579.0,
+      "coordinates": [
+        34.83,
+        -118.398
+      ],
+      "weather_years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "mean_capacity_factor": 0.3172,
+      "native_currency": "USD",
+      "price_file_currency": "EUR",
+      "fx_rate_applied": 0.887,
+      "fx_rate_source": "ECB euro foreign exchange reference rates, calendar-2025 mean of daily observations, retrieved via api.frankfurter.dev",
+      "annual_yield_gwh": {
+        "2015": 1614.1,
+        "2016": 1628.9,
+        "2017": 1588.4,
+        "2018": 1598.2,
+        "2019": 1567.1,
+        "2020": 1632.1,
+        "2021": 1640.0,
+        "2022": 1657.8,
+        "2023": 1571.7,
+        "2024": 1601.0,
+        "2025": 1611.6
+      },
+      "observed_price_stats": {
+        "da": {
+          "mean": 32.218,
+          "min": -40.353,
+          "max": 112.587,
+          "hours_negative": 976,
+          "n_hours": 8760
+        },
+        "reg_up": {
+          "mean": 2.35,
+          "min": 0.14,
+          "max": 50.501,
+          "hours_negative": 0,
+          "n_hours": 8760
+        },
+        "reg_dn": {
+          "mean": 4.98,
+          "min": 0.01,
+          "max": 42.476,
+          "hours_negative": 0,
+          "n_hours": 8760
+        }
+      },
+      "projection_factors": {
+        "2025": {
+          "projection_factor": 1.0,
+          "degradation": 1.0,
+          "climate": 1.0,
+          "repowering": 1.0
+        },
+        "2030": {
+          "projection_factor": 0.927569,
+          "degradation": 0.927569,
+          "climate": 1.0,
+          "repowering": 1.0
+        },
+        "2040": {
+          "projection_factor": 0.880456,
+          "degradation": 0.88222,
+          "climate": 0.998,
+          "repowering": 1.0
+        },
+        "2050": {
+          "projection_factor": 0.834893,
+          "degradation": 0.839089,
+          "climate": 0.995,
+          "repowering": 1.0
+        }
+      },
+      "files": [
+        "US/mapping/day_cluster_map_US_CAISO_solarstar_2025.csv",
+        "US/scenarios/scenarios_US_CAISO_solarstar_2025_actual.csv",
+        "US/scenarios/scenarios_US_CAISO_solarstar_2025_scaled.csv",
+        "US/prices/price_scenario_diagnostics_US_CAISO_solarstar_2025.csv",
+        "US/prices/prices_US_CAISO_solarstar_2025.csv",
+        "US/mapping/day_cluster_map_US_CAISO_solarstar_2030.csv",
+        "US/scenarios/scenarios_US_CAISO_solarstar_2030_actual.csv",
+        "US/scenarios/scenarios_US_CAISO_solarstar_2030_scaled.csv",
+        "US/prices/price_scenario_diagnostics_US_CAISO_solarstar_2030.csv",
+        "US/prices/prices_US_CAISO_solarstar_2030.csv",
+        "US/mapping/day_cluster_map_US_CAISO_solarstar_2040.csv",
+        "US/scenarios/scenarios_US_CAISO_solarstar_2040_actual.csv",
+        "US/scenarios/scenarios_US_CAISO_solarstar_2040_scaled.csv",
+        "US/prices/price_scenario_diagnostics_US_CAISO_solarstar_2040.csv",
+        "US/prices/prices_US_CAISO_solarstar_2040.csv",
+        "US/mapping/day_cluster_map_US_CAISO_solarstar_2050.csv",
+        "US/scenarios/scenarios_US_CAISO_solarstar_2050_actual.csv",
+        "US/scenarios/scenarios_US_CAISO_solarstar_2050_scaled.csv",
+        "US/prices/price_scenario_diagnostics_US_CAISO_solarstar_2050.csv",
+        "US/prices/prices_US_CAISO_solarstar_2050.csv"
+      ]
+    },
+    "US_NYISO_cider": {
+      "name": "Cider Solar Farm",
+      "tso_or_iso": "NYISO",
+      "market_key": "NYISO",
+      "ac_capacity_mw": 500.0,
+      "coordinates": [
+        43.073,
+        -78.189
+      ],
+      "weather_years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "mean_capacity_factor": 0.2113,
+      "native_currency": "USD",
+      "price_file_currency": "EUR",
+      "fx_rate_applied": 0.887,
+      "fx_rate_source": "ECB euro foreign exchange reference rates, calendar-2025 mean of daily observations, retrieved via api.frankfurter.dev",
+      "annual_yield_gwh": {
+        "2015": 973.5,
+        "2016": 994.3,
+        "2017": 885.1,
+        "2018": 868.3,
+        "2019": 887.0,
+        "2020": 927.3,
+        "2021": 917.7,
+        "2022": 945.8,
+        "2023": 913.4,
+        "2024": 924.3,
+        "2025": 951.8
+      },
+      "observed_price_stats": {
+        "da": {
+          "mean": 54.338,
+          "min": 8.74,
+          "max": 350.64,
+          "hours_negative": 0,
+          "n_hours": 8760
+        },
+        "reg_cap": {
+          "mean": 13.128,
+          "min": 2.36,
+          "max": 229.26,
+          "hours_negative": 0,
+          "n_hours": 8760
+        }
+      },
+      "projection_factors": {
+        "2025": {
+          "projection_factor": 1.0,
+          "degradation": 1.0,
+          "climate": 1.0,
+          "repowering": 1.0
+        },
+        "2030": {
+          "projection_factor": 0.985075,
+          "degradation": 0.985075,
+          "climate": 1.0,
+          "repowering": 1.0
+        },
+        "2040": {
+          "projection_factor": 0.935041,
+          "degradation": 0.936915,
+          "climate": 0.998,
+          "repowering": 1.0
+        },
+        "2050": {
+          "projection_factor": 0.886654,
+          "degradation": 0.891109,
+          "climate": 0.995,
+          "repowering": 1.0
+        }
+      },
+      "files": [
+        "US/mapping/day_cluster_map_US_NYISO_cider_2025.csv",
+        "US/scenarios/scenarios_US_NYISO_cider_2025_actual.csv",
+        "US/scenarios/scenarios_US_NYISO_cider_2025_scaled.csv",
+        "US/prices/price_scenario_diagnostics_US_NYISO_cider_2025.csv",
+        "US/prices/prices_US_NYISO_cider_2025.csv",
+        "US/mapping/day_cluster_map_US_NYISO_cider_2030.csv",
+        "US/scenarios/scenarios_US_NYISO_cider_2030_actual.csv",
+        "US/scenarios/scenarios_US_NYISO_cider_2030_scaled.csv",
+        "US/prices/price_scenario_diagnostics_US_NYISO_cider_2030.csv",
+        "US/prices/prices_US_NYISO_cider_2030.csv",
+        "US/mapping/day_cluster_map_US_NYISO_cider_2040.csv",
+        "US/scenarios/scenarios_US_NYISO_cider_2040_actual.csv",
+        "US/scenarios/scenarios_US_NYISO_cider_2040_scaled.csv",
+        "US/prices/price_scenario_diagnostics_US_NYISO_cider_2040.csv",
+        "US/prices/prices_US_NYISO_cider_2040.csv",
+        "US/mapping/day_cluster_map_US_NYISO_cider_2050.csv",
+        "US/scenarios/scenarios_US_NYISO_cider_2050_actual.csv",
+        "US/scenarios/scenarios_US_NYISO_cider_2050_scaled.csv",
+        "US/prices/price_scenario_diagnostics_US_NYISO_cider_2050.csv",
+        "US/prices/prices_US_NYISO_cider_2050.csv"
+      ]
+    }
+  },
+  "built_on": "2026-09-25",
+  "weather_window": [
+    2015,
+    2025
+  ],
+  "price_base_year": 2025,
+  "generation_target_years": [
+    2030,
+    2040,
+    2050
+  ],
+  "price_target_years": [
+    2025,
+    2030,
+    2040,
+    2050
+  ],
+  "price_treatment": "stochastic_conditional_within_cluster",
+  "price_scenario_config": {
+    "enabled": true,
+    "conditioning": "hourwise",
+    "min_days_for_conditioning": 8,
+    "ridge_alpha": 1.0,
+    "mean_preserving": true,
+    "seed_offset": 1000
+  }
+}

@@ -1,0 +1,271 @@
+# ---------------------------------------------------------------------------
+# PROJECTION PARAMETERS
+# ---------------------------------------------------------------------------
+# EVERY number in this file is an ASSUMPTION, not an observation. 2030/2040/2050
+# generation and prices cannot be measured; they are constructed from observed
+# 2015-2024 weather and observed 2025 prices using the transformations below.
+#
+# The defaults are anchored to published scenario studies (cited per block).
+# They are deliberately exposed here so that a reviewer can see, change and
+# sensitivity-test every coefficient. Nothing in the pipeline hard-codes them.
+# ---------------------------------------------------------------------------
+
+# ===========================================================================
+# A. GENERATION PROJECTION
+# ===========================================================================
+# A solar farm's future output is NOT a demand-style forecast. Its drivers are:
+#   (1) the weather distribution at that location  -> taken from 10 ERA5 years
+#   (2) module degradation since commissioning     -> deterministic
+#   (3) long-run change in surface irradiance      -> small, climate-model based
+# There is no fleet-growth term, because the plant's nameplate is fixed.
+generation:
+
+  # Linear annual DC performance loss. 0.5%/yr is the NREL PVWatts / Jordan &
+  # Kurtz (2013) median for c-Si. Set to 0.0 to disable.
+  degradation_rate_per_year: 0.005
+
+  # Multiplicative change in surface shortwave radiation vs. the 2015-2024
+  # mean, from CMIP6 multi-model means under a middle-of-the-road pathway.
+  # These are ~1% effects and are included for completeness, not because they
+  # materially move the result. Set all to 1.0 to switch the effect off.
+  irradiance_trend_factor:
+    DE:
+      2030: 1.000
+      2040: 1.005
+      2050: 1.010     # slight brightening over Central Europe (aerosol decline)
+    US:
+      2030: 1.000
+      2040: 0.998
+      2050: 0.995     # slight dimming over the US Southwest (cloud/aerosol)
+
+  # Optional repowering / module-efficiency uplift applied at a given year.
+  # 1.0 = no repowering. Use this if you want to model a mid-life rebuild.
+  repowering_factor:
+    2030: 1.0
+    2040: 1.0
+    2050: 1.0
+
+  # Fixed system losses applied to DC output before the inverter (soiling,
+  # wiring, mismatch, connections, light-induced degradation, nameplate
+  # tolerance, availability). 14% is the NREL PVWatts v5 default stack.
+  system_losses_fraction: 0.14
+
+
+# ===========================================================================
+# B. PRICE PROJECTION
+# ===========================================================================
+# Observed 2025 hourly prices are transformed in two independent steps:
+#
+#   Step 1 (LEVEL):  scale the annual mean by `level_factor`.
+#   Step 2 (SHAPE):  deepen the midday trough in proportion to the growth in
+#                    solar penetration, via a linear merit-order slope.
+#
+# Both are applied by project_prices.py; the formula is in METHODS.md Step 6.
+prices:
+
+  # ---- Step 1: annual mean price level, relative to observed 2025 = 1.00 ----
+  # DE:    falling real wholesale prices as RES share rises, partly offset by
+  #        the ETS CO2 price path. Anchored to BMWK Langfristszenarien 3 and
+  #        Ariadne scenario wholesale price trajectories.
+  # CAISO: modest decline; heavy solar+storage build suppresses the mean.
+  # NYISO: broadly flat to rising, because CLCPA-driven electrification adds
+  #        load faster than NY adds zero-marginal-cost supply.
+  level_factor:
+    DE:
+      2025: 1.00
+      2030: 0.92
+      2040: 0.85
+      2050: 0.80
+    CAISO:
+      2025: 1.00
+      2030: 0.95
+      2040: 0.92
+      2050: 0.90
+    NYISO:
+      2025: 1.00
+      2030: 1.00
+      2040: 1.05
+      2050: 1.05
+
+  # ---- Step 2: solar share of annual electricity generation ----------------
+  # Used only as a *difference* from the base year, so only the trajectory
+  # shape matters, not the absolute calibration.
+  #   DE:    2024 actual ~14%; 215 GW by 2030 (EEG 2023), ~400 GW by 2040.
+  #   CAISO: utility+behind-meter solar already ~28% of CAISO energy.
+  #   NYISO: low today; CLCPA targets 70% renewable by 2030, 100% by 2040.
+  solar_share:
+    DE:
+      2025: 0.14
+      2030: 0.22
+      2040: 0.28
+      2050: 0.30
+    CAISO:
+      2025: 0.28
+      2030: 0.38
+      2040: 0.45
+      2050: 0.50
+    NYISO:
+      2025: 0.04
+      2030: 0.15
+      2040: 0.25
+      2050: 0.30
+
+  # Merit-order slope: how strongly a unit of extra solar penetration presses
+  # down the price in hours when solar is producing. Dimensionless; the price
+  # adjustment is  -merit_order_slope * d(solar_share) * (pv_h - pv_mean) * P_ref.
+  # 2.5 reproduces roughly the midday depression observed in DE between 2019
+  # and 2024 as PV share rose from ~9% to ~14%. Calibration note in METHODS.md.
+  merit_order_slope: 2.5
+
+  # Price floor. EPEX allows -500 EUR/MWh; CAISO/NYISO floor at -150 USD/MWh.
+  floor:
+    DE: -500.0
+    CAISO: -150.0
+    NYISO: -150.0
+
+  # ---- Balancing / regulation prices --------------------------------------
+  # CAISO has native Reg Up (RU) and Reg Down (RD) products, fetched directly.
+  # NYISO and DE do not publish a symmetric up/down energy-price pair that maps
+  # onto the model's lambda_UP / lambda_DW, so those are DERIVED from the
+  # day-ahead price using the ratios below.
+  #
+  # The DE defaults (1.756 / 0.350) reproduce the ratios already embedded in
+  # the project's existing data/market_prices.csv, so results stay comparable
+  # with earlier runs. Replace them with metered aFRR energy prices from
+  # regelleistung.net when you have them (see MANUAL_DATA.md).
+  balancing:
+    DE:
+      mode: "ratio"
+      up_over_da: 1.756
+      dw_over_da: 0.350
+    NYISO:
+      mode: "ratio_plus_regulation"
+      # NYISO publishes one symmetric NYCA Regulation Capacity price. It is
+      # used as the spread around the day-ahead price:
+      #   UP = DA + k_up * RegCap,  DW = max(floor, DA - k_dw * RegCap)
+      k_up: 1.0
+      k_dw: 1.0
+    CAISO:
+      mode: "native"
+      # UP = DA + RU_clearing_price ; DW = DA - RD_clearing_price
+      # (opportunity-cost convention; see METHODS.md Step 5c)
+
+  # Scarcity scaling of the up/down spread into the future. As thermal
+  # capacity retires and net-load ramps steepen, balancing spreads widen.
+  spread_scaling:
+    2025: 1.00
+    2030: 1.15
+    2040: 1.35
+    2050: 1.50
+
+
+  # ---- Currency ------------------------------------------------------------
+  # src/model.py maximises `revenue - total_cost` in ONE objective. Costs come
+  # from the technology database (Danish Energy Agency catalogue, `capex_meur`),
+  # which is denominated in EUR. Prices must therefore be in EUR too, or the
+  # objective adds EUR costs to USD revenue and the Pareto front is a hybrid of
+  # two currencies.
+  #
+  # Rate: mean of the 256 ECB euro reference rates published during calendar
+  # 2025 (via api.frankfurter.dev), USD -> EUR = 0.88700, i.e. EUR/USD 1.1274.
+  #
+  # The SAME rate is applied to every target year on purpose. There is no
+  # defensible 2040 or 2050 exchange-rate forecast, so holding the real rate
+  # constant is the standard convention in techno-economic studies: it keeps
+  # the cross-country comparison about energy-system economics rather than
+  # about an invented FX path. Set `enabled: false` to keep native currency
+  # (and then do NOT mix the US files with the EUR-denominated tech database).
+  currency:
+    enabled: true
+    target: "EUR"
+    rate_source: >-
+      ECB euro foreign exchange reference rates, calendar-2025 mean of daily
+      observations, retrieved via api.frankfurter.dev
+    to_target:
+      DE: 1.0          # DE-LU prices are already EUR
+      CAISO: 0.88700   # USD -> EUR
+      NYISO: 0.88700   # USD -> EUR
+
+
+# ===========================================================================
+# C. CLUSTERING / SCENARIO GENERATION
+# ===========================================================================
+clustering:
+  n_clusters_per_season: 3     # must stay 3: src/loader.py hard-codes CLUSTERS_PER_SEASON
+  n_scenarios_per_cluster: 5   # must stay 5: src/loader.py divides Cluster_Prob by (5*4)
+  pca_components: 5
+  random_state: 42
+
+  # ---- Stochastic within-cluster prices (dataset_v2 only) ------------------
+  # Off by default: dataset_v1 keeps one deterministic price vector per
+  # (season, cluster), which is what src/loader.py currently expects. When
+  # enabled, prices become a distribution CONDITIONAL on the generation draw,
+  # so scenario j's price vector pairs with scenario j's PV profile. See the
+  # module docstring of price_scenarios.py for the formulation.
+  #
+  # This does NOT touch the generation draws: PV scenarios in dataset_v2 are
+  # bit-identical to dataset_v1, so capacity factors and annual yields are
+  # unchanged and only the price columns are new.
+  price_scenarios:
+    enabled: false
+
+    # How the price draw is tied to the generation draw.
+    #   hourwise  each price hour is regressed on [the day's total generation,
+    #             that hour's generation] - the two channels of the merit-order
+    #             term in the price projection, evaluated on the profile as
+    #             actually emitted (after inverter clipping and night masking)
+    #   none      prices keep their within-cluster dispersion but are drawn
+    #             independently of generation; useful as a control run to
+    #             isolate how much of the result the correlation is worth
+    #
+    # Conditioning on the profile's leading PCA scores was tried and rejected:
+    # it correlates prices with a signal that clipping removes from the emitted
+    # generation file. See the module docstring of price_scenarios.py.
+    conditioning: "hourwise"
+
+    # Base-year days a cluster needs before it is conditioned at all. Equation
+    # (1) costs 3 parameters per hour, so below roughly 8 days the slope is
+    # noise; those clusters fall back to an unconditional bootstrap of their
+    # observed days. At these four sites this affects only Solar Star's
+    # low-yield summer regime, which holds 3 base-year days.
+    min_days_for_conditioning: 8
+
+    # Ridge shrinkage on the standardised regressors. The smallest conditioned
+    # cluster has 10 days against 3 parameters; without a penalty its fitted
+    # slopes swing between seeds.
+    ridge_alpha: 1.0
+
+    # Re-centre the draws so their probability-weighted mean reproduces the
+    # deterministic dataset_v1 price exactly. Keep true unless you specifically
+    # want sampling noise in the mean: it is what makes a v1-vs-v2 Pareto
+    # comparison attributable to dispersion alone.
+    mean_preserving: true
+
+    # Added to clustering.random_state for the price residual bootstrap, so the
+    # price draws are reproducible without consuming the generation RNG stream
+    # (which would change the PV scenarios).
+    seed_offset: 1000
+
+  # Seasons are defined on ASTRONOMICAL boundaries for DE (matching the
+  # project's existing scenario_generation notebook) and on meteorological
+  # boundaries for the US, where the market-relevant split is summer-peak
+  # driven. Set `use_astronomical: true` for both to force consistency.
+  use_astronomical: true
+
+
+# ===========================================================================
+# D. OUTPUT SCALING
+# ===========================================================================
+output:
+  # The four real plants are 100-579 MW AC. The project's existing config.yaml
+  # is tuned around an ~80 MW producer with 32-1000 MWh of battery, so feeding
+  # a 579 MW plant in unchanged will produce a Pareto front on a completely
+  # different scale.
+  #
+  #   null  -> emit each plant at its TRUE nameplate (physically correct)
+  #   <MW>  -> linearly rescale every plant to this common AC nameplate, which
+  #            makes the four sites directly comparable and keeps the existing
+  #            capacity bounds in config.yaml meaningful
+  #
+  # Both variants are written: `*_actual.csv` and, when set, `*_scaled.csv`.
+  reference_plant_mw: 80.0

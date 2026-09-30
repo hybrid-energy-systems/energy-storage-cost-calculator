@@ -1,0 +1,199 @@
+{
+  "area": "50Hertz",
+  "year": 2040,
+  "farm": "Solarpark Weesow-Willmersdorf",
+  "plant_capacity_mw": 150.0,
+  "data_version": "v1",
+  "tech_data": {
+    "Battery": {
+      "Li-ion LFP": {
+        "storage_capacity_mwh": 1.0,
+        "charge_mw": 0.25,
+        "discharge_mw": 0.25,
+        "capex_meur": 93368.03339082719,
+        "fixed_om_per_mw_annual": 1867.360667816544,
+        "var_om_per_mwh": 0.5,
+        "charge_efficiency": 0.9539392014169455,
+        "discharge_efficiency": 0.9539392014169455,
+        "roundtrip_efficiency": 0.91,
+        "lifetime_years": 22.0,
+        "gamma_ch": 0.25,
+        "gamma_dis": 0.25,
+        "c_cap_normalized": 93368.03339082719,
+        "c_fom_normalized": 466.840166954136
+      },
+      "Li-ion NMC": {
+        "storage_capacity_mwh": 1.0,
+        "charge_mw": 0.25,
+        "discharge_mw": 0.25,
+        "capex_meur": 110087.02123384121,
+        "fixed_om_per_mw_annual": 2752.1755308460297,
+        "var_om_per_mwh": 2.263,
+        "charge_efficiency": 0.959166304662544,
+        "discharge_efficiency": 0.959166304662544,
+        "roundtrip_efficiency": 0.92,
+        "lifetime_years": 30.0,
+        "gamma_ch": 0.25,
+        "gamma_dis": 0.25,
+        "c_cap_normalized": 110087.02123384121,
+        "c_fom_normalized": 688.0438827115074
+      },
+      "Sodium-ion": {
+        "storage_capacity_mwh": 1.0,
+        "charge_mw": 0.25,
+        "discharge_mw": 0.25,
+        "capex_meur": 85898.590719561,
+        "fixed_om_per_mw_annual": 1717.97181439122,
+        "var_om_per_mwh": 0.5,
+        "charge_efficiency": 0.9486832980505138,
+        "discharge_efficiency": 0.9486832980505138,
+        "roundtrip_efficiency": 0.9,
+        "lifetime_years": 25.0,
+        "gamma_ch": 0.25,
+        "gamma_dis": 0.25,
+        "c_cap_normalized": 85898.590719561,
+        "c_fom_normalized": 429.492953597805
+      },
+      "Vanadium RFB": {
+        "storage_capacity_mwh": 1.0,
+        "charge_mw": 0.25,
+        "discharge_mw": 0.25,
+        "capex_meur": 208017.42697299088,
+        "fixed_om_per_mw_annual": 3120.261404594864,
+        "var_om_per_mwh": 1.207,
+        "charge_efficiency": 0.8831760866327847,
+        "discharge_efficiency": 0.8831760866327847,
+        "roundtrip_efficiency": 0.78,
+        "lifetime_years": 20.0,
+        "gamma_ch": 0.25,
+        "gamma_dis": 0.25,
+        "c_cap_normalized": 208017.42697299088,
+        "c_fom_normalized": 780.065351148716
+      },
+      "Na-S": {
+        "storage_capacity_mwh": 1.0,
+        "charge_mw": 0.1666666666666667,
+        "discharge_mw": 0.1666666666666667,
+        "capex_meur": 167974.00249838099,
+        "fixed_om_per_mw_annual": 2519.6100374757157,
+        "var_om_per_mwh": 2.401,
+        "charge_efficiency": 0.9219544457292888,
+        "discharge_efficiency": 0.9219544457292888,
+        "roundtrip_efficiency": 0.85,
+        "lifetime_years": 24.0,
+        "gamma_ch": 0.1666666666666667,
+        "gamma_dis": 0.1666666666666667,
+        "c_cap_normalized": 167974.00249838099,
+        "c_fom_normalized": 419.9350062459527
+      }
+    },
+    "Hydrogen Storage": {
+      "Compressed H2 tanks": {
+        "storage_capacity_mwh": 1.0,
+        "charge_mw": 0.0434782608695652,
+        "discharge_mw": 0.0,
+        "capex_meur": 15411.1957621135,
+        "fixed_om_per_mw_annual": 362.570387599974,
+        "var_om_per_mwh": 0.0,
+        "charge_efficiency": 0.8959999999999998,
+        "discharge_efficiency": 1.0,
+        "roundtrip_efficiency": 0.8959999999999998,
+        "lifetime_years": 30.0,
+        "gamma_ch": 0.0434782608695652,
+        "gamma_dis": 0.0,
+        "c_cap_normalized": 15411.1957621135,
+        "c_fom_normalized": 15.763929895651039
+      },
+      "Salt cavern": {
+        "storage_capacity_mwh": 1.0,
+        "charge_mw": 0.0011668611435239,
+        "discharge_mw": 0.0011668611435239,
+        "capex_meur": 2010.9999999999,
+        "fixed_om_per_mw_annual": 40.22000000000001,
+        "var_om_per_mwh": 20.11,
+        "charge_efficiency": 0.99,
+        "discharge_efficiency": 1.0,
+        "roundtrip_efficiency": 0.99,
+        "lifetime_years": 100.0,
+        "gamma_ch": 0.0011668611435239,
+        "gamma_dis": 0.0011668611435239,
+        "c_cap_normalized": 2010.9999999999,
+        "c_fom_normalized": 0.04693115519253127
+      }
+    },
+    "Fuel Cell": {
+      "PEMFC": {
+        "discharge_mw": 1.0,
+        "capex_meur": 1059021.5458529554,
+        "fixed_om_per_mw_annual": 63460.0,
+        "var_om_per_mwh": 0.0,
+        "discharge_efficiency": 0.5,
+        "lifetime_years": 10.0
+      },
+      "SOFC": {
+        "discharge_mw": 1.0,
+        "capex_meur": 1732508.0753090375,
+        "fixed_om_per_mw_annual": 93520.0,
+        "var_om_per_mwh": 0.0,
+        "discharge_efficiency": 0.6,
+        "lifetime_years": 20.0
+      },
+      "H2 engine": {
+        "discharge_mw": 1.0,
+        "capex_meur": 826444.5048243684,
+        "fixed_om_per_mw_annual": 11890.0,
+        "var_om_per_mwh": 6.679999999999998,
+        "discharge_efficiency": 0.4361000000000001,
+        "lifetime_years": 25.0
+      },
+      "H2 turbine": {
+        "discharge_mw": 1.0,
+        "capex_meur": 711341.7443748605,
+        "fixed_om_per_mw_annual": 24449.0,
+        "var_om_per_mwh": 6.480000000000001,
+        "discharge_efficiency": 0.3950000000000001,
+        "lifetime_years": 25.0
+      }
+    },
+    "Electrolyzer": {
+      "AEC": {
+        "charge_mw": 1.0,
+        "capex_meur": 566874.7342839246,
+        "fixed_om_per_mw_annual": 22674.989371356976,
+        "charge_efficiency": 0.653,
+        "lifetime_years": 25.0
+      },
+      "PEMEC": {
+        "charge_mw": 1.0,
+        "capex_meur": 658672.3829425969,
+        "fixed_om_per_mw_annual": 13173.447658851936,
+        "charge_efficiency": 0.6159999999999999,
+        "lifetime_years": 25.0
+      }
+    }
+  },
+  "selection": "exactly_one",
+  "scenario_file": "data/results_de/dataset_DE_50HZ_weesow_2030-2050_actual.csv",
+  "mapping_file": "data/results_de/day_to_cluster_mapping_DE_50HZ_weesow_2030-2050_actual.csv",
+  "tech_db": "data/tech_db/energy_storage_components_data_M150_Vsa4_melted_long.csv",
+  "tech_vintage": 2040,
+  "epsilon_min": 2273816.3332367917,
+  "epsilon_max": 13154373.397385282,
+  "epsilon_steps": 20,
+  "points_solved": 20,
+  "max_profit": 25299195.784420423,
+  "max_profit_point": {
+    "Battery": "Sodium-ion",
+    "battery_capacity_mwh": 1500.0,
+    "battery_power_mw": 375.0,
+    "battery_duration_h": 4.0,
+    "Hydrogen": "Compressed H2 tanks",
+    "h2_capacity_mwh": 150.0,
+    "Electrolyzer": "PEMEC",
+    "el_capacity_mw": 15.0,
+    "FuelCell": "H2 engine",
+    "fc_capacity_mw": 15.0
+  },
+  "commit": "e22877011cba133e8bc881767701149cf2f8ae94",
+  "wall_seconds": 2202.80357503891
+}
