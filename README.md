@@ -178,7 +178,9 @@ This file is the core of the model's techno-economic data. It uses a "long" or "
 
 For the case-study campaigns this database is not edited by hand: `build_tech_db_vsa2.py`
 generates it from a `surface_parameter_tables_Vsa*.xlsx` cost surface, averaged over the
-capacity range the model can actually choose from, so it is rebuilt per plant size. See
+capacity range the model can actually choose from, so it is rebuilt per plant size.
+**`surface_parameter_tables_Vsa5.xlsx` is the current workbook**, used for every result
+that should be quoted; Vsa2 and Vsa4 remain only so earlier campaigns can be traced. See
 [RUNS.md](RUNS.md#technology-data).
 
 The required columns are:

@@ -118,11 +118,21 @@ no tabulated withdrawal rate; it is set equal to the charge rate (symmetric,
 conservative) rather than zero, which would silently forbid discharge whenever the
 kinetic limit is enforced.
 
-| Workbook | Contents |
-| :--- | :--- |
-| `surface_parameter_tables_Vsa2.xlsx` | Li-ion NMC/LFP, Na-S, Vanadium RFB, compressed H₂ tanks, AEC/PEMEC, PEMFC/SOFC/H₂ engine/H₂ turbine |
-| `surface_parameter_tables_Vsa4.xlsx` | adds **Sodium-ion** and **Salt cavern**; revises Li-ion LFP |
-| `surface_parameter_tables_Vsa5.xlsx` | replaces the cavern's flat specific cost with a size-dependent curve valid from 3.3 GWh |
+**`surface_parameter_tables_Vsa5.xlsx` is the current workbook** and the one behind
+every result that should be quoted. Vsa2 and Vsa4 are kept only so the earlier campaigns
+can be traced; pass `--tech-data Vsa5` unless you are deliberately reproducing an older
+run.
+
+| Workbook | Status | Contents |
+| :--- | :--- | :--- |
+| `surface_parameter_tables_Vsa2.xlsx` | superseded | Li-ion NMC/LFP, Na-S, Vanadium RFB, compressed H₂ tanks, AEC/PEMEC, PEMFC/SOFC/H₂ engine/H₂ turbine |
+| `surface_parameter_tables_Vsa4.xlsx` | superseded | adds **Sodium-ion** and **Salt cavern**; revises Li-ion LFP |
+| **`surface_parameter_tables_Vsa5.xlsx`** | **current** | replaces the cavern's flat specific cost with a size-dependent curve valid from 3.3 GWh |
+
+The technology choice is not stable across these generations, so the workbook matters:
+under Vsa2 the battery is always Li-ion NMC, while under Vsa4 and Vsa5 sodium-ion
+displaces it from 2030 onwards (LFP wins in 2025, where sodium-ion still carries a
+premium).
 
 Fixed O&M is defined in the workbooks as a share of the **size-adjusted, per-MWh**
 capital cost (2.5% NMC; 2.0% LFP, sodium-ion, cavern; 1.5% VRFB and Na-S; 2.35% tanks
