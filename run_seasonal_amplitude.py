@@ -215,7 +215,7 @@ def run_mode(site_key, year, mode, curt, args, solver):
         return meta, None, 0.0
     model.bestbound = Suffix(direction=Suffix.IMPORT)
     ok, result, seconds = R.solve_once(solver, model, mode)
-    at_limit = not ok and 'feasible solution' in str(result.solver.message or '')
+    at_limit = not ok and 'with a feasible solution' in str(result.solver.message or '')
     if not (ok or at_limit):   # a time-limited incumbent is kept, flagged, with its gap
         raise RuntimeError(f'no solution: {result.solver.termination_condition}')
     row = report(model)

@@ -51,13 +51,15 @@ Usage:
 """
 
 import argparse
+import hashlib
 import json
 import os
 import sys
 import time
 
+import numpy as np
 import pandas as pd
-from pyomo.environ import (Constraint, Expression, NonNegativeReals, Objective, Param, Var,
+from pyomo.environ import (Binary, Constraint, Expression, NonNegativeReals, Objective, Param, Var,
                            maximize, value)
 
 import run_pv_only as P   # worktree on sys.path; build() identical to run_pareto
@@ -80,10 +82,20 @@ STUDIES = {  # name -> list of case settings (sweeps expand into several cases)
     'free0': [dict(mandate='free0', offtake='spot', h2_price=0.0)],  # free mode without floors
     'S4': [dict(mandate='fc_optional', offtake='spot', h2_price=0.0, reserve_h=48.0, s_cap=s)
            for s in (0.0, 50.0, 100.0, 150.0, 200.0)],
+    # C: hydrogen supply curves, no mandate, every price x matching rule x electrolyser cost case
+    # (lists overridable with --h2-prices, --matching, --el-cost; a premium s_kg acts like a
+    # price increase of phi * s_kg, so the curves also give the premium's effect)
+    'C': [dict(mandate='none', offtake='spot', h2_price=p, matching=r, el_cost=c)
+          for c in ('dea',) for r in ('none', 'annual', 'monthly', 'hourly')
+          for p in (1.0, 1.5, 2.0, 2.5, 3.0, 4.0)],
 }
 CASE_DEFAULTS = dict(mandate='keep', offtake='spot', h2_price=0.0, delivery_cost=0.0,
                      s_kg=0.0, premium_years=10.0, s_cap=0.0, reserve_h=0.0, grant=0.0,
-                     green=False, eua_path='uba')
+                     green=False, eua_path='uba', matching=None, el_cost='dea',
+                     curt=False, no_import=False)
+MATCHING = ('none', 'annual', 'monthly', 'hourly')
+MONTH_DAYS = (31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
+PROFILE_DIR = os.path.join(OUT_DIR, 'profiles')
 
 # EU ETS price paths [€2025/t] for the low-price threshold (register rows C1-C3 in
 # reports/Hydrogen economics parameter sources.md): realised 2025 average
@@ -132,47 +144,94 @@ def green_threshold(year, eua_path):
     return max(20.0, 0.36 * EUA_PATHS[eua_path][year])
 
 
+def pv_available(m, t, w):
+    """PV output the plant can use in an hour: output minus curtailment when curtailment is on."""
+    return m.e[t, w] - m.e_curt[t, w] if hasattr(m, 'e_curt') else m.e[t, w]
+
+
+def period_day_counts(m, matching):
+    """{period: {representative day k: number of calendar days}} for annual or calendar-month
+    matching, from the model's day-to-representative-day sequence."""
+    bounds = np.cumsum(MONTH_DAYS)
+    period = (lambda d: 0) if matching == 'annual' else \
+        (lambda d: min(int(np.searchsorted(bounds, d, side='right')), 11))
+    counts = {}
+    for d in m.real_days:
+        k = int(value(m.day_to_repday[d]))
+        counts.setdefault(period(d), {}).setdefault(k, 0)
+        counts[period(d)][k] += 1
+    return counts
+
+
 def add_green_rule(m, case):
     """Renewable-hydrogen eligibility, EU (DR 2023/1184) or US (45V, T.D. 10023).
 
-    Electrolyser input is split into co-located PV (pv_el) and grid power (grid_el).
+    Electrolyser input is split into the plant's own PV (pv_el, at most its usable output in
+    the same hour) and grid power (grid_el). With case['matching'] set, the rule is explicit:
 
-    EU sites:
-      before 2030  monthly temporal correlation, approximated per season
-                   (the model's months are its 3 representative days per season):
-                   seasonal electrolyser use <= seasonal PV output
-      from 2030    hourly: pv_el <= PV output; grid power only in hours with a
-                   day-ahead price <= max(20, 0.36 × EUA) (Art. 6), and in any
-                   case only up to the plant's own unused PV output over the year
-                   (additionality, Arts. 4(4)-5; interpreting the plant's own PV
-                   exports as the qualifying renewable volume)
-    US sites (45V): annual matching before 2030, hourly from 2030, no
-                   low-price exemption.
+      hourly   EU: grid power only in hours with a day-ahead price <= max(20, 0.36 x EUA)
+               (Art. 6) and in total at most the plant's own unused PV output (additionality,
+               Arts. 4(4)-5, interpreting the plant's exports as the qualifying renewable volume);
+               US: no grid power (hourly matching with the plant's own PV)
+      monthly  per calendar month (from the day sequence), electrolyser use <= usable PV output;
+      annual   the same over the year. For EU sites, grid power in low-price hours is exempt
+               (Art. 6) and additionality applies; for US sites there is no exemption.
+
+    Without case['matching'] the original year-based rule applies: EU monthly matching
+    approximated per season and US annual matching before 2030, hourly from 2030.
     """
-    year, region = case['year'], case['region']
+    year, region, matching = case['year'], case['region'], case.get('matching')
     m.pv_el = Var(m.t, m.w, domain=NonNegativeReals, doc='PV power into the electrolyser [MW]')
     m.grid_el = Var(m.t, m.w, domain=NonNegativeReals, doc='Grid power into the electrolyser [MW]')
     m.el_split = Constraint(m.t, m.w, rule=lambda m, t, w:
         sum(m.z_el_in[e, t, w] for e in m.electrolyzer_options) == m.pv_el[t, w] + m.grid_el[t, w])
-    m.pv_el_limit = Constraint(m.t, m.w, rule=lambda m, t, w: m.pv_el[t, w] <= m.e[t, w])
-    hourly = year >= 2030
+    m.pv_el_limit = Constraint(m.t, m.w, rule=lambda m, t, w: m.pv_el[t, w] <= pv_available(m, t, w))
+    thr = green_threshold(year, case['eua_path']) if region == 'EU' else None
+
+    def additionality(m):
+        m.green_additionality = Constraint(m.w, rule=lambda m, w:
+            sum(m.pi[t, w] * m.grid_el[t, w] for t in m.t)
+            <= sum(m.pi[t, w] * (pv_available(m, t, w) - m.pv_el[t, w]) for t in m.t))
+
+    if matching in ('annual', 'monthly'):
+        counted = lambda t, w: 0.0 if thr is not None and value(m.lambdaD[t, w]) <= thr else 1.0
+        exempt = [(t, w) for t in m.t for w in m.w if counted(t, w) == 0.0 and value(m.e[t, w]) > 0]
+        if exempt:
+            # In exempt hours grid power is not counted against the matching volume, so the solver
+            # would label PV it uses on site as grid power and count that PV again as matching volume.
+            # Netting at the connection point: the electrolyser uses the plant's PV first, i.e.
+            # pv_el = min(electrolyser input, usable PV), enforced with one binary per exempt hour.
+            big = max(m.P_el_bar.ub, max(value(m.e[t, w]) for t, w in exempt))
+            el_in = lambda m, t, w: sum(m.z_el_in[e, t, w] for e in m.electrolyzer_options)
+            m.pv_first_pick = Var(exempt, domain=Binary)
+            m.pv_first_a = Constraint(exempt, rule=lambda m, t, w:
+                m.pv_el[t, w] >= el_in(m, t, w) - big * m.pv_first_pick[t, w])
+            m.pv_first_b = Constraint(exempt, rule=lambda m, t, w:
+                m.pv_el[t, w] >= pv_available(m, t, w) - big * (1 - m.pv_first_pick[t, w]))
+        counts = period_day_counts(m, matching)
+        m.green_period = Constraint(sorted(counts), m.w, rule=lambda m, p, w:
+            sum(n * sum(m.pv_el[24 * k + h, w] + counted(24 * k + h, w) * m.grid_el[24 * k + h, w]
+                        for h in range(24)) for k, n in counts[p].items())
+            <= sum(n * sum(pv_available(m, 24 * k + h, w) for h in range(24))
+                   for k, n in counts[p].items()))
+        if region == 'EU':
+            additionality(m)
+        return
+    hourly = matching == 'hourly' or (matching is None and year >= 2030)
 
     if not hourly:
-        # monthly (EU, per season) or annual (US) matching of total electrolyser use
+        # original rule: monthly (EU, per season) or annual (US) matching of total electrolyser use
         season = (lambda t: (t // 24) // R.CLUSTERS_PER_SEASON) if region == 'EU' else (lambda t: 0)
         periods = sorted({season(t) for t in m.t})
         m.green_period = Constraint(periods, m.w, rule=lambda m, s, w:
             sum(m.pi[t, w] * (m.pv_el[t, w] + m.grid_el[t, w]) for t in m.t if season(t) == s)
-            <= sum(m.pi[t, w] * m.e[t, w] for t in m.t if season(t) == s))
+            <= sum(m.pi[t, w] * pv_available(m, t, w) for t in m.t if season(t) == s))
         return
 
     if region == 'EU':
-        thr = green_threshold(year, case['eua_path'])
         m.green_low_price = Constraint(m.t, m.w, rule=lambda m, t, w:
             m.grid_el[t, w] <= (m.P_el_bar if value(m.lambdaD[t, w]) <= thr else 0))
-        m.green_additionality = Constraint(m.w, rule=lambda m, w:
-            sum(m.pi[t, w] * m.grid_el[t, w] for t in m.t)
-            <= sum(m.pi[t, w] * (m.e[t, w] - m.pv_el[t, w]) for t in m.t))
+        additionality(m)
     else:
         m.green_hourly_us = Constraint(m.t, m.w, rule=lambda m, t, w: m.grid_el[t, w] == 0)
 
@@ -234,7 +293,8 @@ def extend(m, config, plant_mw, case):
         m.baseload = Constraint(m.t, m.w, rule=lambda m, t, w: m.q[t, w] == m.Q_bar)
 
     # S6 green rule (see add_green_rule)
-    if case['green']:
+    if case.get('matching') != 'none' and (case['green']
+                                          or case.get('matching') in ('annual', 'monthly', 'hourly')):
         add_green_rule(m, case)
 
     # Reserve: always hold H2 for reserve_h hours of full reconversion output
@@ -261,16 +321,25 @@ def extend(m, config, plant_mw, case):
 # Cases
 # ------------------------------------------------------------------------------
 
-def pareto_meta(site_key, year):
+def pareto_meta(site_key, year, case=None):
+    """run_meta of the Pareto run with the same operating rules (curtailment, no import) and the
+    same technology costs; None when no comparable run exists (e.g. the IEA electrolyser case)."""
+    case = case or {}
+    if case.get('el_cost', 'dea') != 'dea':
+        return None
     root = 'pareto_runs_2025_deterministic' if year == 2025 else 'pareto_runs_final_v2'
+    root += ('_curt' if case.get('curt') else '') + ('_noimport' if case.get('no_import') else '')
     path = os.path.join(HERE, 'data', root, f'{site_key}_{year}', 'run_meta.json')
     return json.load(open(path)) if os.path.exists(path) else None
 
 
 def run_case(site_key, year, study, case, args, solver, state):
     tag = P.dataset_tag_for(year)
-    model, meta = P.build(site_key, year, args.config_path, args.version, args.tech_data, tag)
+    model, meta = P.build(site_key, year, args.config_path, args.version, args.tech_data, tag,
+                          tech_scale=P.tech_scale_for(year, case['el_cost']))
     config = R.load_config(args.config_path)
+    # operating rules first: the green rule refers to the curtailed PV output
+    R.apply_operating_rules(model, curtail=case['curt'], no_import=case['no_import'])
     if case['mandate'] == 'none':
         remove_mandate(model, config, ['Hydrogen Storage', 'Electrolyzer', 'Fuel Cell'])
     elif case['mandate'] == 'fc_optional':
@@ -306,8 +375,12 @@ def run_case(site_key, year, study, case, args, solver, state):
     fc_out = 365 * sum(value(m.pi[t, w]) * sum(value(m.z_fc_out[f, t, w]) for f in m.fuel_cell_options)
                        for t in m.t for w in m.w)
     row.update(el_full_load_h=el_in / row['el_capacity_mw'] if row['el_capacity_mw'] else 0.0,
-               fc_out_mwh=fc_out)
-    ref = pareto_meta(site_key, year)
+               fc_out_mwh=fc_out, el_in_mwh=el_in,
+               **energy_accounting(m, site_key, year, study, case,
+                                   run=dict(version=args.version, tech_data=args.tech_data,
+                                            config=os.path.basename(args.config_path))),
+               data_version=args.version, tech_data=args.tech_data, config=os.path.basename(args.config_path))
+    ref = pareto_meta(site_key, year, case)
     if ref:
         row['pareto_max_profit'] = ref['max_profit']
         row['gain_vs_pareto'] = net_profit - ref['max_profit']
@@ -319,6 +392,50 @@ def run_case(site_key, year, study, case, args, solver, state):
           f"{row['el_capacity_mw']:.1f} MW, {row['Hydrogen']} {row['h2_capacity_mwh']:.0f} MWh, "
           f"{row['FuelCell']} {row['fc_capacity_mw']:.1f} MW | H2 sold {row['h2_sold_kt']:.2f} kt/yr")
     return row
+
+
+def case_id(site_key, year, study, case, run=None):
+    """Readable file stem plus a short hash of every case setting and the run settings."""
+    parts = [site_key, str(year), study, f"m-{case.get('matching') or ('green' if case['green'] else 'none')}",
+             f"p{case['h2_price']:g}", f"s{case['s_kg']:g}", case['el_cost']]
+    parts += ['curt'] if case['curt'] else []
+    parts += ['noimport'] if case['no_import'] else []
+    keyed = {k: case[k] for k in sorted(case) if k not in ('year', 'region')}
+    digest = hashlib.sha1(json.dumps([keyed, run or {}], sort_keys=True, default=str).encode()).hexdigest()[:8]
+    return '_'.join(parts + [digest])
+
+
+def energy_accounting(m, site_key, year, study, case, run=None):
+    """Annual electricity flows behind the hydrogen [MWh/yr], and an hourly profile (expected
+    over scenarios, per representative-day hour) saved for the CO2 accounting: electrolyser
+    input, its PV and grid parts, grid import and the day-ahead price."""
+    T = sorted(m.t)
+    pw = lambda t, w: value(m.pi[t, w]) * 365
+    el = {(t, w): sum(value(m.z_el_in[e, t, w]) for e in m.electrolyzer_options) for t in T for w in m.w}
+    pv_av = {(t, w): value(m.e[t, w]) - (value(m.e_curt[t, w]) if hasattr(m, 'e_curt') else 0.0)
+             for t in T for w in m.w}
+    # physical split at the connection point: the electrolyser uses the plant's PV first; the rest
+    # is grid power (battery discharge counts as grid here, which is conservative for CO2)
+    grid_el = {(t, w): max(0.0, el[t, w] - pv_av[t, w]) for t in T for w in m.w}
+    flow = {(t, w): value(m.eD[t]) + value(m.eUP[t, w]) + value(m.eDW[t, w]) for t in T for w in m.w}
+    rows = []
+    for t in T:
+        wsum = sum(pw(t, w) for w in m.w)   # days per year represented by this hour
+        rows.append(dict(t=t, rep_day=t // 24, hour=t % 24, days_per_year=wsum,
+                         el_in_mw=sum(pw(t, w) * el[t, w] for w in m.w) / wsum,
+                         grid_el_mw=sum(pw(t, w) * grid_el[t, w] for w in m.w) / wsum,
+                         import_mw=sum(pw(t, w) * max(0.0, -flow[t, w]) for w in m.w) / wsum,
+                         price=sum(pw(t, w) * value(m.lambdaD[t, w]) for w in m.w) / wsum))
+    prof = pd.DataFrame(rows)
+    os.makedirs(PROFILE_DIR, exist_ok=True)
+    cid = case_id(site_key, year, study, case, run)
+    prof.to_csv(os.path.join(PROFILE_DIR, cid + '.csv'), index=False)
+    annual = lambda col: float((prof[col] * prof['days_per_year']).sum())
+    grid = annual('grid_el_mw')
+    return dict(case_id=cid, grid_el_mwh=grid, pv_el_mwh=annual('el_in_mw') - grid,
+                grid_import_mwh=annual('import_mw'),
+                curtailed_mwh=(365 * sum(value(m.pi[t, w]) * value(m.e_curt[t, w]) for t in T for w in m.w)
+                               if hasattr(m, 'e_curt') else 0.0))
 
 
 def save(rows, version):
@@ -341,6 +458,15 @@ def main():
     ap.add_argument('--eua-path', choices=sorted(EUA_PATHS), default=None,
                     help='EU ETS path for the EU green-rule threshold (default uba)')
     ap.add_argument('--s-cap', type=float, default=None, help='override the capacity-payment sweep [€/kW·yr]')
+    ap.add_argument('--h2-prices', type=float, nargs='+', default=None,
+                    help='override the price sweep [€/kg] (study C)')
+    ap.add_argument('--matching', nargs='+', default=None, choices=MATCHING,
+                    help='override the matching rules (study C)')
+    ap.add_argument('--el-cost', nargs='+', default=None, choices=['dea', 'iea'],
+                    help='electrolyser cost case(s): Vsa5/DEA or IEA GHR 2026')
+    ap.add_argument('--curtail', action='store_true', help='PV may be curtailed at no cost')
+    ap.add_argument('--no-import', action='store_true',
+                    help='no grid electricity into the hybrid plant (day-ahead and balancing)')
     ap.add_argument('--data-version', dest='version', default='v2', choices=sorted(R.DATA_VERSIONS))
     ap.add_argument('--tech-data', default='Vsa5')
     ap.add_argument('--config', dest='config_path',
@@ -352,9 +478,21 @@ def main():
 
     targets = ([(s, DEFAULT_YEAR) for s in R.SITES] if args.targets == ['all'] else
                [(t.split(':')[0], int(t.split(':')[1])) for t in args.targets])
+    base_cases = STUDIES[args.study]
+    if args.h2_prices or args.matching or args.el_cost:   # rebuild the sweep from the lists given
+        prices = args.h2_prices or sorted({c['h2_price'] for c in base_cases})
+        rules = args.matching or list(dict.fromkeys(c.get('matching') for c in base_cases))
+        costs = args.el_cost or list(dict.fromkeys(c.get('el_cost', 'dea') for c in base_cases))
+        protos = []
+        for c in base_cases:
+            proto = {k: v for k, v in c.items() if k not in ('h2_price', 'matching', 'el_cost')}
+            if proto not in protos:
+                protos.append(proto)
+        base_cases = [dict(proto, h2_price=p, matching=r, el_cost=c)
+                      for proto in protos for c in costs for r in rules for p in prices]
     cases = []
-    for c in STUDIES[args.study]:
-        case = dict(CASE_DEFAULTS, **c)
+    for c in base_cases:
+        case = dict(CASE_DEFAULTS, **c, curt=args.curtail, no_import=args.no_import)
         if args.h2_price is not None:
             case['h2_price'] = args.h2_price
         if args.delivery_cost is not None:

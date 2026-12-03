@@ -19,11 +19,12 @@ negative-price energy, so curtailment is worth more without storage):
 
     net_profit(eps) - Pi_PV[curt]  <=  V(eps)  <=  net_profit(eps) - Pi_PV[no_curt]
 
-Model code, config and technology database are imported from the
-new-tech-dataset worktree, i.e. the code that produced the Pareto runs. This
-folder's src/ is an older model version and must not be used here. Scenario
-data are read from this folder's data/ (written by dataset_builder; the v2
-files are identical to the worktree copies).
+Model code, config and technology database come from this repository (branch
+new-tech-dataset-runs), which merged the new-tech-dataset campaign code that
+produced the Pareto runs. --code-root can point at another checkout. Scenario
+data are read from this folder's data/ (written by dataset_builder). The
+technology database is rebuilt with build_tech_db_vsa2 if it is missing, as
+run_pareto does.
 
 Usage:
     python run_pv_only.py all                     # 4 sites x 2025/2030/2040/2050
@@ -32,6 +33,7 @@ Usage:
 """
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -41,7 +43,7 @@ import time
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_CODE_ROOT = os.path.join(os.path.dirname(HERE), 'esc-new-tech-dataset')
+DEFAULT_CODE_ROOT = HERE   # the campaign model now lives in this repository
 
 
 def _code_root_from_argv(argv):
@@ -55,9 +57,9 @@ def _code_root_from_argv(argv):
 
 
 CODE_ROOT = _code_root_from_argv(sys.argv)
-sys.path.insert(0, CODE_ROOT)  # must shadow this folder's older src/
+sys.path.insert(0, CODE_ROOT)  # src/ and run_pareto are taken from CODE_ROOT
 
-from pyomo.environ import Constraint, NonNegativeReals, Var, value  # noqa: E402
+from pyomo.environ import Var, value  # noqa: E402
 
 import run_pareto as R  # noqa: E402
 import src.model  # noqa: E402
@@ -80,35 +82,84 @@ def dataset_tag_for(year, override=None):
     return TAG_2025 if year == 2025 else R.DATASET_TAG
 
 
+CODE_FILES = ('src/model.py', 'src/loader.py', 'run_pareto.py', 'run_pv_only.py', 'run_h2_market.py',
+              'run_robustness.py', 'run_full_year.py', 'run_seasonal_amplitude.py', 'run_h2_dispatch.py',
+              'build_tech_db_vsa2.py')
+
+
 def code_state():
-    """Commit of the model code, and whether src/ has uncommitted changes."""
+    """Commit of the model code, whether src/ has uncommitted changes, and a digest of the model and
+    study scripts as they are on disk (the study scripts are not all committed, so the commit alone
+    does not identify the code that ran)."""
     def git(*args):
         return subprocess.run(['git', '-C', CODE_ROOT, *args],
                               capture_output=True, text=True).stdout.strip()
+    h = hashlib.sha1()
+    for f in CODE_FILES:
+        path = os.path.join(CODE_ROOT, f)
+        if os.path.exists(path):
+            h.update(f.encode() + open(path, 'rb').read())
     return dict(commit=git('rev-parse', 'HEAD'),
-                src_dirty=bool(git('status', '--porcelain', 'src')))
+                src_dirty=bool(git('status', '--porcelain', 'src')),
+                code_digest=h.hexdigest()[:12])
 
 
 # ------------------------------------------------------------------------------
 # Model
 # ------------------------------------------------------------------------------
 
-def build(site_key, year, config_path, version, tech_data, tag):
-    """Build the model exactly as run_pareto.run() does, before any solve."""
+# Electrolyser cost case "iea": IEA Global Hydrogen Review 2026 installed costs outside China,
+# USD 2,200/kW (2025) and USD 1,700/kW (2030, STEPS), i.e. about 1.6x and 1.9x the mean of the
+# PEM and alkaline Vsa5 values; the IEA gives no later values, so the 2030 ratio is kept for 2040-2050
+# (reports/IEA Global Hydrogen Review 2026 extract.md).
+IEA_ELECTROLYSER_SCALE = {2025: 1.6, 2030: 1.9, 2040: 1.9, 2050: 1.9}
+COST_FIELDS = ('capex_meur', 'c_cap_normalized', 'fixed_om_per_mw_annual', 'fixed_om_per_mwh_annual',
+               'c_fom_normalized')
+
+
+def tech_scale_for(year, el_cost='dea', extra=None):
+    """Scaling spec {component: {field: factor}} for a cost case, merged with extra factors."""
+    scale = {}
+    if el_cost == 'iea':
+        f = IEA_ELECTROLYSER_SCALE[year]
+        scale['Electrolyzer'] = {k: f for k in ('capex_meur', 'fixed_om_per_mw_annual')}
+    for comp, fields in (extra or {}).items():
+        for k, f in fields.items():
+            scale.setdefault(comp, {})[k] = scale.get(comp, {}).get(k, 1.0) * f
+    return scale
+
+
+def scale_technology(tech, scale):
+    """Multiply technology parameters in place: scale = {component: {field: factor}}, with
+    'cost' standing for every capital and fixed-O&M field. Efficiencies are capped at 1."""
+    for comp, fields in (scale or {}).items():
+        for name, params in tech.get(comp, {}).items():
+            for field, f in fields.items():
+                targets = [k for k in COST_FIELDS if k in params] if field == 'cost' else [field]
+                for k in targets:
+                    if k in params:
+                        params[k] = params[k] * f
+                        if 'efficiency' in k:
+                            params[k] = min(params[k], 1.0)
+    return tech
+
+
+def build(site_key, year, config_path, version, tech_data, tag, tech_scale=None):
+    """Build the model exactly as run_pareto.run() does, before any solve. tech_scale
+    optionally scales technology parameters (scale_technology) before the model is built."""
     config = R.load_config(config_path)
     site = R.site_paths(site_key, version, tag)
     scenario_csv = os.path.join(HERE, site['scenario'])
     mapping_csv = os.path.join(HERE, site['mapping'])
 
     M, farm = R.plant_capacity(scenario_csv, site['area'], year)
-    db_path = os.path.join(CODE_ROOT, build_db_relpath(M, tech_data))
-    if not os.path.exists(db_path):
-        raise FileNotFoundError(f"{db_path} missing -- run run_pareto.py for this plant size first")
+    db_path = tech_db_path(M, tech_data, config)
 
     (e_data, pi_data, scenarios, lambda_d, lambda_up, lambda_dw,
      plant_capacity_mw) = load_combined_scenario_price_data(scenario_csv, year=year,
                                                            area=site['area'])
     tech = load_technology_data_from_db(db_path, R.retarget_tech_years(config, year))
+    scale_technology(tech, tech_scale)
 
     gp = config['model_params']['general']
     gp['producer_capacity'] = plant_capacity_mw   # also sets the 1.5 x Emax grid limit
@@ -124,14 +175,30 @@ def build(site_key, year, config_path, version, tech_data, tag):
     meta = dict(area=site_key, year=year, farm=farm, plant_capacity_mw=M,
                 data_version=version, dataset_tag=tag, scenarios=len(scenarios),
                 scenario_file=scenario_csv, mapping_file=mapping_csv,
-                config=config_path, tech_db=db_path)
+                config=config_path, tech_db=db_path, tech_scale=tech_scale or {})
     return model, meta
 
 
 def build_db_relpath(M, tech_data):
-    """Path of the technology database run_pareto builds for plant size M."""
-    return os.path.join('data', 'tech_db',
+    """Path of the technology database the study scripts use for plant size M. It lives in its own
+    folder: run_pareto.py rewrites data/tech_db/ at the start of every run, with --h2-case tank or
+    cavern dropping the other store and --no-storage averaging over an empty size window, so a
+    study script reading that file could pick up a restricted or half-written database."""
+    return os.path.join('data', 'tech_db', 'study',
                         f"energy_storage_components_data_M{M:g}_{tech_data}_melted_long.csv")
+
+
+def tech_db_path(M, tech_data, config=None, config_path=None):
+    """Absolute path of the study technology database for plant size M, built (exactly as
+    run_pareto.run() builds it, from the unrestricted configuration) if it does not exist yet."""
+    path = os.path.join(CODE_ROOT, build_db_relpath(M, tech_data))
+    if not os.path.exists(path):
+        cfg = config or R.load_config(config_path or os.path.join(CODE_ROOT, 'config_Vsa5_kin.yaml'))
+        built = R.build_tech_db_vsa2.build(
+            M, cfg, source_path=os.path.join(CODE_ROOT, R.build_tech_db_vsa2.TECH_SOURCES[tech_data]),
+            output_dir=os.path.dirname(path), label=f"M{M:g}_{tech_data}", verbose=False)
+        assert os.path.abspath(built) == os.path.abspath(path), (built, path)
+    return path
 
 
 def remove_storage(model):
@@ -152,27 +219,13 @@ def remove_storage(model):
 
 
 def allow_curtailment(model):
-    """Replace the energy balance with one that lets PV output be curtailed."""
-    model.e_curt = Var(model.t, model.w, domain=NonNegativeReals, doc="Curtailed PV [MW]")
+    """Replace the energy balance with one that lets PV output be curtailed (run_pareto's rule)."""
+    R.allow_curtailment(model)
 
-    def curt_limit_rule(m, t, w):
-        return m.e_curt[t, w] <= m.e[t, w]
-    model.curt_limit = Constraint(model.t, model.w, rule=curt_limit_rule)
 
-    # Same terms as model.py's regulation_rule, plus curtailment
-    def balance_curt_rule(m, t, w):
-        return (
-            m.eUP[t, w] + m.eDW[t, w]
-            == m.e[t, w]
-               - m.e_curt[t, w]
-               - m.eD[t]
-               - sum(m.z_charge[b, t, w] for b in m.battery_options)
-               + sum(m.z_discharge[b, t, w] for b in m.battery_options)
-               - sum(m.z_el_in[e, t, w] for e in m.electrolyzer_options)
-               + sum(m.z_fc_out[fc, t, w] for fc in m.fuel_cell_options)
-        )
-    model.energy_balance.deactivate()
-    model.energy_balance_curt = Constraint(model.t, model.w, rule=balance_curt_rule)
+def forbid_import(model):
+    """No grid electricity into the hybrid plant, day-ahead or balancing (run_pareto's rule)."""
+    R.forbid_import(model)
 
 
 # ------------------------------------------------------------------------------
