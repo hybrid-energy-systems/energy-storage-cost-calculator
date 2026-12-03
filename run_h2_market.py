@@ -221,7 +221,8 @@ def add_green_rule(m, case):
 
     if not hourly:
         # original rule: monthly (EU, per season) or annual (US) matching of total electrolyser use
-        season = (lambda t: (t // 24) // R.CLUSTERS_PER_SEASON) if region == 'EU' else (lambda t: 0)
+        n = R.clusters_per_season_of(m)   # representative days per season
+        season = (lambda t: (t // 24) // n) if region == 'EU' else (lambda t: 0)
         periods = sorted({season(t) for t in m.t})
         m.green_period = Constraint(periods, m.w, rule=lambda m, s, w:
             sum(m.pi[t, w] * (m.pv_el[t, w] + m.grid_el[t, w]) for t in m.t if season(t) == s)

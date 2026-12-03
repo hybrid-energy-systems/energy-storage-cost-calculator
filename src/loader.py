@@ -1,6 +1,24 @@
 import pandas as pd
 
 
+SEASONS = ['Spring', 'Summer', 'Fall', 'Winter']
+
+
+def clusters_per_season(df, source=''):
+    """Number of representative days (price regimes) per season, n, in a scenario dataset or a
+    day-to-cluster mapping (rows with 'Season' and 'Cluster'). Representative day
+    k = season_idx * n + cluster covers hours t = 24 k .. 24 k + 23, so every season must have
+    the same n and its clusters must be labelled 0 .. n-1. The paper's dataset has n = 3; the
+    tier-2 variants have 5 or 6."""
+    labels = {s: sorted(int(c) for c in df.loc[df['Season'] == s, 'Cluster'].unique())
+              for s in SEASONS}
+    sizes = {len(v) for v in labels.values()}
+    if len(sizes) != 1 or 0 in sizes or any(v != list(range(len(v))) for v in labels.values()):
+        raise ValueError(f"{source or 'data'}: every season needs clusters 0..n-1 with the same n; "
+                         f"found {labels}")
+    return sizes.pop()
+
+
 def normalize_capacity_parameters(tech_dict, capacity_key='storage_capacity_mwh'):
     """
     Computes per-MWh normalised charge/discharge rates and specific CAPEX
@@ -91,9 +109,9 @@ def load_combined_scenario_price_data(csv_path, year, area=None):
     capacity_col = 'Farm_MW' if 'Farm_MW' in df.columns else ('Plant_MW' if 'Plant_MW' in df.columns else None)
     plant_capacity_mw = float(df[capacity_col].iloc[0]) if capacity_col is not None else None
 
-    seasons = ['Spring', 'Summer', 'Fall', 'Winter']
+    seasons = SEASONS
     HOURS_PER_DAY = 24
-    CLUSTERS_PER_SEASON = 3
+    CLUSTERS_PER_SEASON = clusters_per_season(df, csv_path)
 
     scenario_ids = sorted(df['Scenario_ID'].unique())
     scenarios = ['w' + str(i) for i in scenario_ids]
@@ -127,8 +145,9 @@ def load_day_to_cluster_mapping(mapping_csv_path, year=None, area=None):
     Loads the real-calendar-day -> representative-day mapping produced by
     the scenario-generation notebooks, optionally filtering to a single
     year (and, for multi-region files, a single area), and converts it
-    into the representative-day index k (0-11) convention used throughout
-    the rest of the model (k = season_idx*3 + cluster_idx, matching
+    into the representative-day index k (0 .. 4n-1 for n regimes per
+    season; 0-11 in the paper's dataset) convention used throughout
+    the rest of the model (k = season_idx*n + cluster_idx, matching
     t_flat = k*24 + hour in load_combined_scenario_price_data).
 
     Parameters:
@@ -161,8 +180,8 @@ def load_day_to_cluster_mapping(mapping_csv_path, year=None, area=None):
 
     mapping_df = mapping_df.sort_values('Date').reset_index(drop=True)
 
-    seasons = ['Spring', 'Summer', 'Fall', 'Winter']
-    CLUSTERS_PER_SEASON = 3
+    seasons = SEASONS
+    CLUSTERS_PER_SEASON = clusters_per_season(mapping_df, mapping_csv_path)
 
     clusters_by_season = {
         s: sorted(mapping_df.loc[mapping_df['Season'] == s, 'Cluster'].unique())

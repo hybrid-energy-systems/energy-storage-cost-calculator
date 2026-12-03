@@ -79,6 +79,7 @@ def scenario_probabilities(meta):
 def storage_levels(model, day_sequence, meta, h2_mwh):
     """H2 level for every real day, hour and scenario."""
     probs = scenario_probabilities(meta)
+    n = R.clusters_per_season_of(model)   # representative days per season
     rows = []
     for w in model.w:
         for d in model.real_days:
@@ -86,7 +87,7 @@ def storage_levels(model, day_sequence, meta, h2_mwh):
             base = value(model.H_inter[d, w])
             for h in range(24):
                 level = base + value(model.Hstored[k * 24 + h, w])
-                rows.append((d, h, R.SEASON_NAMES[k // R.CLUSTERS_PER_SEASON], w,
+                rows.append((d, h, R.SEASON_NAMES[k // n], w,
                              probs.get(w, np.nan), level, 100 * level / h2_mwh if h2_mwh else np.nan))
     return pd.DataFrame(rows, columns=['day', 'hour', 'season', 'scenario', 'scenario_prob',
                                        'level_mwh', 'level_pct'])

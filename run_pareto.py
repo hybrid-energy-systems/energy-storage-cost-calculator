@@ -32,7 +32,8 @@ import yaml
 from pyomo.environ import (Constraint, NonNegativeReals, Objective, SolverFactory, SolverStatus,
                            Suffix, TerminationCondition, Var, minimize, value)
 
-from src.loader import (load_combined_scenario_price_data,
+from src.loader import (clusters_per_season,
+                        load_combined_scenario_price_data,
                         load_day_to_cluster_mapping,
                         load_technology_data_from_db)
 from src.model import build_model
@@ -66,7 +67,6 @@ GUROBI_ASL = os.environ.get(
     'site-packages/ampl_module_gurobi/bin/gurobiasl')
 
 SEASON_NAMES = ['Spring', 'Summer', 'Fall', 'Winter']
-CLUSTERS_PER_SEASON = 3
 CAP_THRESHOLD = 1e-3  # ignore numerically-negligible capacities
 
 # File names are <stem>_<tag>; the tag selects which build of the dataset to
@@ -128,16 +128,18 @@ def corrected_pi(pi_data, scenario_csv, area, year, day_sequence):
     file's own Cluster_Prob reflects a multi-year average while the mapping is
     a single representative year).
     """
-    k_to_season = {k: SEASON_NAMES[k // CLUSTERS_PER_SEASON] for k in range(4 * CLUSTERS_PER_SEASON)}
-    season_day_counts = Counter(k_to_season[k] for k in day_sequence)
-    k_counts = Counter(day_sequence)
-    cluster_prob = {k: k_counts[k] / season_day_counts[k_to_season[k]]
-                    for k in range(4 * CLUSTERS_PER_SEASON)}
-
     raw = pd.read_csv(scenario_csv)
     raw = raw[raw['Year'] == year]
     area_col = 'Area' if 'Area' in raw.columns else 'TSO'
     raw = raw[raw[area_col] == area]
+
+    n = clusters_per_season(raw, scenario_csv)   # representative days per season
+    days = range(len(SEASON_NAMES) * n)
+    k_to_season = {k: SEASON_NAMES[k // n] for k in days}
+    season_day_counts = Counter(k_to_season[k] for k in day_sequence)
+    k_counts = Counter(day_sequence)
+    cluster_prob = {k: k_counts[k] / season_day_counts[k_to_season[k]] for k in days}
+
     season_prob = raw.drop_duplicates('Season').set_index('Season')['Season_Prob'].to_dict()
     scenario_prob = raw.drop_duplicates('Scenario_ID').set_index('Scenario_ID')['Scenario_Prob'].to_dict()
 
@@ -146,6 +148,13 @@ def corrected_pi(pi_data, scenario_csv, area, year, day_sequence):
         pi_data[(t, scen)] = (season_prob[k_to_season[k]] * cluster_prob[k]
                               * scenario_prob[int(scen[1:])])
     return pi_data, cluster_prob
+
+
+def clusters_per_season_of(model):
+    """Representative days per season, n, in a built model (3 in the paper's dataset, 5 or 6 in
+    the tier-2 variants). Representative day k covers hours 24 k .. 24 k + 23; its season is
+    SEASON_NAMES[k // n]."""
+    return len(model.t) // (24 * len(SEASON_NAMES))
 
 
 def selected(model, options, cap_var):

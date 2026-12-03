@@ -43,12 +43,16 @@ Case groups:
   batch   curtailment references (pv, free, forced with battery), hydrogen without
           a battery (free, free0, forced) and the cavern checks
 
-Results: data/robustness/results.csv (one row per site, year and case).
+Results: data/robustness/results.csv (one row per site, year and case). With --dataset-tag,
+another build of the dataset is read instead of the paper's (e.g. the tier-2 representative-day
+variants 2050_k5, 2050_k5s and 2050_k3x) and the rows go to results_repdays.csv, one per site,
+year, case and dataset tag, so results.csv only ever holds the paper's dataset.
 
 Usage:
     python run_robustness.py 50Hertz:2050 --cases repro
     python run_robustness.py all --cases batch            # 4 sites, 2050
     python run_robustness.py CAISO:2050 --cases h2_forced_cavfast --dry-run
+    python run_robustness.py 50Hertz:2050 CAISO:2050 --cases refs ref_forced --dataset-tag 2050_k5
 """
 
 import argparse
@@ -71,7 +75,7 @@ MIP_GAP, TIME_LIMIT = 1e-3, 1200
 DEFAULT_YEAR = 2050
 TANK, CAVERN = 'Compressed H2 tanks', 'Salt cavern'
 H2_COMPONENTS = ['Hydrogen Storage', 'Electrolyzer', 'Fuel Cell']
-KEY = ['area', 'year', 'case']
+KEY = ['area', 'year', 'case', 'dataset_tag']   # the paper's dataset has one tag per site and year
 
 CASE_DEFAULTS = dict(battery=True, mode='forced', store='both', fast_cavern=False, curt=True,
                      h2=True, pv_zero=False, battery_from=None, wear=0.0, no_import=False,
@@ -98,6 +102,7 @@ CASES = {
     'deg_7': dict(mode='free', wear=7.0),
     'deg_10.5': dict(mode='free', wear=10.5),
     # no grid import into the hybrid plant (the EEG 2023 s. 39o configuration)
+    'ni_pv': dict(mode='pv', no_import=True),
     'ni_free': dict(mode='free', no_import=True),
     'ni_forced': dict(mode='forced', no_import=True),
     # spread compression: many batteries at one node
@@ -117,7 +122,7 @@ GROUPS = {
     'refs': ['ref_pv', 'ref_free'],
     'standalone': ['sa_battery_free', 'sa_battery_fixed'],
     'degradation': ['deg_4', 'deg_7', 'deg_10.5'],
-    'noimport': ['ni_free', 'ni_forced'],
+    'noimport': ['ni_pv', 'ni_free', 'ni_forced'],
     'compression': ['sc_25', 'sc_50'],
     'cycles': ['cyc_data', 'cyc_na6000'],
     'capacity': [c for c in CASES if c.startswith('cap_')],
@@ -320,7 +325,7 @@ def chain_fixed_cost(m):
 
 def run_case(site_key, year, name, args, solver, state):
     case = dict(CASE_DEFAULTS, **CASES[name])
-    tag = P.dataset_tag_for(year)
+    tag = P.dataset_tag_for(year, args.dataset_tag)
     battery_design = design_of(site_key, year, case['battery_from']) if case['battery_from'] else None
     if case['pv_zero'] or case['compress']:
         SA.use_scenario_file(site_key, transformed_file(site_key, year, args.version, tag,
@@ -367,9 +372,14 @@ def run_case(site_key, year, name, args, solver, state):
                 **row, **state), seconds
 
 
-def save(rows):
+def results_name(args):
+    """results.csv for the paper's dataset; results_repdays.csv for another build (--dataset-tag)."""
+    return 'results_repdays.csv' if args.dataset_tag else 'results.csv'
+
+
+def save(rows, name='results.csv'):
     os.makedirs(OUT_DIR, exist_ok=True)
-    path = os.path.join(OUT_DIR, 'results.csv')
+    path = os.path.join(OUT_DIR, name)
     new = pd.DataFrame(rows)
     if os.path.exists(path):   # a re-run replaces the same case
         old = pd.read_csv(path)
@@ -386,6 +396,9 @@ def main():
                     help=f"case names or groups: {sorted(GROUPS)} + {list(CASES)}")
     ap.add_argument('--data-version', dest='version', default='v2', choices=sorted(R.DATA_VERSIONS))
     ap.add_argument('--tech-data', default='Vsa5')
+    ap.add_argument('--dataset-tag', default=None,
+                    help="dataset build to read instead of the paper's, e.g. 2050_k5 "
+                         "(results then go to results_repdays.csv)")
     ap.add_argument('--config', dest='config_path',
                     default=os.path.join(P.DEFAULT_CODE_ROOT, 'config_Vsa5_kin.yaml'))
     ap.add_argument('--solver', default='gurobi_ampl')
@@ -426,16 +439,17 @@ def main():
                 print(f'  {site_key} {year} [{name}] built, not solved ({time.time() - t0:.0f}s)')
                 continue
             rows.append(row)
-            path = save([row])
+            path = save([row], results_name(args))
             rec = row['chain_recovery']
-            print(f"  {site_key} {year} [{name}] {row['status']} | profit {row['net_profit'] / 1e6:.2f} M€/yr "
+            print(f"  {site_key} {year}{' ' + args.dataset_tag if args.dataset_tag else ''} [{name}] {row['status']} | profit {row['net_profit'] / 1e6:.2f} M€/yr "
                   f"({row['net_profit_per_kw']:.1f} €/kW) | {row['Battery']} {row['battery_capacity_mwh']:.0f} MWh | "
                   f"{row['Electrolyzer']} {row['el_capacity_mw']:.1f} MW, {row['Hydrogen']} "
                   f"{row['h2_capacity_mwh']:.0f} MWh, {row['FuelCell']} {row['fc_capacity_mw']:.1f} MW | "
                   f"recovery {'-' if rec is None else f'{rec:.0%}'} ({time.time() - t0:.0f}s)")
     if path:
         print(f'\n✅ {len(rows)} solves -> {path}')
-        with open(os.path.join(OUT_DIR, 'run_meta.json'), 'w') as f:
+        meta_name = 'run_meta_repdays.json' if args.dataset_tag else 'run_meta.json'
+        with open(os.path.join(OUT_DIR, meta_name), 'w') as f:
             json.dump(dict(args=vars(args), cases={n: dict(CASE_DEFAULTS, **CASES[n]) for n in names},
                            **state), f, indent=2)
 

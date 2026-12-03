@@ -152,10 +152,12 @@ def annual(m, f):
 
 
 def by_season(m, f):
-    """Probability-weighted annual sum of f(t, w) per season (t // 72 is the season index)."""
+    """Probability-weighted annual sum of f(t, w) per season. The season index is t // (24 n)
+    for n representative days per season (t // 72 in the paper's dataset)."""
     out = dict.fromkeys(SEASONS, 0.0)
+    hours_per_season = 24 * R.clusters_per_season_of(m)
     for t in m.t:
-        s = SEASONS[t // (24 * R.CLUSTERS_PER_SEASON)]
+        s = SEASONS[t // hours_per_season]
         out[s] += 365 * sum(value(m.pi[t, w]) * f(t, w) for w in m.w)
     return out
 
