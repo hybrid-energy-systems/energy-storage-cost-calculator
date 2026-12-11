@@ -36,23 +36,47 @@ then modified in place, without touching src/model.py:
   cycles          battery cycle budget: annual discharge <= cycle_life / lifetime x capacity,
                   per chemistry, with cycle lives from the Vsa5 workbook ('data') or
                   overridden per chemistry, e.g. {'Sodium-ion': 6000}
+  cycle_soft      soft cycle limit: each chemistry may do cycle_life / calendar lifetime full
+                  cycles a year at no extra cost (its cells then last the battery's whole
+                  life); every MWh discharged beyond that pays for new cells, at
+                  CELL_SHARE x the chemistry's plant-scale energy cost / cycle life [EUR/MWh].
+                  Spec: {'scale': {chemistry: factor}, 'cap': {chemistry: other chemistry}},
+                  e.g. sodium-ion at 40 % of its cycle life, NMC capped at LFP's cycle life
+  h2_rt, h2_cost  a point of the break-even map (run_full_year.py --breakeven) in this model:
+                  the only hydrogen technologies are the map's (the electrolyser and
+                  reconversion unit of the ref_forced design, or of ni_forced without import,
+                  and compressed tanks); their round trip is raised to h2_rt and the capital and
+                  fixed O&M of all three are multiplied by h2_cost, exactly as in the map
+                  (run_full_year.breakeven_tech: electrolyser and reconversion efficiencies
+                  raised by the same factor, capped at 80 % and 70 %)
 
 Case groups:
   repro   no curtailment, battery, free and forced: must reproduce the Pareto runs
           (50Hertz 2050: 25.90 and 24.07 MEUR/yr)
   batch   curtailment references (pv, free, forced with battery), hydrogen without
           a battery (free, free0, forced) and the cavern checks
+  breakeven  break-even map points with no minimum sizes (free0), battery chosen freely:
+          best corner (round trip 50 %, cost x0.25) with and without import, the
+          with-battery entry points (44 % at x0.35 in Germany, 50 % at x0.35 at CAISO),
+          and the best corner without a battery
 
 Results: data/robustness/results.csv (one row per site, year and case). With --dataset-tag,
 another build of the dataset is read instead of the paper's (e.g. the tier-2 representative-day
 variants 2050_k5, 2050_k5s and 2050_k3x) and the rows go to results_repdays.csv, one per site,
 year, case and dataset tag, so results.csv only ever holds the paper's dataset.
 
+Solver: Gurobi with a 0.1 % gap and 1200 s per solve. --lp-method sets Gurobi's 'method' for the
+MIP root relaxation; without it the choice is left to Gurobi, as in every earlier run. On the
+2050_k3x builds Gurobi's default root (deterministic concurrent: primal, dual and barrier) stalls
+in the barrier ordering, which cannot be interrupted, so those solves use --lp-method 5
+(deterministic concurrent simplex, no barrier). Each row records the setting (lp_method).
+
 Usage:
     python run_robustness.py 50Hertz:2050 --cases repro
     python run_robustness.py all --cases batch            # 4 sites, 2050
     python run_robustness.py CAISO:2050 --cases h2_forced_cavfast --dry-run
     python run_robustness.py 50Hertz:2050 CAISO:2050 --cases refs ref_forced --dataset-tag 2050_k5
+    python run_robustness.py 50Hertz:2050 CAISO:2050 --cases refs ref_forced noimport --dataset-tag 2050_k3x --lp-method 5
 """
 
 import argparse
@@ -72,6 +96,11 @@ R = P.R
 HERE = P.HERE
 OUT_DIR = os.path.join(HERE, 'data', 'robustness')
 MIP_GAP, TIME_LIMIT = 1e-3, 1200
+# Cost of new cells as a share of the plant-scale energy-side battery cost. PNNL prices Li-ion
+# augmentation and replacement at its DC storage block (battery modules and racks; Viswanathan et
+# al. 2022, PNNL-33283), about 42-50 % of total installed cost for 4 h LFP, i.e. 59-69 % of the
+# energy-side cost. Range 40 % (cells only, DEA/Ember) to 85 % (whole DC block incl. enclosures).
+CELL_SHARE = 0.60
 DEFAULT_YEAR = 2050
 TANK, CAVERN = 'Compressed H2 tanks', 'Salt cavern'
 H2_COMPONENTS = ['Hydrogen Storage', 'Electrolyzer', 'Fuel Cell']
@@ -79,7 +108,8 @@ KEY = ['area', 'year', 'case', 'dataset_tag']   # the paper's dataset has one ta
 
 CASE_DEFAULTS = dict(battery=True, mode='forced', store='both', fast_cavern=False, curt=True,
                      h2=True, pv_zero=False, battery_from=None, wear=0.0, no_import=False,
-                     compress=0.0, cap_price=0.0, cap_hours=None, cycles=None)
+                     compress=0.0, cap_price=0.0, cap_hours=None, cycles=None, cycle_soft=None,
+                     h2_rt=None, h2_cost=None)
 CASES = {
     'repro_free': dict(mode='free', curt=False),
     'repro_forced': dict(mode='forced', curt=False),
@@ -108,9 +138,23 @@ CASES = {
     # spread compression: many batteries at one node
     'sc_25': dict(mode='free', compress=0.25),
     'sc_50': dict(mode='free', compress=0.50),
+    'sc_25_pv': dict(mode='pv', compress=0.25),   # PV-only references under the same compressed
+    'sc_50_pv': dict(mode='pv', compress=0.50),   # prices, so storage value = sc_xx - sc_xx_pv
     # degradation by chemistry: dataset cycle lives, and pessimistic sodium-ion
     'cyc_data': dict(mode='free', cycles='data'),
     'cyc_na6000': dict(mode='free', cycles={'Sodium-ion': 6000}),
+    # soft cycle limit (cells free within their own life, new cells paid beyond it): the dataset's
+    # cycle lives with NMC capped at LFP's, and sodium-ion at 40 % of its dataset cycle life
+    'cyc_soft_data': dict(mode='free', cycle_soft={'cap': {'Li-ion NMC': 'Li-ion LFP'}}),
+    'cyc_soft_na40': dict(mode='free', cycle_soft={'scale': {'Sodium-ion': 0.4},
+                                                   'cap': {'Li-ion NMC': 'Li-ion LFP'}}),
+    # break-even map points (round trip h2_rt, cost multiplier h2_cost) in the main model, with no
+    # minimum sizes as in the map; the battery is chosen freely unless battery=False
+    'be_r50_c25': dict(mode='free0', h2_rt=0.50, h2_cost=0.25),
+    'be_r50_c25_ni': dict(mode='free0', h2_rt=0.50, h2_cost=0.25, no_import=True),
+    'be_r44_c35': dict(mode='free0', h2_rt=0.44, h2_cost=0.35),
+    'be_r50_c35': dict(mode='free0', h2_rt=0.50, h2_cost=0.35),
+    'be_r50_c25_nobatt': dict(battery=False, mode='free0', h2_rt=0.50, h2_cost=0.25),
 }
 # capacity payments: firm capacity accredited by duration, battery and hydrogen alike
 for _h in (4, 24, 72):
@@ -123,9 +167,11 @@ GROUPS = {
     'standalone': ['sa_battery_free', 'sa_battery_fixed'],
     'degradation': ['deg_4', 'deg_7', 'deg_10.5'],
     'noimport': ['ni_pv', 'ni_free', 'ni_forced'],
-    'compression': ['sc_25', 'sc_50'],
+    'compression': ['sc_25_pv', 'sc_25', 'sc_50_pv', 'sc_50'],
     'cycles': ['cyc_data', 'cyc_na6000'],
+    'cycles_soft': ['cyc_soft_data', 'cyc_soft_na40'],
     'capacity': [c for c in CASES if c.startswith('cap_')],
+    'breakeven': [c for c in CASES if c.startswith('be_')],
 }
 
 
@@ -146,6 +192,20 @@ def remove_battery(m):
 def cavern_only(m):
     m.select_hydrogen[TANK].fix(0)
     m.z_cap_h2[TANK].fix(0)
+
+
+def map_chain_only(m, el, fc, store=TANK):
+    """Only the break-even map's hydrogen technologies may be built: one electrolyser, one
+    reconversion unit and one store type, every other option fixed at zero."""
+    for options, select, zcap, keep in ((m.electrolyzer_options, m.select_electrolyzer, m.z_cap_el, el),
+                                        (m.fuel_cell_options, m.select_fuel_cell, m.z_cap_fc, fc),
+                                        (m.hydrogen_options, m.select_hydrogen, m.z_cap_h2, store)):
+        if keep not in options:
+            raise RuntimeError(f'{keep!r} not among {list(options)}')
+        for o in options:
+            if o != keep:
+                select[o].fix(0)
+                zcap[o].fix(0)
 
 
 def remove_cavern_rate_limit(m):
@@ -247,6 +307,53 @@ def add_cycle_budget(m, lives):
     m.cycle_budget = Constraint(m.battery_options, rule=rule)
 
 
+def cell_costs(year, source=None):
+    """Energy-side installed cost [EUR/MWh] of each battery chemistry at the largest tabulated size
+    (the specific cost is held constant above it, so this is the cost of the plant-scale batteries)."""
+    src = source or os.path.join(P.CODE_ROOT, R.build_tech_db_vsa2.TECH_SOURCES['Vsa5'])
+    xl = pd.ExcelFile(src)
+    out = {}
+    for sheet in xl.sheet_names:
+        if sheet.endswith(f'_{year}'):
+            df = xl.parse(sheet)
+            if 'cycle_life' in df.columns and df['cycle_life'].notna().any():
+                out[sheet[:-len(f'_{year}')]] = float(df.loc[df['storage_capacity_mwh'].idxmax(), 'capex_per_mwh'])
+    return out
+
+
+def soft_cycle_terms(year, spec, share=None):
+    """Cycle lives after the spec's scaling and caps, and the fee per MWh discharged beyond each
+    chemistry's yearly allowance: share x plant-scale energy cost / cycle life."""
+    lives = cycle_lives(year)
+    for chem, factor in (spec.get('scale') or {}).items():
+        lives[chem] = lives[chem] * factor
+    for chem, other in (spec.get('cap') or {}).items():
+        lives[chem] = min(lives[chem], lives[other])
+    share = CELL_SHARE if share is None else share
+    costs = cell_costs(year)
+    return lives, {b: share * costs[b] / lives[b] for b in lives}
+
+
+def add_soft_cycle_limit(m, lives, fee):
+    """Soft cycle limit: cycle_life / calendar lifetime full cycles a year are free (the cells last
+    the battery's life); each MWh discharged beyond that pays `fee` [EUR/MWh] for new cells.
+    Chemistries without a cycle life (vanadium flow) are not limited."""
+    m.cycle_excess = Var(m.battery_options, domain=NonNegativeReals)
+    for b in m.battery_options:
+        if b not in lives:
+            m.cycle_excess[b].fix(0.0)
+    def rule(m, b):
+        if b not in lives:
+            return Constraint.Skip
+        per_year = lives[b] / value(m.battery_lifetime[b])
+        return (365 * sum(m.pi[t, w] * m.z_discharge[b, t, w] for t in m.t for w in m.w)
+                <= per_year * m.z_cap_battery[b] + m.cycle_excess[b])
+    m.cycle_allowance = Constraint(m.battery_options, rule=rule)
+    m.cycle_fee_cost = sum(fee[b] * m.cycle_excess[b] for b in m.battery_options if b in fee)
+    m.objective.expr = m.objective.expr - m.cycle_fee_cost
+    m._cycle_terms = dict(lives=lives, fee=fee)
+
+
 def apply_case(m, config, case, battery_design=None, year=None):
     if case['mode'] == 'pv':
         P.remove_storage(m)
@@ -270,6 +377,8 @@ def apply_case(m, config, case, battery_design=None, year=None):
             add_capacity_market(m, case['cap_price'], case['cap_hours'], config)
         if case['cycles']:
             add_cycle_budget(m, cycle_lives(year, None if case['cycles'] == 'data' else case['cycles']))
+        if case['cycle_soft']:
+            add_soft_cycle_limit(m, *soft_cycle_terms(year, case['cycle_soft']))
     if case['curt']:
         P.allow_curtailment(m)
     if case['no_import']:
@@ -308,6 +417,32 @@ def design_of(site_key, year, case_name):
     return r['Battery'], float(r['battery_capacity_mwh'])
 
 
+def map_chain(site_key, year, case, args):
+    """The break-even map's hydrogen chain for a case with h2_rt: the electrolyser and reconversion
+    unit of the map's design (ref_forced, or ni_forced without import, read from results.csv) and
+    compressed tanks, with the efficiencies and costs of run_full_year.breakeven_tech. Returns the
+    technology scaling for run_pv_only.build and the chain's description for the results row."""
+    import run_full_year as F   # only these cases need the map's definitions
+    design = 'ni_forced' if case['no_import'] else 'ref_forced'
+    path = os.path.join(OUT_DIR, 'results.csv')
+    df = pd.read_csv(path)
+    hit = df[(df['area'] == site_key) & (df['year'] == year) & (df['case'] == design)]
+    if hit.empty:
+        raise RuntimeError(f'design {design} for {site_key} {year} not in {path}: run it first')
+    ref = hit.iloc[-1]
+    el, fc = ref['Electrolyzer'], ref['FuelCell']
+    config = R.load_config(args.config_path)   # technology data exactly as run_pv_only.build loads it
+    tech = P.load_technology_data_from_db(P.tech_db_path(ref['plant_capacity_mw'], args.tech_data, config),
+                                          R.retarget_tech_years(config, year))
+    target, rt = F.breakeven_tech(tech, el, fc, TANK, case['h2_rt'], case['h2_cost'])
+    e0, e1 = tech['Electrolyzer'][el]['charge_efficiency'], target['Electrolyzer'][el]['charge_efficiency']
+    f0, f1 = tech['Fuel Cell'][fc]['discharge_efficiency'], target['Fuel Cell'][fc]['discharge_efficiency']
+    scale = {'Electrolyzer': {'cost': case['h2_cost'], 'charge_efficiency': e1 / e0},
+             'Fuel Cell': {'cost': case['h2_cost'], 'discharge_efficiency': f1 / f0},
+             'Hydrogen Storage': {'cost': case['h2_cost']}}
+    return scale, dict(h2_design=design, h2_el=el, h2_fc=fc, h2_eta_el=e1, h2_eta_fc=f1, h2_rt_effective=rt)
+
+
 # ------------------------------------------------------------------------------
 # Solve and report
 # ------------------------------------------------------------------------------
@@ -327,11 +462,13 @@ def run_case(site_key, year, name, args, solver, state):
     case = dict(CASE_DEFAULTS, **CASES[name])
     tag = P.dataset_tag_for(year, args.dataset_tag)
     battery_design = design_of(site_key, year, case['battery_from']) if case['battery_from'] else None
+    tech_scale, chain = map_chain(site_key, year, case, args) if case['h2_rt'] is not None else (None, {})
     if case['pv_zero'] or case['compress']:
         SA.use_scenario_file(site_key, transformed_file(site_key, year, args.version, tag,
                                                         case['pv_zero'], case['compress']))
     try:
-        model, meta = P.build(site_key, year, args.config_path, args.version, args.tech_data, tag)
+        model, meta = P.build(site_key, year, args.config_path, args.version, args.tech_data, tag,
+                              tech_scale=tech_scale)
     finally:
         R.site_paths = SA.DATASET_PATHS   # every other case reads the dataset's own files
     config = R.load_config(args.config_path)
@@ -339,6 +476,8 @@ def run_case(site_key, year, name, args, solver, state):
         if h not in model.hydrogen_options:
             raise RuntimeError(f'{h!r} not among the hydrogen options {list(model.hydrogen_options)}')
     apply_case(model, config, case, battery_design, year)
+    if chain:
+        map_chain_only(model, chain['h2_el'], chain['h2_fc'])
     if case['mode'] != 'pv':
         model.epsilon_capex.set_value(1e9)   # epsilon constraint slack: max-profit solve
     if args.dry_run:
@@ -364,12 +503,20 @@ def run_case(site_key, year, name, args, solver, state):
                            if case['cap_price'] else None),
                chain_fixed_cost=c_fix, chain_vom=vom,
                chain_recovery=(row['h2_da_value'] - vom) / c_fix if built and c_fix > 0 else None)
+    if case['cycle_soft']:   # soft cycle limit: the chosen battery's allowance, fee and extra cycles
+        lives, fee, b = model._cycle_terms['lives'], model._cycle_terms['fee'], row['Battery']
+        row.update(cell_share=CELL_SHARE, cycle_life=lives.get(b), cycle_fee_eur_per_mwh=fee.get(b),
+                   cycle_allowance_per_year=(lives[b] / value(model.battery_lifetime[b])
+                                             if b in lives else None),
+                   cycle_excess_mwh=sum(value(model.cycle_excess[x]) for x in model.battery_options),
+                   cycle_fee_cost=value(model.cycle_fee_cost))
     kw = meta['plant_capacity_mw'] * 1e3
     return dict(area=site_key, year=year, case=name, **case, data_version=args.version,
                 tech_data=args.tech_data, config=os.path.basename(args.config_path),
                 plant_capacity_mw=meta['plant_capacity_mw'], dataset_tag=tag,
+                lp_method=getattr(args, 'lp_method', None),
                 net_profit_per_kw=row['net_profit'] / kw, solve_seconds=seconds,
-                **row, **state), seconds
+                **chain, **row, **state), seconds
 
 
 def results_name(args):
@@ -403,6 +550,9 @@ def main():
                     default=os.path.join(P.DEFAULT_CODE_ROOT, 'config_Vsa5_kin.yaml'))
     ap.add_argument('--solver', default='gurobi_ampl')
     ap.add_argument('--time-limit', type=float, default=TIME_LIMIT, help='per solve [s]')
+    ap.add_argument('--lp-method', type=int, default=None, choices=[0, 1, 2, 3, 4, 5],
+                    help="Gurobi 'method' for the MIP root relaxation (default: not set, Gurobi's "
+                         "choice); 5 = deterministic concurrent simplex, no barrier")
     ap.add_argument('--code-root', default=P.DEFAULT_CODE_ROOT)
     ap.add_argument('--dry-run', action='store_true', help='build and modify the models only')
     args = ap.parse_args()
@@ -425,6 +575,9 @@ def main():
         solver = R.make_solver(args.solver, mip_gap=MIP_GAP, time_limit=args.time_limit)
         if args.solver == 'gurobi_ampl':
             solver.options.update({'bestbound': 1})   # .bestbound suffix on the objective
+        if args.lp_method is not None:   # off by default: earlier runs left the root method to Gurobi
+            solver.options['method' if args.solver == 'gurobi_ampl' else 'Method'] = args.lp_method
+            print(f'Gurobi root-relaxation method = {args.lp_method}')
 
     rows, path = [], None
     for name in names:   # each case completes for every site before the next starts

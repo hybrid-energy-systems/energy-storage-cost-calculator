@@ -299,10 +299,12 @@ def all_technology(M):
 
 
 def build_sizing(pv, price, M, gp, tech, el_name, fc_name, store_name, fast, E, batt_name,
-                 with_h2=True, battery_continuous=False, store_vom=None):
+                 with_h2=True, battery_continuous=False, store_vom=None, no_import=False):
     """Operation over the year plus the hydrogen sizes (store, electrolyser, reconversion) as
     decisions, paying their annualised capital and fixed O&M; technologies are fixed, there are
-    no minimum sizes except the cavern's, and the battery is fixed (E MWh, or none)."""
+    no minimum sizes except the cavern's, and the battery is fixed (E MWh, or none).
+    no_import: no grid electricity into the plant in any hour (sales eD >= 0), as
+    run_pareto.forbid_import does in the main model (the EEG 2023 s. 39o configuration)."""
     T = len(pv)
     G = 1.5 * M
     r = gp['discount_rate']
@@ -323,7 +325,7 @@ def build_sizing(pv, price, M, gp, tech, el_name, fc_name, store_name, fast, E, 
 
     m = ConcreteModel()
     m.t = RangeSet(0, T - 1)
-    m.eD = Var(m.t, bounds=(-G, G))
+    m.eD = Var(m.t, bounds=(0 if no_import else -G, G))
     m.curt = Var(m.t, domain=NonNegativeReals, bounds=lambda m, t: (0, pv[t]))
     m.ch = Var(m.t, domain=NonNegativeReals)
     m.dis = Var(m.t, domain=NonNegativeReals)
@@ -528,16 +530,21 @@ def breakeven_tech(tech, el_name, fc_name, store_name, rt, cost):
 
 def run_breakeven(args, areas, state):
     """Break-even map: hydrogen sized freely over the true hourly year (k = 1, tanks), for every
-    round-trip efficiency x cost multiplier, with and without the paper's battery."""
+    round-trip efficiency x cost multiplier, with and without the paper's battery.
+    With --no-import the plant may not buy grid electricity, the battery is that of the
+    no-import design (ni_forced) and the rows go to breakeven_results_noimport.csv."""
+    dname = 'ni_forced' if args.no_import else 'ref_forced'
+    out_name = 'breakeven_results_noimport.csv' if args.no_import else 'breakeven_results.csv'
+    tag = ' no import' if args.no_import else ''
     solver = R.make_solver(args.solver, mip_gap=SIZING_GAP, time_limit=SIZING_TIME_LIMIT)
     if args.solver == 'gurobi_ampl':
         solver.options.update({'bestbound': 1})
     rows, path = [], None
     for area in areas:
         data = load_inputs(area)
-        ref = designs_for(area).get('ref_forced')
+        ref = designs_for(area, [dname]).get(dname)
         if ref is None:
-            print(f'  ❌ {area}: ref_forced design missing in {ROBUSTNESS}', file=sys.stderr)
+            print(f'  ❌ {area}: {dname} design missing in {ROBUSTNESS}', file=sys.stderr)
             continue
         M = ref['plant_capacity_mw']
         tech0, config = all_technology(M)
@@ -549,7 +556,8 @@ def run_breakeven(args, areas, state):
                 E = ref['battery_capacity_mwh'] if bmode == 'fixed' else 0.0
                 common = dict(pv=d['pv'], price=d['price'], M=M, gp=gp, el_name=ref['Electrolyzer'],
                               fc_name=ref['FuelCell'], E=E, batt_name=ref['Battery'], store_name=sname,
-                              fast=False, battery_continuous=args.battery_continuous)
+                              fast=False, battery_continuous=args.battery_continuous,
+                              no_import=args.no_import)
                 base = build_sizing(tech=tech0, with_h2=False, **common)
                 ok, result, _ = R.solve_once(solver, base, f'{bmode}/{inp}/no H2')
                 if not ok:
@@ -572,6 +580,7 @@ def run_breakeven(args, areas, state):
                         obj, bound = value(m.objective), m.bestbound.get(m.objective)
                         row = dict(area=area, year=YEAR, battery_mode=bmode, battery_mwh=E, input=inp,
                                    battery_continuous=args.battery_continuous,
+                                   no_import=args.no_import, design=dname,
                                    rt_target=rt, rt_effective=rt_eff, cost_mult=cost,
                                    eta_el=tech['Electrolyzer'][ref['Electrolyzer']]['charge_efficiency'],
                                    eta_fc=tech['Fuel Cell'][ref['FuelCell']]['discharge_efficiency'],
@@ -581,10 +590,10 @@ def run_breakeven(args, areas, state):
                                    mip_gap=abs(bound - obj) / abs(obj) if bound is not None else None,
                                    solve_seconds=seconds, **summary, **state)
                         rows.append(row)
-                        path = save_table([row], 'breakeven_results.csv',
+                        path = save_table([row], out_name,
                                           ['area', 'battery_mode', 'battery_continuous', 'input',
                                            'rt_target', 'cost_mult'])
-                        print(f"  {area} {bmode:5s} {inp:11s} RT {rt:.2f} cost x{cost:.2f} | "
+                        print(f"  {area}{tag} {bmode:5s} {inp:11s} RT {rt:.2f} cost x{cost:.2f} | "
                               + (f"store {row['store_mwh']:7.0f} MWh, EL {row['el_mw']:6.1f} MW, FC {row['fc_mw']:6.1f} MW, "
                                  f"gain {row['h2_gain_per_kw']:6.2f} €/kW, FC autumn+winter "
                                  f"{row['fc_share_fall_winter'] if row['fc_share_fall_winter'] is None else round(row['fc_share_fall_winter'], 2)}"
@@ -753,11 +762,11 @@ def save_sizing(rows):
 # Driver
 # ------------------------------------------------------------------------------
 
-def designs_for(area):
+def designs_for(area, cases=DESIGNS):
     if not os.path.exists(ROBUSTNESS):
         sys.exit(f'{ROBUSTNESS} missing: run run_robustness.py first')
     df = pd.read_csv(ROBUSTNESS)
-    df = df[(df['area'] == area) & (df['year'] == YEAR) & df['case'].isin(DESIGNS)]
+    df = df[(df['area'] == area) & (df['year'] == YEAR) & df['case'].isin(cases)]
     return {r['case']: r.to_dict() for _, r in df.iterrows()}
 
 
@@ -797,9 +806,14 @@ def main():
                     help='sizing: seasonal price amplitude factors (Fig. 4 stretch)')
     ap.add_argument('--battery-continuous', action='store_true',
                     help='carry the battery charge across days instead of closing it daily')
+    ap.add_argument('--no-import', action='store_true',
+                    help='break-even map only: no grid electricity into the plant, with the '
+                         'no-import design\'s battery (ni_forced)')
     ap.add_argument('--solver', default='gurobi_ampl')
     ap.add_argument('--check-inputs', action='store_true', help='print input diagnostics only')
     args = ap.parse_args()
+    if args.no_import and not args.breakeven:
+        ap.error('--no-import is implemented for --breakeven only')
     areas = list(SITES) if args.targets == ['all'] else args.targets
 
     state = P.code_state()

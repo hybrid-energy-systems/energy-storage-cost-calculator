@@ -33,11 +33,16 @@ Modes, each a max-profit solve:
 
 Results: data/seasonal_amplitude/results.csv (one row per k, PV scale, mode, curtailment).
 
+--no-import forbids grid electricity into the plant, day-ahead and balancing (the EEG 2023 §39o
+configuration: run_pv_only.forbid_import, as in run_robustness's ni_* cases). Its rows go to
+results_noimport.csv, so results.csv and every reader of it are unchanged.
+
 Usage:
     python run_seasonal_amplitude.py 50Hertz:2050 --k 1 2 3 4 6 8
     python run_seasonal_amplitude.py 50Hertz:2050 --k 1 --kpv 2
     python run_seasonal_amplitude.py 50Hertz:2050 --k 1 --no-curt --modes forced free
     python run_seasonal_amplitude.py 50Hertz:2050 --k 1 4 8 --dry-run
+    python run_seasonal_amplitude.py 50Hertz:2050 --k 1 --kpv 1 1.5 --no-import
 """
 
 import argparse
@@ -213,6 +218,8 @@ def run_mode(site_key, year, mode, curt, args, solver):
         H.remove_mandate(model, config, ALL_COMPONENTS, keep_floor=mode == 'free')
     if curt:
         P.allow_curtailment(model)
+    if args.no_import:
+        P.forbid_import(model)
     if args.dry_run:
         return meta, None, 0.0
     model.bestbound = Suffix(direction=Suffix.IMPORT)
@@ -227,8 +234,8 @@ def run_mode(site_key, year, mode, curt, args, solver):
     return meta, row, seconds
 
 
-def save(rows):
-    path = os.path.join(OUT_DIR, 'results.csv')
+def save(rows, name='results.csv'):
+    path = os.path.join(OUT_DIR, name)
     new = pd.DataFrame(rows)
     if os.path.exists(path):   # a re-run replaces the same case
         old = pd.read_csv(path)
@@ -246,6 +253,8 @@ def main():
     ap.add_argument('--modes', nargs='+', default=['pv', 'free', 'forced'],
                     choices=['pv', 'forced', 'free', 'free0'])
     ap.add_argument('--no-curt', action='store_true', help="the paper's market model (no curtailment)")
+    ap.add_argument('--no-import', action='store_true',
+                    help='no grid electricity into the plant (EEG 2023 §39o); rows go to results_noimport.csv')
     ap.add_argument('--data-version', dest='version', default='v2', choices=sorted(R.DATA_VERSIONS))
     ap.add_argument('--tech-data', default='Vsa5')
     ap.add_argument('--config', dest='config_path',
@@ -258,6 +267,7 @@ def main():
 
     site_key, year = args.target.split(':')[0], int(args.target.split(':')[1])
     curt = not args.no_curt
+    results_name = 'results_noimport.csv' if args.no_import else 'results.csv'
     state = P.code_state()
     print(f"model code: {P.CODE_ROOT} @ {state['commit'][:7]}"
           f"{' (src/ has uncommitted changes)' if state['src_dirty'] else ''}")
@@ -271,7 +281,7 @@ def main():
             tag = P.dataset_tag_for(year)
             csv, stats = write_inputs(site_key, year, args.version, tag, k_price, k_pv)
             use_scenario_file(site_key, csv)
-            print(f"\n{site_key} {year}  k_price={k_price:g} k_pv={k_pv:g}  "
+            print(f"\n{site_key} {year}{'  no import' if args.no_import else ''}  k_price={k_price:g} k_pv={k_pv:g}  "
                   f"winter-spring {stats['spread_winter_spring']:.1f} €/MWh, "
                   f"season means " + ' / '.join(f"{stats[f'price_{s.lower()}']:.1f}" for s in SEASONS)
                   + f", negative hours spring {stats['neg_share_spring']:.0%}")
@@ -289,8 +299,10 @@ def main():
                            mode=mode, plant_capacity_mw=meta['plant_capacity_mw'],
                            scenario_file=os.path.relpath(csv, HERE), solve_seconds=seconds,
                            **stats, **row, **state)
+                if args.no_import:
+                    row['no_import'] = True
                 rows.append(row)
-                path = save([row])   # after every solve, so partial runs survive
+                path = save([row], results_name)   # after every solve, so partial runs survive
                 print(f"    [{mode}] profit {row['net_profit'] / 1e6:.2f} M€/yr | "
                       f"{row['Battery']} {row['battery_capacity_mwh']:.0f} MWh | {row['Electrolyzer']} "
                       f"{row['el_capacity_mw']:.1f} MW, {row['Hydrogen']} {row['h2_capacity_mwh']:.0f} MWh, "
@@ -298,7 +310,8 @@ def main():
                       f"{row['h2_chain_net'] / 1e6:+.2f} M€/yr ({time.time() - t0:.0f}s)")
     if path:
         print(f'\n✅ {len(rows)} solves -> {path}')
-        with open(os.path.join(OUT_DIR, 'run_meta.json'), 'w') as f:
+        meta_name = 'run_meta_noimport.json' if args.no_import else 'run_meta.json'
+        with open(os.path.join(OUT_DIR, meta_name), 'w') as f:
             json.dump(dict(args=vars(args), **state), f, indent=2)
 
 
