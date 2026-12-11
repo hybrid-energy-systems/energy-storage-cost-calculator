@@ -1,0 +1,143 @@
+
+Gurobi 13.0.0 (mac64[arm]) logging started Thu Dec  3 20:44:00 2026
+
+Set parameter LogFile to value "data/resolve/gurobi/pareto_runs_final_v2_curt_CAISO_2050_p3.log"
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.0 build v13.0.0rc1 (mac64[arm] - Darwin 25.6.0 25G342)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 10 threads
+
+Non-default parameters:
+TimeLimit  1200
+MIPGap  0.001
+InfUnbdInfo  1
+
+Optimize a model with 211083 rows, 45619 columns and 584975 nonzeros (Max)
+Model fingerprint: 0x4eabbdc9
+Model has 14702 linear objective coefficients
+Variable types: 42726 continuous, 2893 integer (2893 binary)
+Coefficient statistics:
+  Matrix range     [1e-03, 1e+05]
+  Objective range  [1e-06, 2e+05]
+  Bounds range     [1e+00, 1e+05]
+  RHS range        [1e-02, 1e+07]
+
+Loaded user MIP start with objective 9.15731e+06
+
+Presolve removed 18053 rows and 73 columns
+Presolve time: 1.23s
+Presolved: 193030 rows, 45546 columns, 606275 nonzeros
+Variable types: 42655 continuous, 2891 integer (2891 binary)
+
+Deterministic concurrent LP optimizer: primal simplex, dual simplex, and barrier
+Showing barrier log only...
+
+Root barrier log...
+
+Ordering time: 4.29s
+Elapsed ordering time = 5s
+Elapsed ordering time = 10s
+Elapsed ordering time = 15s
+Elapsed ordering time = 19s
+Elapsed ordering time = 20s
+Elapsed ordering time = 25s
+Elapsed ordering time = 32s
+Elapsed ordering time = 35s
+Elapsed ordering time = 40s
+Elapsed ordering time = 41s
+Ordering time: 40.65s
+
+Barrier performed 0 iterations in 47.91 seconds (36.40 work units)
+Barrier solve interrupted - model solved by another algorithm
+
+Concurrent spin time: 27.09s (can be avoided by choosing Method=3)
+
+Solved with primal simplex
+
+Root relaxation: objective 1.354903e+07, 92961 iterations, 46.58 seconds (31.09 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 1.3549e+07    0   67 9157307.31 1.3549e+07  48.0%     -   48s
+     0     0 1.3549e+07    0   67 9157307.31 1.3549e+07  48.0%     -   48s
+     0     0 1.2804e+07    0   56 9157307.31 1.2804e+07  39.8%     -   55s
+H    0     0                    9444950.3482 1.2804e+07  35.6%     -   57s
+     0     0 9544650.52    0   67 9444950.35 9544650.52  1.06%     -   58s
+     0     0 9544650.52    0   68 9444950.35 9544650.52  1.06%     -   58s
+     0     0 9544650.52    0   69 9444950.35 9544650.52  1.06%     -   59s
+     0     0 9542430.85    0   69 9444950.35 9542430.85  1.03%     -   59s
+     0     0 9542430.85    0   69 9444950.35 9542430.85  1.03%     -   59s
+     0     0 9525708.32    0   70 9444950.35 9525708.32  0.86%     -   59s
+     0     0 9525708.32    0   70 9444950.35 9525708.32  0.86%     -   59s
+     0     0 9519401.24    0   70 9444950.35 9519401.24  0.79%     -   59s
+H    0     0                    9448492.6198 9519401.24  0.75%     -   61s
+H    0     0                    9452811.1343 9519401.24  0.70%     -   61s
+     0     0 9510548.59    0   68 9452811.13 9510548.59  0.61%     -   61s
+     0     0 9508582.89    0   70 9452811.13 9508582.89  0.59%     -   63s
+     0     0 9508446.28    0   71 9452811.13 9508446.28  0.59%     -   64s
+     0     0 9508422.99    0   73 9452811.13 9508422.99  0.59%     -   64s
+     0     0 9508213.53    0   72 9452811.13 9508213.53  0.59%     -   64s
+     0     0 9506872.23    0   76 9452811.13 9506872.23  0.57%     -   68s
+     0     0 9506305.09    0   80 9452811.13 9506305.09  0.57%     -   70s
+     0     0 9505513.29    0   82 9452811.13 9505513.29  0.56%     -   74s
+     0     0 9505308.20    0   78 9452811.13 9505308.20  0.56%     -   74s
+     0     0 9505270.72    0   83 9452811.13 9505270.72  0.55%     -   75s
+     0     0 9504378.96    0   86 9452811.13 9504378.96  0.55%     -   88s
+     0     0 9504378.96    0   86 9452811.13 9504378.96  0.55%     -   92s
+H    0     0                    9457463.4320 9468388.02  0.12%     -   95s
+     0     0 9468388.02    0   92 9457463.43 9468388.02  0.12%     -   95s
+H    0     0                    9457895.7040 9468274.02  0.11%     -   95s
+     0     0 9467788.95    0   90 9457895.70 9467788.95  0.10%     -   95s
+     0     0 9467783.63    0   91 9457895.70 9467783.63  0.10%     -   95s
+
+Cutting planes:
+  Learned: 320
+  Gomory: 14
+  Implied bound: 16
+  MIR: 293
+  Flow cover: 486
+  Relax-and-lift: 5
+  BQP: 20
+
+Explored 1 nodes (153759 simplex iterations) in 96.58 seconds (108.56 work units)
+Thread count was 10 (of 10 available processors)
+
+Solution count 9: 9.4579e+06 9.45746e+06 9.45281e+06 ... 9.15731e+06
+
+Optimal solution found (tolerance 1.00e-03)
+Best objective 9.457895703979e+06, best bound 9.464837809339e+06, gap 0.0734%
+Set parameter Presolve to value 0
+Set parameter Method to value 1
+Gurobi Optimizer version 13.0.0 build v13.0.0rc1 (mac64[arm] - Darwin 25.6.0 25G342)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 10 threads
+
+Non-default parameters:
+TimeLimit  1200
+MIPGap  0.001
+Method  1
+InfUnbdInfo  1
+Presolve  0
+
+Optimize a model with 211083 rows, 45619 columns and 584975 nonzeros (Max)
+Model fingerprint: 0xfb083b89
+Model has 14702 linear objective coefficients
+Coefficient statistics:
+  Matrix range     [1e-03, 1e+05]
+  Objective range  [1e-06, 2e+05]
+  Bounds range     [1e+00, 1e+05]
+  RHS range        [1e-02, 1e+07]
+
+Iteration    Objective       Primal Inf.    Dual Inf.      Time
+       0      handle free variables                          0s
+   24120    1.3725183e+08   9.305193e+08   0.000000e+00      5s
+   29150    5.4042086e+07   5.600463e+08   0.000000e+00     10s
+   34739    1.6506718e+07   1.309392e+07   0.000000e+00     15s
+   40625    9.6108978e+06   1.045596e+07   0.000000e+00     20s
+   42743    9.4578957e+06   0.000000e+00   0.000000e+00     22s
+
+Solved in 42743 iterations and 21.67 seconds (88.26 work units)
+Optimal objective  9.457895704e+06

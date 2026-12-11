@@ -1,0 +1,7 @@
+model code: /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator @ 4a34b37
+    [repro_free] optimal in 181.7s
+  50Hertz 2050 [repro_free] optimal | profit 25.90 M€/yr (172.7 €/kW) | Sodium-ion 1500 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (183s)
+    [repro_forced] optimal in 157.7s
+  50Hertz 2050 [repro_forced] optimal | profit 24.07 M€/yr (160.5 €/kW) | Sodium-ion 1500 MWh | PEMEC 15.0 MW, Compressed H2 tanks 229 MWh, H2 engine 15.0 MW | recovery 16% (159s)
+
+✅ 2 solves -> /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data/robustness/results.csv

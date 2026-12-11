@@ -1,0 +1,229 @@
+✅ Technology database loaded and processed successfully.
+    [none/rep_2025/k1/no H2] optimal in 0.9s
+    [none/rep_2025/k1/cavern_novom] optimal in 12.9s
+  50Hertz none  rep_2025    k=1 cavern_novom | no hydrogen built (13s)
+    [none/rep_2025/k1/cavern_fast_novom] optimal in 7.4s
+  50Hertz none  rep_2025    k=1 cavern_fast_novom | no hydrogen built (8s)
+    [none/rep_2025/k2/no H2] optimal in 0.4s
+    [none/rep_2025/k2/cavern_novom] optimal in 12.9s
+  50Hertz none  rep_2025    k=2 cavern_novom | no hydrogen built (13s)
+    [none/rep_2025/k2/cavern_fast_novom] optimal in 7.2s
+  50Hertz none  rep_2025    k=2 cavern_fast_novom | no hydrogen built (8s)
+    [none/rep_2025/k4/no H2] optimal in 0.3s
+    [none/rep_2025/k4/cavern_novom] optimal in 13.8s
+  50Hertz none  rep_2025    k=4 cavern_novom | no hydrogen built (14s)
+    [none/rep_2025/k4/cavern_fast_novom] optimal in 7.6s
+  50Hertz none  rep_2025    k=4 cavern_fast_novom | no hydrogen built (8s)
+    [none/rep_2025/k6/no H2] optimal in 0.3s
+    [none/rep_2025/k6/cavern_novom] optimal in 14.7s
+  50Hertz none  rep_2025    k=6 cavern_novom | no hydrogen built (15s)
+WARNING: Loading a SolverResults object with a warning status into
+model.name="unknown";
+    - termination condition: maxIterations
+    - message from solver: Gurobi 13.0.0\x3a time limit with a feasible
+      solution; objective 10189023.042166779; 1090973 simplex iterations;
+      33984 branch-and-cut nodes; absmipgap = 2.33e+04, relmipgap = 0.00229;
+      No basis.; No dual variables returned.
+    [none/rep_2025/k6/cavern_fast_novom] maxIterations in 901.0s
+  50Hertz none  rep_2025    k=6 cavern_fast_novom | store     3300 MWh, EL  225.0 MW, FC   42.3 MW, gain  26.34 €/kW, recovery 126%, shift 1.59% of PV, FC autumn+winter 0.01 | AT BOUND (902s)
+    [none/hourly_2025/k1/no H2] optimal in 0.9s
+    [none/hourly_2025/k1/cavern_novom] optimal in 13.9s
+  50Hertz none  hourly_2025 k=1 cavern_novom | no hydrogen built (14s)
+    [none/hourly_2025/k1/cavern_fast_novom] optimal in 7.3s
+  50Hertz none  hourly_2025 k=1 cavern_fast_novom | no hydrogen built (8s)
+    [none/hourly_2025/k2/no H2] optimal in 0.3s
+    [none/hourly_2025/k2/cavern_novom] optimal in 13.9s
+  50Hertz none  hourly_2025 k=2 cavern_novom | no hydrogen built (14s)
+    [none/hourly_2025/k2/cavern_fast_novom] optimal in 7.1s
+  50Hertz none  hourly_2025 k=2 cavern_fast_novom | no hydrogen built (8s)
+    [none/hourly_2025/k4/no H2] optimal in 0.3s
+    [none/hourly_2025/k4/cavern_novom] optimal in 14.3s
+  50Hertz none  hourly_2025 k=4 cavern_novom | no hydrogen built (15s)
+WARNING: Loading a SolverResults object with a warning status into
+model.name="unknown";
+    - termination condition: maxIterations
+    - message from solver: Gurobi 13.0.0\x3a time limit with a feasible
+      solution; objective 7633689.769859939; 4456007 simplex iterations;
+      191542 branch-and-cut nodes; absmipgap = 2.46e+04, relmipgap = 0.00323;
+      No basis.; No dual variables returned.
+    [none/hourly_2025/k4/cavern_fast_novom] maxIterations in 901.9s
+  50Hertz none  hourly_2025 k=4 cavern_fast_novom | store     3686 MWh, EL  225.0 MW, FC   37.0 MW, gain   5.61 €/kW, recovery 106%, shift 1.59% of PV, FC autumn+winter 0.1 | AT BOUND (902s)
+    [none/hourly_2025/k6/no H2] optimal in 0.8s
+    [none/hourly_2025/k6/cavern_novom] optimal in 15.1s
+  50Hertz none  hourly_2025 k=6 cavern_novom | no hydrogen built (16s)
+WARNING: Loading a SolverResults object with a warning status into
+model.name="unknown";
+    - termination condition: maxIterations
+    - message from solver: Gurobi 13.0.0\x3a time limit with a feasible
+      solution; objective 14037727.948191345; 977189 simplex iterations; 33815
+      branch-and-cut nodes; absmipgap = 1.38e+05, relmipgap = 0.00985; No
+      basis.; No dual variables returned.
+    [none/hourly_2025/k6/cavern_fast_novom] maxIterations in 901.1s
+  50Hertz none  hourly_2025 k=6 cavern_fast_novom | store     4204 MWh, EL  225.0 MW, FC   49.5 MW, gain  44.13 €/kW, recovery 140%, shift 1.82% of PV, FC autumn+winter 0.06 | AT BOUND (901s)
+    [fixed/rep_2025/k1/no H2] optimal in 1.2s
+    [fixed/rep_2025/k1/cavern_novom] optimal in 4.2s
+  50Hertz fixed rep_2025    k=1 cavern_novom | no hydrogen built (5s)
+    [fixed/rep_2025/k1/cavern_fast_novom] optimal in 3.1s
+  50Hertz fixed rep_2025    k=1 cavern_fast_novom | no hydrogen built (4s)
+    [fixed/rep_2025/k2/no H2] optimal in 0.8s
+    [fixed/rep_2025/k2/cavern_novom] optimal in 4.3s
+  50Hertz fixed rep_2025    k=2 cavern_novom | no hydrogen built (5s)
+    [fixed/rep_2025/k2/cavern_fast_novom] optimal in 3.2s
+  50Hertz fixed rep_2025    k=2 cavern_fast_novom | no hydrogen built (4s)
+    [fixed/rep_2025/k4/no H2] optimal in 0.6s
+    [fixed/rep_2025/k4/cavern_novom] optimal in 4.6s
+  50Hertz fixed rep_2025    k=4 cavern_novom | no hydrogen built (5s)
+    [fixed/rep_2025/k4/cavern_fast_novom] optimal in 4.1s
+  50Hertz fixed rep_2025    k=4 cavern_fast_novom | no hydrogen built (5s)
+    [fixed/rep_2025/k6/no H2] optimal in 0.9s
+    [fixed/rep_2025/k6/cavern_novom] optimal in 25.5s
+  50Hertz fixed rep_2025    k=6 cavern_novom | no hydrogen built (26s)
+    [fixed/rep_2025/k6/cavern_fast_novom] optimal in 6.1s
+  50Hertz fixed rep_2025    k=6 cavern_fast_novom | no hydrogen built (7s)
+    [fixed/hourly_2025/k1/no H2] optimal in 1.4s
+    [fixed/hourly_2025/k1/cavern_novom] optimal in 3.8s
+  50Hertz fixed hourly_2025 k=1 cavern_novom | no hydrogen built (4s)
+    [fixed/hourly_2025/k1/cavern_fast_novom] optimal in 3.3s
+  50Hertz fixed hourly_2025 k=1 cavern_fast_novom | no hydrogen built (4s)
+    [fixed/hourly_2025/k2/no H2] optimal in 1.1s
+    [fixed/hourly_2025/k2/cavern_novom] optimal in 5.2s
+  50Hertz fixed hourly_2025 k=2 cavern_novom | no hydrogen built (6s)
+    [fixed/hourly_2025/k2/cavern_fast_novom] optimal in 5.2s
+  50Hertz fixed hourly_2025 k=2 cavern_fast_novom | no hydrogen built (6s)
+    [fixed/hourly_2025/k4/no H2] optimal in 1.3s
+    [fixed/hourly_2025/k4/cavern_novom] optimal in 6.7s
+  50Hertz fixed hourly_2025 k=4 cavern_novom | no hydrogen built (7s)
+    [fixed/hourly_2025/k4/cavern_fast_novom] optimal in 4.8s
+  50Hertz fixed hourly_2025 k=4 cavern_fast_novom | no hydrogen built (6s)
+    [fixed/hourly_2025/k6/no H2] optimal in 1.3s
+    [fixed/hourly_2025/k6/cavern_novom] optimal in 35.9s
+  50Hertz fixed hourly_2025 k=6 cavern_novom | no hydrogen built (37s)
+    [fixed/hourly_2025/k6/cavern_fast_novom] optimal in 263.7s
+  50Hertz fixed hourly_2025 k=6 cavern_fast_novom | no hydrogen built (264s)
+✅ Technology database loaded and processed successfully.
+    [none/rep_2025/k1/no H2] optimal in 0.9s
+    [none/rep_2025/k1/cavern_novom] optimal in 13.2s
+  CAISO none  rep_2025    k=1 cavern_novom | no hydrogen built (14s)
+    [none/rep_2025/k1/cavern_fast_novom] optimal in 7.4s
+  CAISO none  rep_2025    k=1 cavern_fast_novom | no hydrogen built (8s)
+    [none/rep_2025/k2/no H2] optimal in 0.3s
+    [none/rep_2025/k2/cavern_novom] optimal in 13.1s
+  CAISO none  rep_2025    k=2 cavern_novom | no hydrogen built (14s)
+    [none/rep_2025/k2/cavern_fast_novom] optimal in 7.4s
+  CAISO none  rep_2025    k=2 cavern_fast_novom | no hydrogen built (8s)
+    [none/rep_2025/k4/no H2] optimal in 0.3s
+    [none/rep_2025/k4/cavern_novom] optimal in 13.2s
+  CAISO none  rep_2025    k=4 cavern_novom | no hydrogen built (14s)
+    [none/rep_2025/k4/cavern_fast_novom] optimal in 7.0s
+  CAISO none  rep_2025    k=4 cavern_fast_novom | no hydrogen built (8s)
+    [none/rep_2025/k6/no H2] optimal in 0.2s
+    [none/rep_2025/k6/cavern_novom] optimal in 14.1s
+  CAISO none  rep_2025    k=6 cavern_novom | no hydrogen built (15s)
+    [none/rep_2025/k6/cavern_fast_novom] optimal in 8.3s
+  CAISO none  rep_2025    k=6 cavern_fast_novom | no hydrogen built (9s)
+    [none/hourly_2025/k1/no H2] optimal in 0.4s
+    [none/hourly_2025/k1/cavern_novom] optimal in 12.9s
+  CAISO none  hourly_2025 k=1 cavern_novom | no hydrogen built (13s)
+    [none/hourly_2025/k1/cavern_fast_novom] optimal in 7.1s
+  CAISO none  hourly_2025 k=1 cavern_fast_novom | no hydrogen built (8s)
+    [none/hourly_2025/k2/no H2] optimal in 0.2s
+    [none/hourly_2025/k2/cavern_novom] optimal in 13.4s
+  CAISO none  hourly_2025 k=2 cavern_novom | no hydrogen built (14s)
+    [none/hourly_2025/k2/cavern_fast_novom] optimal in 8.0s
+  CAISO none  hourly_2025 k=2 cavern_fast_novom | no hydrogen built (8s)
+    [none/hourly_2025/k4/no H2] optimal in 0.3s
+    [none/hourly_2025/k4/cavern_novom] optimal in 13.9s
+  CAISO none  hourly_2025 k=4 cavern_novom | no hydrogen built (14s)
+    [none/hourly_2025/k4/cavern_fast_novom] optimal in 7.5s
+  CAISO none  hourly_2025 k=4 cavern_fast_novom | no hydrogen built (8s)
+    [none/hourly_2025/k6/no H2] optimal in 0.2s
+    [none/hourly_2025/k6/cavern_novom] optimal in 15.1s
+  CAISO none  hourly_2025 k=6 cavern_novom | no hydrogen built (16s)
+    [none/hourly_2025/k6/cavern_fast_novom] optimal in 8.5s
+  CAISO none  hourly_2025 k=6 cavern_fast_novom | no hydrogen built (9s)
+    [fixed/rep_2025/k1/no H2] optimal in 0.6s
+    [fixed/rep_2025/k1/cavern_novom] optimal in 3.5s
+  CAISO fixed rep_2025    k=1 cavern_novom | no hydrogen built (4s)
+    [fixed/rep_2025/k1/cavern_fast_novom] optimal in 3.4s
+  CAISO fixed rep_2025    k=1 cavern_fast_novom | no hydrogen built (4s)
+    [fixed/rep_2025/k2/no H2] optimal in 0.6s
+    [fixed/rep_2025/k2/cavern_novom] optimal in 4.1s
+  CAISO fixed rep_2025    k=2 cavern_novom | no hydrogen built (5s)
+    [fixed/rep_2025/k2/cavern_fast_novom] optimal in 3.0s
+  CAISO fixed rep_2025    k=2 cavern_fast_novom | no hydrogen built (4s)
+    [fixed/rep_2025/k4/no H2] optimal in 0.6s
+    [fixed/rep_2025/k4/cavern_novom] optimal in 4.7s
+  CAISO fixed rep_2025    k=4 cavern_novom | no hydrogen built (5s)
+    [fixed/rep_2025/k4/cavern_fast_novom] optimal in 5.7s
+  CAISO fixed rep_2025    k=4 cavern_fast_novom | no hydrogen built (6s)
+    [fixed/rep_2025/k6/no H2] optimal in 0.7s
+    [fixed/rep_2025/k6/cavern_novom] optimal in 31.2s
+  CAISO fixed rep_2025    k=6 cavern_novom | no hydrogen built (32s)
+    [fixed/rep_2025/k6/cavern_fast_novom] optimal in 12.6s
+  CAISO fixed rep_2025    k=6 cavern_fast_novom | no hydrogen built (13s)
+    [fixed/hourly_2025/k1/no H2] optimal in 1.0s
+    [fixed/hourly_2025/k1/cavern_novom] optimal in 3.7s
+  CAISO fixed hourly_2025 k=1 cavern_novom | no hydrogen built (4s)
+    [fixed/hourly_2025/k1/cavern_fast_novom] optimal in 3.3s
+  CAISO fixed hourly_2025 k=1 cavern_fast_novom | no hydrogen built (4s)
+    [fixed/hourly_2025/k2/no H2] optimal in 1.1s
+    [fixed/hourly_2025/k2/cavern_novom] optimal in 4.3s
+  CAISO fixed hourly_2025 k=2 cavern_novom | no hydrogen built (5s)
+    [fixed/hourly_2025/k2/cavern_fast_novom] optimal in 3.1s
+  CAISO fixed hourly_2025 k=2 cavern_fast_novom | no hydrogen built (4s)
+    [fixed/hourly_2025/k4/no H2] optimal in 1.5s
+    [fixed/hourly_2025/k4/cavern_novom] optimal in 4.5s
+  CAISO fixed hourly_2025 k=4 cavern_novom | no hydrogen built (5s)
+    [fixed/hourly_2025/k4/cavern_fast_novom] optimal in 6.3s
+  CAISO fixed hourly_2025 k=4 cavern_fast_novom | no hydrogen built (7s)
+    [fixed/hourly_2025/k6/no H2] optimal in 1.6s
+    [fixed/hourly_2025/k6/cavern_novom] optimal in 47.4s
+  CAISO fixed hourly_2025 k=6 cavern_novom | no hydrogen built (48s)
+    [fixed/hourly_2025/k6/cavern_fast_novom] optimal in 62.8s
+  CAISO fixed hourly_2025 k=6 cavern_fast_novom | no hydrogen built (63s)
+
+✅ 64 sizing solves -> /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data/full_year/sizing_results.csv
+✅ Technology database loaded and processed successfully.
+    [none/rep_2025/k1/no H2] optimal in 0.3s
+    [none/rep_2025/k1/cavern_novom] optimal in 14.8s
+  TenneT none  rep_2025    k=1 cavern_novom | no hydrogen built (15s)
+    [none/rep_2025/k1/cavern_fast_novom] optimal in 7.5s
+  TenneT none  rep_2025    k=1 cavern_fast_novom | no hydrogen built (8s)
+    [none/hourly_2025/k1/no H2] optimal in 0.4s
+    [none/hourly_2025/k1/cavern_novom] optimal in 14.6s
+  TenneT none  hourly_2025 k=1 cavern_novom | no hydrogen built (15s)
+    [none/hourly_2025/k1/cavern_fast_novom] optimal in 7.6s
+  TenneT none  hourly_2025 k=1 cavern_fast_novom | no hydrogen built (8s)
+    [fixed/rep_2025/k1/no H2] optimal in 0.6s
+    [fixed/rep_2025/k1/cavern_novom] optimal in 4.2s
+  TenneT fixed rep_2025    k=1 cavern_novom | no hydrogen built (5s)
+    [fixed/rep_2025/k1/cavern_fast_novom] optimal in 2.8s
+  TenneT fixed rep_2025    k=1 cavern_fast_novom | no hydrogen built (3s)
+    [fixed/hourly_2025/k1/no H2] optimal in 0.9s
+    [fixed/hourly_2025/k1/cavern_novom] optimal in 3.5s
+  TenneT fixed hourly_2025 k=1 cavern_novom | no hydrogen built (4s)
+    [fixed/hourly_2025/k1/cavern_fast_novom] optimal in 4.3s
+  TenneT fixed hourly_2025 k=1 cavern_fast_novom | no hydrogen built (5s)
+✅ Technology database loaded and processed successfully.
+    [none/rep_2025/k1/no H2] optimal in 0.2s
+    [none/rep_2025/k1/cavern_novom] optimal in 15.0s
+  NYISO none  rep_2025    k=1 cavern_novom | no hydrogen built (16s)
+    [none/rep_2025/k1/cavern_fast_novom] optimal in 7.9s
+  NYISO none  rep_2025    k=1 cavern_fast_novom | no hydrogen built (8s)
+    [none/hourly_2025/k1/no H2] optimal in 0.2s
+    [none/hourly_2025/k1/cavern_novom] optimal in 13.6s
+  NYISO none  hourly_2025 k=1 cavern_novom | no hydrogen built (14s)
+    [none/hourly_2025/k1/cavern_fast_novom] optimal in 7.4s
+  NYISO none  hourly_2025 k=1 cavern_fast_novom | no hydrogen built (8s)
+    [fixed/rep_2025/k1/no H2] optimal in 0.6s
+    [fixed/rep_2025/k1/cavern_novom] optimal in 4.4s
+  NYISO fixed rep_2025    k=1 cavern_novom | no hydrogen built (5s)
+    [fixed/rep_2025/k1/cavern_fast_novom] optimal in 3.1s
+  NYISO fixed rep_2025    k=1 cavern_fast_novom | no hydrogen built (4s)
+    [fixed/hourly_2025/k1/no H2] optimal in 0.8s
+    [fixed/hourly_2025/k1/cavern_novom] optimal in 4.5s
+  NYISO fixed hourly_2025 k=1 cavern_novom | no hydrogen built (5s)
+    [fixed/hourly_2025/k1/cavern_fast_novom] optimal in 4.4s
+  NYISO fixed hourly_2025 k=1 cavern_fast_novom | no hydrogen built (5s)
+
+✅ 16 sizing solves -> /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data/full_year/sizing_results.csv
