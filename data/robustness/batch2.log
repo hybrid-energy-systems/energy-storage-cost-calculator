@@ -1,0 +1,259 @@
+model code: /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator @ 4a34b37
+✅ Combined scenario/price data loaded for year 2040: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [ref_pv] optimal in 2.0s
+  CAISO 2040 [ref_pv] optimal | profit 15.32 M€/yr (26.5 €/kW) | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (3s)
+✅ Combined scenario/price data loaded for year 2040: 5 scenarios, 60 rows, plant capacity = 500.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [ref_pv] optimal in 1.3s
+  NYISO 2040 [ref_pv] optimal | profit 30.47 M€/yr (60.9 €/kW) | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (2s)
+✅ Combined scenario/price data loaded for year 2040: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [ref_free] optimal in 221.3s
+  CAISO 2040 [ref_free] optimal | profit 25.48 M€/yr (44.0 €/kW) | Sodium-ion 5790 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (222s)
+✅ Combined scenario/price data loaded for year 2040: 5 scenarios, 60 rows, plant capacity = 500.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [ref_free] optimal in 97.2s
+  NYISO 2040 [ref_free] optimal | profit 34.90 M€/yr (69.8 €/kW) | Sodium-ion 2965 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (98s)
+
+✅ 4 solves -> /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data/robustness/results.csv
+model code: /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator @ 4a34b37
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 150.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [sa_battery_free] optimal in 7.7s
+  50Hertz 2050 [sa_battery_free] optimal | profit 21.15 M€/yr (141.0 €/kW) | Sodium-ion 1500 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (8s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 100.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [sa_battery_free] optimal in 8.8s
+  TenneT 2050 [sa_battery_free] optimal | profit 14.14 M€/yr (141.4 €/kW) | Sodium-ion 1000 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (10s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [sa_battery_free] optimal in 55.3s
+  CAISO 2050 [sa_battery_free] optimal | profit 19.10 M€/yr (33.0 €/kW) | Sodium-ion 5790 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (56s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 500.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [sa_battery_free] optimal in 8.3s
+  NYISO 2050 [sa_battery_free] optimal | profit 10.69 M€/yr (21.4 €/kW) | Sodium-ion 3000 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (9s)
+✅ Combined scenario/price data loaded for year 2040: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [sa_battery_free] optimal in 61.7s
+  CAISO 2040 [sa_battery_free] optimal | profit 9.16 M€/yr (15.8 €/kW) | Sodium-ion 5722 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (63s)
+✅ Combined scenario/price data loaded for year 2040: 5 scenarios, 60 rows, plant capacity = 500.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [sa_battery_free] optimal in 8.8s
+  NYISO 2040 [sa_battery_free] optimal | profit 3.55 M€/yr (7.1 €/kW) | Sodium-ion 3000 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (10s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 150.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [sa_battery_fixed] optimal in 2.9s
+  50Hertz 2050 [sa_battery_fixed] optimal | profit 21.15 M€/yr (141.0 €/kW) | Sodium-ion 1500 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (4s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 100.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [sa_battery_fixed] optimal in 2.9s
+  TenneT 2050 [sa_battery_fixed] optimal | profit 14.14 M€/yr (141.4 €/kW) | Sodium-ion 1000 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (4s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [sa_battery_fixed] optimal in 2.5s
+  CAISO 2050 [sa_battery_fixed] optimal | profit 19.10 M€/yr (33.0 €/kW) | Sodium-ion 5790 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (4s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 500.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [sa_battery_fixed] optimal in 2.7s
+  NYISO 2050 [sa_battery_fixed] optimal | profit 10.69 M€/yr (21.4 €/kW) | Sodium-ion 3000 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (4s)
+✅ Combined scenario/price data loaded for year 2040: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [sa_battery_fixed] optimal in 2.8s
+  CAISO 2040 [sa_battery_fixed] optimal | profit 9.14 M€/yr (15.8 €/kW) | Sodium-ion 5790 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (4s)
+✅ Combined scenario/price data loaded for year 2040: 5 scenarios, 60 rows, plant capacity = 500.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [sa_battery_fixed] optimal in 2.9s
+  NYISO 2040 [sa_battery_fixed] optimal | profit 3.51 M€/yr (7.0 €/kW) | Sodium-ion 2965 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (4s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 150.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [deg_4] optimal in 151.1s
+  50Hertz 2050 [deg_4] optimal | profit 23.98 M€/yr (159.9 €/kW) | Sodium-ion 1500 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (152s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 100.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [deg_4] optimal in 151.9s
+  TenneT 2050 [deg_4] optimal | profit 16.38 M€/yr (163.8 €/kW) | Sodium-ion 1000 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (153s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [deg_4] optimal in 38.4s
+  CAISO 2050 [deg_4] optimal | profit 26.32 M€/yr (45.4 €/kW) | Sodium-ion 5790 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (39s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 500.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [deg_4] optimal in 89.2s
+  NYISO 2050 [deg_4] optimal | profit 33.32 M€/yr (66.6 €/kW) | Sodium-ion 2997 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (90s)
+✅ Combined scenario/price data loaded for year 2040: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [deg_4] optimal in 33.6s
+  CAISO 2040 [deg_4] optimal | profit 19.06 M€/yr (32.9 €/kW) | Sodium-ion 4383 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (35s)
+✅ Combined scenario/price data loaded for year 2040: 5 scenarios, 60 rows, plant capacity = 500.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [deg_4] optimal in 51.8s
+  NYISO 2040 [deg_4] optimal | profit 31.40 M€/yr (62.8 €/kW) | Sodium-ion 671 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (53s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 150.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [deg_7] optimal in 156.1s
+  50Hertz 2050 [deg_7] optimal | profit 22.24 M€/yr (148.3 €/kW) | Sodium-ion 1500 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (157s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 100.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [deg_7] optimal in 150.7s
+  TenneT 2050 [deg_7] optimal | profit 15.22 M€/yr (152.2 €/kW) | Sodium-ion 1000 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (152s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [deg_7] optimal in 48.4s
+  CAISO 2050 [deg_7] optimal | profit 21.46 M€/yr (37.1 €/kW) | Sodium-ion 5790 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (49s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 500.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [deg_7] optimal in 110.1s
+  NYISO 2050 [deg_7] optimal | profit 29.90 M€/yr (59.8 €/kW) | Sodium-ion 2840 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (111s)
+✅ Combined scenario/price data loaded for year 2040: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [deg_7] optimal in 32.9s
+  CAISO 2040 [deg_7] optimal | profit 16.02 M€/yr (27.7 €/kW) | Sodium-ion 3441 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (34s)
+✅ Combined scenario/price data loaded for year 2040: 5 scenarios, 60 rows, plant capacity = 500.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [deg_7] optimal in 77.8s
+  NYISO 2040 [deg_7] optimal | profit 30.95 M€/yr (61.9 €/kW) | Sodium-ion 279 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (79s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 150.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [deg_10.5] optimal in 151.8s
+  50Hertz 2050 [deg_10.5] optimal | profit 20.28 M€/yr (135.2 €/kW) | Sodium-ion 1500 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (153s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 100.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [deg_10.5] optimal in 135.1s
+  TenneT 2050 [deg_10.5] optimal | profit 13.92 M€/yr (139.2 €/kW) | Sodium-ion 1000 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (136s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [deg_10.5] optimal in 35.3s
+  CAISO 2050 [deg_10.5] optimal | profit 16.53 M€/yr (28.5 €/kW) | Sodium-ion 4405 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (36s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 500.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [deg_10.5] optimal in 109.7s
+  NYISO 2050 [deg_10.5] optimal | profit 27.86 M€/yr (55.7 €/kW) | Sodium-ion 647 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (111s)
+✅ Combined scenario/price data loaded for year 2040: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [deg_10.5] optimal in 29.5s
+  CAISO 2040 [deg_10.5] optimal | profit 15.32 M€/yr (26.5 €/kW) | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (31s)
+✅ Combined scenario/price data loaded for year 2040: 5 scenarios, 60 rows, plant capacity = 500.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [deg_10.5] optimal in 87.0s
+  NYISO 2040 [deg_10.5] optimal | profit 30.66 M€/yr (61.3 €/kW) | Sodium-ion 200 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (88s)
+
+✅ 30 solves -> /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data/robustness/results.csv
+model code: /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator @ 4a34b37
+
+CAISO 2050 — study S1
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [S1] optimal in 40.5s
+    [mandate=none, h2_price=1.6] profit 62.99 M€/yr | AEC 868.5 MW, None 0 MWh, None 0.0 MW | H2 sold 79.82 kt/yr
+    (41s)
+
+✅ 1 cases -> /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data/h2_market/results_v2.csv
+model code: /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator @ 4a34b37
+
+NYISO 2050 — study S1
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 500.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [S1] optimal in 64.0s
+    [mandate=none, h2_price=1.1] profit 38.41 M€/yr | None 0.0 MW, None 0 MWh, None 0.0 MW | H2 sold 0.00 kt/yr
+    (65s)
+
+✅ 1 cases -> /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data/h2_market/results_v2.csv
+model code: /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator @ 4a34b37
+
+CAISO 2050 — study S3
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [S3] optimal in 40.7s
+    [mandate=none, h2_price=1.6, green=True] profit 41.93 M€/yr | AEC 394.5 MW, None 0 MWh, None 0.0 MW | H2 sold 24.59 kt/yr
+    (42s)
+
+✅ 1 cases -> /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data/h2_market/results_v2.csv
+model code: /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator @ 4a34b37
+
+NYISO 2050 — study S3
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 500.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [S3] optimal in 41.3s
+    [mandate=none, h2_price=1.1, green=True] profit 38.41 M€/yr | None 0.0 MW, None 0 MWh, None 0.0 MW | H2 sold 0.00 kt/yr
+    (42s)
+
+✅ 1 cases -> /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data/h2_market/results_v2.csv
+CHAIN_DONE

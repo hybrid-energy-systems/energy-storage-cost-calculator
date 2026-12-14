@@ -1,0 +1,61 @@
+{
+  "args": {
+    "targets": [
+      "all"
+    ],
+    "inputs": [
+      "rep_model",
+      "rep_2025",
+      "hourly_2025"
+    ],
+    "designs": [
+      "ref_forced",
+      "h2_forced"
+    ],
+    "size": false,
+    "stores": [
+      "tanks",
+      "cavern",
+      "cavern_fast"
+    ],
+    "battery": [
+      "none",
+      "fixed"
+    ],
+    "repdays": false,
+    "rd_k": [
+      3,
+      5,
+      8,
+      12
+    ],
+    "rd_features": [
+      "pv",
+      "pvprice"
+    ],
+    "breakeven": false,
+    "be_rt": [
+      0.27,
+      0.32,
+      0.38,
+      0.44,
+      0.5
+    ],
+    "be_cost": [
+      1.0,
+      0.75,
+      0.5,
+      0.35,
+      0.25
+    ],
+    "k": [
+      1.0
+    ],
+    "battery_continuous": false,
+    "solver": "gurobi_ampl",
+    "check_inputs": false
+  },
+  "commit": "c56d8dc9e23b2c4eadb5cb2d11fe25f2ef5033e5",
+  "src_dirty": false,
+  "code_digest": "d6b2e0b5ca85"
+}

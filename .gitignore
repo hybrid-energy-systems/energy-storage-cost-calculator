@@ -31,3 +31,7 @@ data/da_germany/
 data/raw_data/
 data/raw_usa/
 data/tso_data_germany/
+
+# Outputs of paper_scripts/ (regenerated from data/)
+paper_scripts/figures/
+paper_scripts/tables/

@@ -1,0 +1,48 @@
+model code: /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator @ 4a34b37
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 100.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [batt_forced_cavfast] optimal in 68.0s
+  TenneT 2050 [batt_forced_cavfast] optimal | profit 15.47 M€/yr (154.7 €/kW) | Sodium-ion 1000 MWh | PEMEC 10.0 MW, Salt cavern 3300 MWh, H2 engine 10.0 MW | recovery -0% (69s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [batt_forced_cavfast] optimal in 38.7s
+  CAISO 2050 [batt_forced_cavfast] optimal | profit 25.72 M€/yr (44.4 €/kW) | Sodium-ion 5790 MWh | PEMEC 57.9 MW, Salt cavern 3300 MWh, H2 engine 57.9 MW | recovery 5% (40s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 500.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [batt_forced_cavfast] optimal in 55.3s
+  NYISO 2050 [batt_forced_cavfast] optimal | profit 31.68 M€/yr (63.4 €/kW) | Sodium-ion 3000 MWh | PEMEC 50.0 MW, Salt cavern 3300 MWh, H2 engine 50.0 MW | recovery 0% (56s)
+
+✅ 3 solves -> /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data/robustness/results.csv
+model code: /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator @ 4a34b37
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 150.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [batt_forced_cav] optimal in 56.9s
+  50Hertz 2050 [batt_forced_cav] optimal | profit 23.54 M€/yr (156.9 €/kW) | Sodium-ion 1500 MWh | PEMEC 15.0 MW, Salt cavern 3300 MWh, H2 engine 15.0 MW | recovery -2% (58s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 100.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [batt_forced_cav] optimal in 68.5s
+  TenneT 2050 [batt_forced_cav] optimal | profit 15.45 M€/yr (154.5 €/kW) | Sodium-ion 1000 MWh | PEMEC 10.0 MW, Salt cavern 3300 MWh, H2 engine 10.0 MW | recovery -2% (70s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 579.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [batt_forced_cav] optimal in 33.7s
+  CAISO 2050 [batt_forced_cav] optimal | profit 25.48 M€/yr (44.0 €/kW) | Sodium-ion 5790 MWh | PEMEC 57.9 MW, Salt cavern 3300 MWh, H2 engine 57.9 MW | recovery 1% (35s)
+✅ Combined scenario/price data loaded for year 2050: 5 scenarios, 60 rows, plant capacity = 500.0 MW.
+✅ Technology database loaded and processed successfully.
+✅ Day-to-cluster mapping loaded: 365 real days -> 12 representative days.
+✅ Full model structure with parameters, variables, and constraints has been built.
+    [batt_forced_cav] optimal in 47.5s
+  NYISO 2050 [batt_forced_cav] optimal | profit 31.65 M€/yr (63.3 €/kW) | Sodium-ion 3000 MWh | PEMEC 50.0 MW, Salt cavern 3300 MWh, H2 engine 50.0 MW | recovery 0% (49s)
+
+✅ 4 solves -> /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/data/robustness/results.csv

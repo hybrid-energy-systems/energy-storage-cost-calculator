@@ -79,6 +79,7 @@ def scenario_probabilities(meta):
 def storage_levels(model, day_sequence, meta, h2_mwh):
     """H2 level for every real day, hour and scenario."""
     probs = scenario_probabilities(meta)
+    n = R.clusters_per_season_of(model)   # representative days per season
     rows = []
     for w in model.w:
         for d in model.real_days:
@@ -86,7 +87,7 @@ def storage_levels(model, day_sequence, meta, h2_mwh):
             base = value(model.H_inter[d, w])
             for h in range(24):
                 level = base + value(model.Hstored[k * 24 + h, w])
-                rows.append((d, h, R.SEASON_NAMES[k // R.CLUSTERS_PER_SEASON], w,
+                rows.append((d, h, R.SEASON_NAMES[k // n], w,
                              probs.get(w, np.nan), level, 100 * level / h2_mwh if h2_mwh else np.nan))
     return pd.DataFrame(rows, columns=['day', 'hour', 'season', 'scenario', 'scenario_prob',
                                        'level_mwh', 'level_pct'])
@@ -158,6 +159,7 @@ def run_target(site_key, year, args, solver, state):
     design = run_meta['max_profit_point']
     tag = P.dataset_tag_for(year)
     model, meta = P.build(site_key, year, args.config_path, args.version, args.tech_data, tag)
+    R.apply_operating_rules(model, curtail=args.curtail, no_import=args.no_import)
     fix_design(model, design)
     print(f"  design: {design['Battery']} {design['battery_capacity_mwh']:,.0f} MWh | "
           f"{design['Hydrogen']} {design['h2_capacity_mwh']:,.0f} MWh | "
@@ -219,7 +221,21 @@ def main():
     ap.add_argument('--code-root', default=P.DEFAULT_CODE_ROOT,
                     help='worktree holding the model code (resolved before import)')
     ap.add_argument('--dry-run', action='store_true', help='build and fix the design only')
+    ap.add_argument('--curtail', action='store_true',
+                    help='PV may be curtailed; designs read from the *_curt Pareto runs')
+    ap.add_argument('--no-import', action='store_true',
+                    help='no grid import; designs read from the *_noimport Pareto runs')
     args = ap.parse_args()
+
+    global OUT_DIR
+    if args.version != 'v2':   # the 2025 and later campaigns exist for the v2 data only
+        PARETO_ROOT.clear()
+        PARETO_ROOT['default'] = f'pareto_runs_final_{args.version}'
+    suffix = ('_curt' if args.curtail else '') + ('_noimport' if args.no_import else '')
+    if suffix:   # the matching Pareto campaign, and a separate output folder
+        for k in PARETO_ROOT:
+            PARETO_ROOT[k] += suffix
+        OUT_DIR += suffix
 
     if args.targets == ['all']:
         targets = [(s, y) for s in R.SITES for y in YEARS]

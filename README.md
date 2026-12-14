@@ -20,7 +20,9 @@ so the same technology meets two market environments.
 5.  [Configuration (`config.yaml`)](#configuration)
 6.  [Database Management](#database-management)
 7.  [Scenario generation process](#scenario-generation-process)
-8.  [License](#license)
+8.  [Raw data sources](#raw-data-sources)
+9.  [Figures and tables of the revised paper](#figures-and-tables-of-the-revised-paper)
+10. [License](#license)
  
 
 ## Features
@@ -54,7 +56,8 @@ The project is organized to separate logic, data, and experiments, with key file
 |-- build_tech_db_vsa2.py     # builds a per-plant technology database from a workbook
 |-- make_deterministic_2025.py# collapses the 2025 base year to a single scenario
 |-- diag_h2.py, probe_point.py# diagnostics: hydrogen dispatch, single-point solves
-|-- plot_*.py, make_nature_*.py, ne_style.py   # figures and tables
+|-- plot_*.py, make_nature_*.py, ne_style.py   # figures and tables of the first submission
+|-- /paper_scripts/           # figures and tables of the revised paper (curtailment base case)
 |
 |-- config.yaml               # single-case configuration (used by the notebook)
 |-- config_Vsa5*.yaml         # campaign configurations
@@ -254,6 +257,53 @@ sources and coefficients, is in `dataset_builder/METHODS.md`.
 7. **Assembly** (`combine_stochastic.py`) — stacks the vintages into the run-ready files
    in `data/results_de(_v2)` and `data/results_usa(_v2)`, and emits the chronological
    day-to-cluster mapping that lets hydrogen storage carry energy across the year.
+
+## Raw data sources
+
+All raw inputs are public. The downloads used for the paper are stored in
+`dataset_builder/.cache/` (gzipped CSVs), so the datasets rebuild without downloading
+anything:
+
+```bash
+python -m dataset_builder.run_all              # uses the stored downloads
+python -m dataset_builder.run_all --no-cache   # downloads everything again
+```
+
+| Data | Used for | Source | Access |
+|---|---|---|---|
+| Hourly irradiance, temperature and wind, 2015–2025 (ERA5 reanalysis) | PV generation of the four plants | Open-Meteo historical weather API, <https://archive-api.open-meteo.com/v1/archive> | No key; CC BY 4.0 |
+| German day-ahead prices (DE-LU), 2025 | German price scenarios | Fraunhofer ISE Energy-Charts API, <https://api.energy-charts.info/price?bzn=DE-LU> (republishes Bundesnetzagentur SMARD / EPEX SPOT results) | No key; CC BY 4.0 |
+| CAISO day-ahead prices (node `TH_SP15_GEN-APND`) and regulation up/down prices (`AS_SP26`), 2025 | Solar Star price scenarios | CAISO OASIS, <http://oasis.caiso.com/oasisapi/SingleZip> (`PRC_LMP` and `PRC_AS`, day-ahead market) | No key; at most 31 days per request |
+| NYISO zonal day-ahead prices and regulation capacity prices, 2025 | Cider price scenarios | NYISO public data archive, <http://mis.nyiso.com/public/csv/damlbmp/> and <http://mis.nyiso.com/public/csv/damasp/> (monthly zip files) | No key |
+| USD→EUR exchange rate, 2025 mean | Converting US prices to EUR | European Central Bank reference rates, via <https://api.frankfurter.dev> | No key |
+| Hourly grid CO2 intensity, Germany, 2025 | CO2 accounting of grid power | CO2Map.de (University of Freiburg, INATECH), <https://www.co2map.de> | CC BY 4.0 |
+| Hourly grid CO2 emissions, CAISO and NYISO, 2025 | CO2 accounting of grid power | U.S. EIA Hourly Electric Grid Monitor (EIA-930), <https://www.eia.gov/electricity/gridmonitor/> (`CISO.xlsx`, `NYIS.xlsx`) | Public domain |
+| Projected annual grid CO2 intensity, 2030–2050 | CO2 accounting of grid power | Germany: UBA *Treibhausgas-Projektionen 2026* (with-measures scenario); United States: EIA *Annual Energy Outlook 2026* (reference case) | Public reports |
+
+The details of each source (variables, time zones, conversions, known issues) are in
+`dataset_builder/METHODS.md`. The grid CO2 files are in `data/emissions/`, described in
+`data/emissions/README.md`. The gas, carbon and hydrogen price assumptions are listed
+with their sources in `reports/Hydrogen economics parameter sources.md`.
+
+The folders `data/raw_data/`, `data/raw_usa/`, `data/da_germany/` and
+`data/tso_data_germany/` are listed in `.gitignore`. They belong to an earlier data
+pipeline and are not needed for the paper.
+
+## Figures and tables of the revised paper
+
+The folder `paper_scripts/` draws the figures and tables of the revised paper from the
+results stored in `data/`. Nothing has to be solved again:
+
+```bash
+python paper_scripts/make_tables.py                # Tables 1-2 and the Extended Data tables
+python paper_scripts/make_figures.py               # all figures
+python paper_scripts/make_figures.py fig2 fig6     # selected figures
+```
+
+The outputs go to `paper_scripts/figures/` and `paper_scripts/tables/`, which are not
+tracked. All of them use the base case, in which the plant may curtail PV. The older
+scripts in the top folder (`make_nature_*.py`, `plot_*.py`) make the figures of the
+first submission and are kept unchanged.
 
 ## License
 

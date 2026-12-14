@@ -1,0 +1,190 @@
+
+Gurobi 13.0.0 (mac64[arm]) logging started Thu Dec  3 20:18:46 2026
+
+Set parameter LogFile to value "data/resolve/gurobi/pareto_runs_final_v2_curt_CAISO_2050_p2_start.log"
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.0 build v13.0.0rc1 (mac64[arm] - Darwin 25.6.0 25G342)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 10 threads
+
+Non-default parameters:
+TimeLimit  300
+MIPGap  0.001
+InfUnbdInfo  1
+
+Optimize a model with 211083 rows, 45593 columns and 515738 nonzeros (Max)
+Model fingerprint: 0xfcec3c24
+Model has 14689 linear objective coefficients and an objective constant of 1.1899803054452594e+07
+Variable types: 42713 continuous, 2880 integer (2880 binary)
+Coefficient statistics:
+  Matrix range     [1e-01, 2e+03]
+  Objective range  [1e-06, 3e+03]
+  Bounds range     [1e+00, 1e+05]
+  RHS range        [7e-15, 1e+05]
+
+No start values specified in MIP start
+
+Presolve removed 115953 rows and 31177 columns
+Presolve time: 0.22s
+Presolved: 95130 rows, 14416 columns, 202925 nonzeros
+Variable types: 11656 continuous, 2760 integer (2760 binary)
+
+Deterministic concurrent LP optimizer: primal and dual simplex (primal and dual model)
+Showing primal log only...
+
+Root relaxation presolved: 50576 rows, 53452 columns, 155611 nonzeros
+
+Concurrent spin time: 0.23s (can be avoided by choosing Method=3)
+
+Solved with primal simplex
+
+Root relaxation: objective 8.238479e+06, 15044 iterations, 0.77 seconds (0.82 work units)
+Another try with MIP start
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                    1474359.4548 8238479.32   459%     -    1s
+     0     0 8238479.32    0   84 1474359.45 8238479.32   459%     -    1s
+H    0     0                    8215251.3074 8238479.32  0.28%     -    1s
+H    0     0                    8219049.9572 8238479.32  0.24%     -    1s
+     0     0          -    0      8219049.96 8226880.13  0.10%     -    1s
+
+Cutting planes:
+  Gomory: 63
+  MIR: 56
+  Flow cover: 115
+
+Explored 1 nodes (15306 simplex iterations) in 1.95 seconds (3.12 work units)
+Thread count was 10 (of 10 available processors)
+
+Solution count 3: 8.21905e+06 8.21525e+06 1.47436e+06 
+
+Optimal solution found (tolerance 1.00e-03)
+Best objective 8.219049957238e+06, best bound 8.226880125897e+06, gap 0.0953%
+Set parameter Presolve to value 0
+Set parameter Method to value 1
+Gurobi Optimizer version 13.0.0 build v13.0.0rc1 (mac64[arm] - Darwin 25.6.0 25G342)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 10 threads
+
+Non-default parameters:
+TimeLimit  300
+MIPGap  0.001
+Method  1
+InfUnbdInfo  1
+Presolve  0
+
+Optimize a model with 211083 rows, 45593 columns and 515738 nonzeros (Max)
+Model fingerprint: 0xb181476b
+Model has 14689 linear objective coefficients and an objective constant of 1.1899803054452594e+07
+Coefficient statistics:
+  Matrix range     [1e-01, 2e+03]
+  Objective range  [1e-06, 3e+03]
+  Bounds range     [1e+00, 1e+05]
+  RHS range        [7e-15, 1e+05]
+
+Iteration    Objective       Primal Inf.    Dual Inf.      Time
+       0      handle free variables                          0s
+   39905    8.4888400e+06   1.513753e+06   0.000000e+00      5s
+   44118    8.2190500e+06   0.000000e+00   0.000000e+00      7s
+
+Solved in 44118 iterations and 7.04 seconds (28.36 work units)
+Optimal objective  8.219049957e+06
+
+Gurobi 13.0.0 (mac64[arm]) logging started Thu Dec  3 20:23:37 2026
+
+Set parameter LogFile to value "data/resolve/gurobi/pareto_runs_final_v2_curt_CAISO_2050_p2_start.log"
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.0 build v13.0.0rc1 (mac64[arm] - Darwin 25.6.0 25G342)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 10 threads
+
+Non-default parameters:
+TimeLimit  300
+MIPGap  0.001
+InfUnbdInfo  1
+
+Optimize a model with 211083 rows, 45593 columns and 515738 nonzeros (Max)
+Model fingerprint: 0xfcec3c24
+Model has 14689 linear objective coefficients and an objective constant of 1.1899803054452594e+07
+Variable types: 42713 continuous, 2880 integer (2880 binary)
+Coefficient statistics:
+  Matrix range     [1e-01, 2e+03]
+  Objective range  [1e-06, 3e+03]
+  Bounds range     [1e+00, 1e+05]
+  RHS range        [7e-15, 1e+05]
+
+No start values specified in MIP start
+
+Presolve removed 115953 rows and 31177 columns
+Presolve time: 0.27s
+Presolved: 95130 rows, 14416 columns, 202925 nonzeros
+Variable types: 11656 continuous, 2760 integer (2760 binary)
+
+Deterministic concurrent LP optimizer: primal and dual simplex (primal and dual model)
+Showing primal log only...
+
+Root relaxation presolved: 50576 rows, 53452 columns, 155611 nonzeros
+
+Concurrent spin time: 0.16s (can be avoided by choosing Method=3)
+
+Solved with primal simplex
+
+Root relaxation: objective 8.238479e+06, 15044 iterations, 0.66 seconds (0.82 work units)
+Another try with MIP start
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                    1474359.4548 8238479.32   459%     -    1s
+     0     0 8238479.32    0   84 1474359.45 8238479.32   459%     -    1s
+H    0     0                    8215251.3074 8238479.32  0.28%     -    1s
+H    0     0                    8219049.9572 8238479.32  0.24%     -    1s
+     0     0          -    0      8219049.96 8226880.13  0.10%     -    1s
+
+Cutting planes:
+  Gomory: 63
+  MIR: 56
+  Flow cover: 115
+
+Explored 1 nodes (15306 simplex iterations) in 1.89 seconds (3.12 work units)
+Thread count was 10 (of 10 available processors)
+
+Solution count 3: 8.21905e+06 8.21525e+06 1.47436e+06 
+
+Optimal solution found (tolerance 1.00e-03)
+Best objective 8.219049957238e+06, best bound 8.226880125897e+06, gap 0.0953%
+Set parameter Presolve to value 0
+Set parameter Method to value 1
+Gurobi Optimizer version 13.0.0 build v13.0.0rc1 (mac64[arm] - Darwin 25.6.0 25G342)
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 10 threads
+
+Non-default parameters:
+TimeLimit  300
+MIPGap  0.001
+Method  1
+InfUnbdInfo  1
+Presolve  0
+
+Optimize a model with 211083 rows, 45593 columns and 515738 nonzeros (Max)
+Model fingerprint: 0xb181476b
+Model has 14689 linear objective coefficients and an objective constant of 1.1899803054452594e+07
+Coefficient statistics:
+  Matrix range     [1e-01, 2e+03]
+  Objective range  [1e-06, 3e+03]
+  Bounds range     [1e+00, 1e+05]
+  RHS range        [7e-15, 1e+05]
+
+Iteration    Objective       Primal Inf.    Dual Inf.      Time
+       0      handle free variables                          0s
+   39905    8.4888400e+06   1.513753e+06   0.000000e+00      5s
+   44118    8.2190500e+06   0.000000e+00   0.000000e+00      7s
+
+Solved in 44118 iterations and 6.82 seconds (28.36 work units)
+Optimal objective  8.219049957e+06

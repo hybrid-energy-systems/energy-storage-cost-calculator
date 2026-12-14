@@ -1,0 +1,45 @@
+{
+  "args": {
+    "targets": [
+      "50Hertz:2050",
+      "TenneT:2050",
+      "CAISO:2050"
+    ],
+    "cases": [
+      "be_r50_c25_nobatt"
+    ],
+    "version": "v2",
+    "tech_data": "Vsa5",
+    "dataset_tag": null,
+    "config_path": "/Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator/config_Vsa5_kin.yaml",
+    "solver": "gurobi_ampl",
+    "time_limit": 1200,
+    "lp_method": null,
+    "code_root": "/Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator",
+    "dry_run": false
+  },
+  "cases": {
+    "be_r50_c25_nobatt": {
+      "battery": false,
+      "mode": "free0",
+      "store": "both",
+      "fast_cavern": false,
+      "curt": true,
+      "h2": true,
+      "pv_zero": false,
+      "battery_from": null,
+      "wear": 0.0,
+      "no_import": false,
+      "compress": 0.0,
+      "cap_price": 0.0,
+      "cap_hours": null,
+      "cycles": null,
+      "cycle_soft": null,
+      "h2_rt": 0.5,
+      "h2_cost": 0.25
+    }
+  },
+  "commit": "c56d8dc9e23b2c4eadb5cb2d11fe25f2ef5033e5",
+  "src_dirty": false,
+  "code_digest": "f473b1d7a2aa"
+}

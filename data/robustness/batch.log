@@ -1,0 +1,75 @@
+model code: /Users/saber/Documents/Documents - Mac/energy-storage-cost-calculator @ 4a34b37
+    [ref_pv] optimal in 1.9s
+  50Hertz 2050 [ref_pv] optimal | profit 4.06 M€/yr (27.1 €/kW) | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (3s)
+    [ref_pv] optimal in 1.3s
+  TenneT 2050 [ref_pv] optimal | profit 3.01 M€/yr (30.1 €/kW) | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (2s)
+    [ref_pv] optimal in 1.3s
+  CAISO 2050 [ref_pv] optimal | profit 13.22 M€/yr (22.8 €/kW) | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (2s)
+    [ref_pv] optimal in 1.3s
+  NYISO 2050 [ref_pv] optimal | profit 26.99 M€/yr (54.0 €/kW) | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (3s)
+    [ref_free] optimal in 140.6s
+  50Hertz 2050 [ref_free] optimal | profit 26.45 M€/yr (176.4 €/kW) | Sodium-ion 1500 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (142s)
+    [ref_free] optimal in 143.4s
+  TenneT 2050 [ref_free] optimal | profit 18.00 M€/yr (180.0 €/kW) | Sodium-ion 1000 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (144s)
+    [ref_free] optimal in 289.9s
+  CAISO 2050 [ref_free] optimal | profit 33.29 M€/yr (57.5 €/kW) | Sodium-ion 5790 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (291s)
+    [ref_free] optimal in 119.9s
+  NYISO 2050 [ref_free] optimal | profit 38.54 M€/yr (77.1 €/kW) | Sodium-ion 3000 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (121s)
+    [ref_forced] optimal in 171.9s
+  50Hertz 2050 [ref_forced] optimal | profit 24.50 M€/yr (163.4 €/kW) | Sodium-ion 1500 MWh | PEMEC 15.0 MW, Compressed H2 tanks 150 MWh, H2 engine 15.0 MW | recovery 9% (173s)
+    [ref_forced] optimal in 156.4s
+  TenneT 2050 [ref_forced] optimal | profit 16.68 M€/yr (166.8 €/kW) | Sodium-ion 1000 MWh | PEMEC 10.0 MW, Compressed H2 tanks 100 MWh, H2 engine 10.0 MW | recovery 9% (158s)
+    [ref_forced] optimal in 109.8s
+  CAISO 2050 [ref_forced] optimal | profit 26.25 M€/yr (45.3 €/kW) | Sodium-ion 5790 MWh | PEMEC 57.9 MW, Compressed H2 tanks 884 MWh, H2 engine 57.9 MW | recovery 17% (111s)
+    [ref_forced] optimal in 113.2s
+  NYISO 2050 [ref_forced] optimal | profit 31.82 M€/yr (63.6 €/kW) | Sodium-ion 3000 MWh | PEMEC 50.0 MW, Compressed H2 tanks 500 MWh, H2 engine 50.0 MW | recovery 0% (114s)
+    [h2_free] optimal in 23.0s
+  50Hertz 2050 [h2_free] optimal | profit 4.06 M€/yr (27.1 €/kW) | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (24s)
+    [h2_free] optimal in 14.9s
+  TenneT 2050 [h2_free] optimal | profit 3.01 M€/yr (30.1 €/kW) | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery 7% (16s)
+    [h2_free] optimal in 5.0s
+  CAISO 2050 [h2_free] optimal | profit 13.22 M€/yr (22.8 €/kW) | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (6s)
+    [h2_free] optimal in 8.8s
+  NYISO 2050 [h2_free] optimal | profit 26.99 M€/yr (54.0 €/kW) | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (10s)
+    [h2_free0] optimal in 35.7s
+  50Hertz 2050 [h2_free0] optimal | profit 4.06 M€/yr (27.1 €/kW) | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (37s)
+    [h2_free0] optimal in 17.5s
+  TenneT 2050 [h2_free0] optimal | profit 3.01 M€/yr (30.1 €/kW) | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery 101% (19s)
+    [h2_free0] optimal in 4.8s
+  CAISO 2050 [h2_free0] optimal | profit 13.22 M€/yr (22.8 €/kW) | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (6s)
+    [h2_free0] optimal in 11.9s
+  NYISO 2050 [h2_free0] optimal | profit 26.99 M€/yr (54.0 €/kW) | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (13s)
+    [h2_forced] optimal in 40.8s
+  50Hertz 2050 [h2_forced] optimal | profit 2.50 M€/yr (16.7 €/kW) | None 0 MWh | PEMEC 15.0 MW, Compressed H2 tanks 229 MWh, H2 engine 15.0 MW | recovery 9% (42s)
+    [h2_forced] optimal in 36.1s
+  TenneT 2050 [h2_forced] optimal | profit 1.91 M€/yr (19.1 €/kW) | None 0 MWh | PEMEC 10.0 MW, Compressed H2 tanks 153 MWh, H2 engine 10.0 MW | recovery 10% (37s)
+    [h2_forced] optimal in 15.7s
+  CAISO 2050 [h2_forced] optimal | profit 6.38 M€/yr (11.0 €/kW) | None 0 MWh | PEMEC 57.9 MW, Compressed H2 tanks 884 MWh, H2 engine 57.9 MW | recovery 17% (17s)
+    [h2_forced] optimal in 20.5s
+  NYISO 2050 [h2_forced] optimal | profit 20.43 M€/yr (40.9 €/kW) | None 0 MWh | PEMEC 50.0 MW, Compressed H2 tanks 500 MWh, H2 engine 50.0 MW | recovery -1% (22s)
+    [h2_forced_cavfast] optimal in 16.8s
+  50Hertz 2050 [h2_forced_cavfast] optimal | profit 1.53 M€/yr (10.2 €/kW) | None 0 MWh | PEMEC 15.0 MW, Salt cavern 3300 MWh, H2 engine 15.0 MW | recovery -9% (18s)
+    [h2_forced_cavfast] optimal in 15.8s
+  TenneT 2050 [h2_forced_cavfast] optimal | profit 0.64 M€/yr (6.4 €/kW) | None 0 MWh | PEMEC 10.0 MW, Salt cavern 3300 MWh, H2 engine 10.0 MW | recovery -7% (17s)
+    [h2_forced_cavfast] optimal in 6.4s
+  CAISO 2050 [h2_forced_cavfast] optimal | profit 5.76 M€/yr (9.9 €/kW) | None 0 MWh | PEMEC 57.9 MW, Salt cavern 3300 MWh, H2 engine 57.9 MW | recovery 5% (7s)
+    [h2_forced_cavfast] optimal in 12.3s
+  NYISO 2050 [h2_forced_cavfast] optimal | profit 20.27 M€/yr (40.5 €/kW) | None 0 MWh | PEMEC 50.0 MW, Salt cavern 3300 MWh, H2 engine 50.0 MW | recovery -1% (13s)
+    [h2_forced_cav] optimal in 19.0s
+  50Hertz 2050 [h2_forced_cav] optimal | profit 1.24 M€/yr (8.3 €/kW) | None 0 MWh | PEMEC 15.0 MW, Salt cavern 3300 MWh, H2 engine 15.0 MW | recovery -4% (20s)
+    [h2_forced_cav] optimal in 18.5s
+  TenneT 2050 [h2_forced_cav] optimal | profit 0.52 M€/yr (5.2 €/kW) | None 0 MWh | PEMEC 10.0 MW, Salt cavern 3300 MWh, H2 engine 10.0 MW | recovery -2% (19s)
+    [h2_forced_cav] optimal in 6.2s
+  CAISO 2050 [h2_forced_cav] optimal | profit 5.42 M€/yr (9.4 €/kW) | None 0 MWh | PEMEC 57.9 MW, Salt cavern 3300 MWh, H2 engine 57.9 MW | recovery 1% (7s)
+    [h2_forced_cav] optimal in 8.3s
+  NYISO 2050 [h2_forced_cav] optimal | profit 20.13 M€/yr (40.3 €/kW) | None 0 MWh | PEMEC 50.0 MW, Salt cavern 3300 MWh, H2 engine 50.0 MW | recovery -0% (9s)
+    [h2_free0_cavfast] optimal in 41.9s
+  50Hertz 2050 [h2_free0_cavfast] optimal | profit 4.06 M€/yr (27.1 €/kW) | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (43s)
+    [h2_free0_cavfast] optimal in 27.1s
+  TenneT 2050 [h2_free0_cavfast] optimal | profit 3.01 M€/yr (30.1 €/kW) | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (28s)
+    [h2_free0_cavfast] optimal in 5.0s
+  CAISO 2050 [h2_free0_cavfast] optimal | profit 13.22 M€/yr (22.8 €/kW) | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (6s)
+    [h2_free0_cavfast] optimal in 10.0s
+  NYISO 2050 [h2_free0_cavfast] optimal | profit 26.99 M€/yr (54.0 €/kW) | None 0 MWh | None 0.0 MW, None 0 MWh, None 0.0 MW | recovery - (11s)
+    [batt_forced_cavfast] optimal in 86.2s
+  50Hertz 2050 [batt_forced_cavfast] optimal | profit 23.60 M€/yr (157.3 €/kW) | Sodium-ion 1500 MWh | PEMEC 15.0 MW, Salt cavern 3300 MWh, H2 engine 15.0 MW | recovery -1% (87s)

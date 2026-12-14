@@ -29,10 +29,11 @@ from matplotlib.lines import Line2D
 import numpy as np
 import pandas as pd
 import yaml
-from pyomo.environ import (Objective, SolverFactory, SolverStatus,
-                           TerminationCondition, minimize, value)
+from pyomo.environ import (Constraint, NonNegativeReals, Objective, SolverFactory, SolverStatus,
+                           Suffix, TerminationCondition, Var, minimize, value)
 
-from src.loader import (load_combined_scenario_price_data,
+from src.loader import (clusters_per_season,
+                        load_combined_scenario_price_data,
                         load_day_to_cluster_mapping,
                         load_technology_data_from_db)
 from src.model import build_model
@@ -66,7 +67,6 @@ GUROBI_ASL = os.environ.get(
     'site-packages/ampl_module_gurobi/bin/gurobiasl')
 
 SEASON_NAMES = ['Spring', 'Summer', 'Fall', 'Winter']
-CLUSTERS_PER_SEASON = 3
 CAP_THRESHOLD = 1e-3  # ignore numerically-negligible capacities
 
 # File names are <stem>_<tag>; the tag selects which build of the dataset to
@@ -128,16 +128,18 @@ def corrected_pi(pi_data, scenario_csv, area, year, day_sequence):
     file's own Cluster_Prob reflects a multi-year average while the mapping is
     a single representative year).
     """
-    k_to_season = {k: SEASON_NAMES[k // CLUSTERS_PER_SEASON] for k in range(4 * CLUSTERS_PER_SEASON)}
-    season_day_counts = Counter(k_to_season[k] for k in day_sequence)
-    k_counts = Counter(day_sequence)
-    cluster_prob = {k: k_counts[k] / season_day_counts[k_to_season[k]]
-                    for k in range(4 * CLUSTERS_PER_SEASON)}
-
     raw = pd.read_csv(scenario_csv)
     raw = raw[raw['Year'] == year]
     area_col = 'Area' if 'Area' in raw.columns else 'TSO'
     raw = raw[raw[area_col] == area]
+
+    n = clusters_per_season(raw, scenario_csv)   # representative days per season
+    days = range(len(SEASON_NAMES) * n)
+    k_to_season = {k: SEASON_NAMES[k // n] for k in days}
+    season_day_counts = Counter(k_to_season[k] for k in day_sequence)
+    k_counts = Counter(day_sequence)
+    cluster_prob = {k: k_counts[k] / season_day_counts[k_to_season[k]] for k in days}
+
     season_prob = raw.drop_duplicates('Season').set_index('Season')['Season_Prob'].to_dict()
     scenario_prob = raw.drop_duplicates('Scenario_ID').set_index('Scenario_ID')['Scenario_Prob'].to_dict()
 
@@ -146,6 +148,13 @@ def corrected_pi(pi_data, scenario_csv, area, year, day_sequence):
         pi_data[(t, scen)] = (season_prob[k_to_season[k]] * cluster_prob[k]
                               * scenario_prob[int(scen[1:])])
     return pi_data, cluster_prob
+
+
+def clusters_per_season_of(model):
+    """Representative days per season, n, in a built model (3 in the paper's dataset, 5 or 6 in
+    the tier-2 variants). Representative day k covers hours 24 k .. 24 k + 23; its season is
+    SEASON_NAMES[k // n]."""
+    return len(model.t) // (24 * len(SEASON_NAMES))
 
 
 def selected(model, options, cap_var):
@@ -235,9 +244,59 @@ def restrict_h2(config, case):
     return config
 
 
+def allow_curtailment(model, everywhere=False):
+    """Let PV output be curtailed at no cost: e - e_curt replaces e in the energy balance.
+
+    Curtailment is only offered in hours in which at least one of the hour's prices (day-ahead,
+    up- or down-regulation) is negative. With all three non-negative, selling the energy (or
+    settling it as a surplus) earns at least as much as curtailing it, so this is exact apart
+    from a corner in which the grid limit binds; it removes the degeneracy that otherwise slows
+    the Pareto points several-fold. everywhere=True offers it in every hour."""
+    model.e_curt = Var(model.t, model.w, domain=NonNegativeReals, doc="Curtailed PV [MW]")
+    model.curt_limit = Constraint(model.t, model.w, rule=lambda m, t, w: m.e_curt[t, w] <= m.e[t, w])
+    if not everywhere:
+        for t in model.t:
+            for w in model.w:
+                if min(value(model.lambdaD[t, w]), value(model.lambdaUP[t, w]),
+                       value(model.lambdaDW[t, w])) >= 0:
+                    model.e_curt[t, w].fix(0)
+
+    def balance_curt_rule(m, t, w):   # model.py's regulation_rule, plus curtailment
+        return (
+            m.eUP[t, w] + m.eDW[t, w]
+            == m.e[t, w]
+               - m.e_curt[t, w]
+               - m.eD[t]
+               - sum(m.z_charge[b, t, w] for b in m.battery_options)
+               + sum(m.z_discharge[b, t, w] for b in m.battery_options)
+               - sum(m.z_el_in[e, t, w] for e in m.electrolyzer_options)
+               + sum(m.z_fc_out[fc, t, w] for fc in m.fuel_cell_options)
+        )
+    model.energy_balance.deactivate()
+    model.energy_balance_curt = Constraint(model.t, model.w, rule=balance_curt_rule)
+
+
+def forbid_import(model):
+    """No electricity from the grid into the hybrid plant: the day-ahead position is a sale
+    (eD >= 0) and the physical flow at the connection point, day-ahead plus balancing, is
+    never an import (eD + eUP + eDW >= 0) in any hour and scenario. Battery and electrolyser
+    can then only use the plant's own PV output (the EEG 2023 s. 39o configuration)."""
+    model.no_import_da = Constraint(model.t, rule=lambda m, t: m.eD[t] >= 0)
+    model.no_import = Constraint(model.t, model.w,
+                                 rule=lambda m, t, w: m.eD[t] + m.eUP[t, w] + m.eDW[t, w] >= 0)
+
+
+def apply_operating_rules(model, curtail=False, no_import=False):
+    if curtail:
+        allow_curtailment(model)
+    if no_import:
+        forbid_import(model)
+
+
 def run(site_key, year, config, steps=None, solver_name='gurobi_ampl', version='v1',
         tech_data='Vsa2', out_root=None, h2_case='both', mip_gap=0.01, time_limit=600,
-        dataset_tag=DATASET_TAG, no_storage=False):
+        dataset_tag=DATASET_TAG, no_storage=False, curtail=False, no_import=False,
+        keep_time_limited=False):
     config = restrict_h2(config, h2_case)
     if no_storage:
         config = strip_storage(config)
@@ -274,6 +333,10 @@ def run(site_key, year, config, steps=None, solver_name='gurobi_ampl', version='
 
     model = build_model(e_data, pi_data, scenarios, tech_data, config,
                         lambda_d, lambda_up, lambda_dw, day_sequence)
+    apply_operating_rules(model, curtail=curtail, no_import=no_import)
+    if curtail or no_import:
+        print(f"  operating rules: curtailment {'allowed' if curtail else 'not allowed'}, "
+              f"grid import {'forbidden' if no_import else 'allowed'}")
 
     solver = make_solver(solver_name, mip_gap=mip_gap, time_limit=time_limit)
 
@@ -300,6 +363,10 @@ def run(site_key, year, config, steps=None, solver_name='gurobi_ampl', version='
     # -- Pareto sweep --
     num_steps = steps or config['model_params']['general']['epsilon_steps']
     rows = []
+    if keep_time_limited:
+        model.bestbound = Suffix(direction=Suffix.IMPORT)
+        if solver_name == 'gurobi_ampl':
+            solver.options.update({'bestbound': 1})
     for i, epsilon in enumerate(np.linspace(epsilon_min, epsilon_max, num_steps)):
         model.epsilon_capex.set_value(epsilon)
         t0 = time.time()
@@ -307,7 +374,13 @@ def run(site_key, year, config, steps=None, solver_name='gurobi_ampl', version='
         ok = (result.solver.status == SolverStatus.ok
               and result.solver.termination_condition in (TerminationCondition.optimal,
                                                           TerminationCondition.feasible))
-        if not ok:
+        # gurobiasl reports 'time limit with a feasible solution' (incumbent found) or
+        # '... without a feasible solution'; only the first carries primal values, and the
+        # sweep reuses one model, so a point without them would show the previous solve's numbers
+        has_x = len(result.solution) > 0 and len(result.solution(0).variable) > 0
+        at_limit = (keep_time_limited and not ok and has_x
+                    and 'with a feasible solution' in str(result.solver.message or ''))
+        if not (ok or at_limit):
             print(f"  [{i + 1}/{num_steps}] eps={epsilon:,.0f} -> "
                   f"{result.solver.termination_condition}")
             continue
@@ -315,9 +388,13 @@ def run(site_key, year, config, steps=None, solver_name='gurobi_ampl', version='
         model.solutions.load_from(result)
         s_slack = value(model.s_slack)
         net_profit = value(model.objective) - value(model.augmentation_weight) * s_slack
+        bound = model.bestbound.get(model.objective) if keep_time_limited else None
         row = dict(point=i + 1, epsilon_capex=epsilon, ccapex=value(model.Ccapex),
                    net_profit=net_profit, s_slack=s_slack,
-                   solve_seconds=time.time() - t0)
+                   solve_seconds=time.time() - t0,
+                   status='time_limit' if at_limit else 'optimal',
+                   mip_gap=(abs(bound - value(model.objective)) / abs(value(model.objective))
+                            if bound is not None else None))
         row.update(snapshot(model))
         rows.append(row)
         print(f"  [{i + 1}/{num_steps}] eps={epsilon:,.0f} capex={row['ccapex']:,.0f} "
@@ -331,7 +408,7 @@ def run(site_key, year, config, steps=None, solver_name='gurobi_ampl', version='
                'Battery', 'battery_capacity_mwh', 'battery_power_mw', 'battery_duration_h',
                'Hydrogen', 'h2_capacity_mwh',
                'Electrolyzer', 'el_capacity_mw', 'FuelCell', 'fc_capacity_mw',
-               's_slack', 'solve_seconds']
+               's_slack', 'solve_seconds', 'status', 'mip_gap']
     df = df[[c for c in ordered if c in df.columns]]
     df.insert(0, 'year', year)
     df.insert(0, 'area', site_key)
@@ -343,7 +420,9 @@ def run(site_key, year, config, steps=None, solver_name='gurobi_ampl', version='
     meta = dict(area=site_key, year=year, farm=farm, plant_capacity_mw=M,
                 data_version=version, tech_data=tech_data,
                 selection='exactly_one', h2_case=h2_case, dataset_tag=dataset_tag,
-                no_storage=no_storage,
+                no_storage=no_storage, curtail=curtail, no_import=no_import,
+                keep_time_limited=keep_time_limited,
+                points_time_limited=int((df['status'] == 'time_limit').sum()) if len(df) else 0,
                 mip_gap=mip_gap, time_limit=time_limit,
                 h2_options=[o[0] for o in config['experiment']['technologies_to_optimize']['Hydrogen Storage']],
                 scenario_file=site['scenario'], mapping_file=site['mapping'],
@@ -406,6 +485,11 @@ def main():
     ap.add_argument('--no-storage', action='store_true',
                     help='bare PV plant: all storage capacity bounds set to zero')
     ap.add_argument('--h2-case', default='both', choices=['both', 'tank', 'cavern'])
+    ap.add_argument('--curtail', action='store_true', help='PV may be curtailed at no cost')
+    ap.add_argument('--no-import', action='store_true',
+                    help='no grid electricity into the hybrid plant (day-ahead and balancing)')
+    ap.add_argument('--keep-time-limited', action='store_true',
+                    help='keep Pareto points that hit the time limit with a feasible solution (flagged, with gap)')
     ap.add_argument('--mip-gap', type=float, default=0.01)
     ap.add_argument('--time-limit', type=float, default=600)
     ap.add_argument('--out-root', default=None,
@@ -432,7 +516,8 @@ def main():
                            version=args.version, tech_data=args.tech_data, out_root=root,
                            h2_case=args.h2_case, mip_gap=args.mip_gap,
                            time_limit=args.time_limit, dataset_tag=args.dataset_tag,
-                           no_storage=args.no_storage)
+                           no_storage=args.no_storage, curtail=args.curtail,
+                           no_import=args.no_import, keep_time_limited=args.keep_time_limited)
             summaries.append(df)
         except Exception as exc:  # keep the campaign going; report at the end
             print(f"  ❌ {area} {year} failed: {exc}", file=sys.stderr)
