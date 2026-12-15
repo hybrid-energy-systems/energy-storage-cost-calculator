@@ -289,10 +289,10 @@ The folders `data/raw_data/`, `data/raw_usa/`, `data/da_germany/` and
 `data/tso_data_germany/` are listed in `.gitignore`. They belong to an earlier data
 pipeline and are not needed for the paper.
 
-## Figures and tables of the revised paper
+## Figures and tables of the paper
 
-The folder `paper_scripts/` draws the figures and tables of the revised paper from the
-results stored in `data/`. Nothing has to be solved again:
+The folder `paper_scripts/` draws the figures and tables of the paper from the
+results stored in `data/`.
 
 ```bash
 python paper_scripts/make_tables.py                # Tables 1-2 and the Extended Data tables
